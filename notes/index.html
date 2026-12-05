@@ -8180,6 +8180,55 @@ async function exportOne(r, fmt){
   }
 }
 
+/* ── 가져오기 병합 ──
+   같은 건 판단: ① 고유번호(id)가 같거나 ② S/N 과 측정일이 같으면 같은 회차.
+   («현장 저장» 과 같은 규칙). 같은 회차면 저장 시각이 더 늦은 쪽을 남기고,
+   남는 기록은 기존 id·created 를 이어받아 목록·비교 선택이 흔들리지 않게 한다.
+   가져오기를 할 때 폰에 이미 쌓여 있던 같은 회차 중복도 함께 정리한다. */
+function recKey(r){
+  const i = (r && r.info) || {};
+  const sn = String(i.fSn || "").trim();
+  let dt = String(i.fDate || "").trim();
+  if (!dt && r && r.saved){
+    const d = new Date(r.saved);
+    if (!isNaN(d)) dt = d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate());
+  }
+  return (sn && dt) ? sn + "|" + dt : "";
+}
+const recT = r => { const t = Date.parse((r && r.saved) || ""); return isNaN(t) ? 0 : t; };
+function mergeInc(arr, inc){
+  let add = 0, upd = 0, skip = 0, dup = 0;
+  const ids = [];
+  /* 폰에 이미 있던 같은 회차 중복 정리 — 최신 저장분만 남긴다 */
+  const seen = new Map();
+  for (let i = 0; i < arr.length; i++){
+    const k = recKey(arr[i]);
+    if (!k) continue;
+    if (seen.has(k)){
+      const j = seen.get(k);
+      if (recT(arr[i]) > recT(arr[j])){ arr[i].id = arr[j].id; arr[j] = arr[i]; }
+      arr.splice(i, 1); i--; dup++;
+    } else seen.set(k, i);
+  }
+  inc.forEach(r => {
+    if (!r || typeof r !== "object") return;
+    let k = r.id ? arr.findIndex(x => x.id === r.id) : -1;
+    const key = recKey(r);
+    if (k < 0 && key) k = arr.findIndex(x => recKey(x) === key);
+    if (k >= 0){
+      const old = arr[k];
+      if (recT(r) && recT(old) && recT(r) < recT(old)){ skip++; ids.push(old.id); return; }
+      r.id = old.id; r.created = old.created || r.created;
+      arr[k] = r; upd++; ids.push(r.id);
+    } else {
+      if (!r.id) r.id = "r" + Date.now().toString(36) + Math.floor(Math.random()*1e3);
+      arr.unshift(r); add++; ids.push(r.id);
+    }
+  });
+  const note = (skip ? " · 더 오래된 " + skip + "건 건너뜀" : "") + (dup ? " · 중복 " + dup + "건 정리" : "");
+  return { add, upd, skip, dup, ids, note };
+}
+
 /* ── 공유 / 다운로드 ── */
 async function shareOrDownload(blob, name){
   try {
@@ -8341,20 +8390,15 @@ $("#jsFile").addEventListener("change", () => {
     }
 
     const arr = lsLoad();
-    let add = 0, upd = 0;
-    inc.forEach(r => {
-      if (!r || typeof r !== "object") return;
-      if (!r.id) r.id = "r" + Date.now().toString(36) + Math.floor(Math.random()*1e3);
-      const k = arr.findIndex(x => x.id === r.id);
-      if (k >= 0){ arr[k] = r; upd++; } else { arr.unshift(r); add++; }
-    });
+    const mg = mergeInc(arr, inc);
+    let add = mg.add, upd = mg.upd;
     if (!lsPut(arr)) return;
     updCount(); renderList();
 
     if (inc.length === 1){
       snapshot = snapFields();          /* 되돌리기로 돌아갈 수 있게 */
       applyRec(inc[0]);
-      curRecId = inc[0].id;
+      curRecId = mg.ids[0] || inc[0].id;
       markSaved();
       setBtn("undo");
       clearTimeout(undoTimer);
@@ -8362,7 +8406,7 @@ $("#jsFile").addEventListener("change", () => {
       toast(recLabel(inc[0]) + " 불러왔습니다");
     } else {
       /* 화면은 건드리지 않는다. 지금 보던 건이 그대로 남는다. */
-      toast("추가 " + add + "건" + (upd ? " · 갱신 " + upd + "건" : "")
+      toast("추가 " + add + "건" + (upd ? " · 갱신 " + upd + "건" : "") + mg.note
             + " · 목록에서 고르세요");
     }
   };
@@ -8383,14 +8427,9 @@ $("#impFile").addEventListener("change", () => {
     if (!inc){ toast("읽을 수 없는 파일입니다 (JSON만 가능)"); $("#impFile").value = ""; return; }
 
     const arr = lsLoad();
-    let add = 0, upd = 0;
-    inc.forEach(r => {
-      if (!r || typeof r !== "object") return;
-      if (!r.id) r.id = "r" + Date.now().toString(36) + Math.floor(Math.random()*1e3);
-      const k = arr.findIndex(x => x.id === r.id);
-      if (k >= 0){ arr[k] = r; upd++; } else { arr.unshift(r); add++; }
-    });
-    if (lsPut(arr)){ updCount(); renderList(); toast("추가 " + add + "건 · 갱신 " + upd + "건"); }
+    const mg = mergeInc(arr, inc);
+    let add = mg.add, upd = mg.upd;
+    if (lsPut(arr)){ updCount(); renderList(); toast("추가 " + add + "건 · 갱신 " + upd + "건" + mg.note); }
     $("#impFile").value = "";
   };
   fr.readAsText(f, "utf-8");
