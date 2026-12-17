@@ -417,7 +417,8 @@
   .purpose button[aria-pressed="true"]::before{content:"✓ ";}
   .purpose .go{margin-left:auto;color:var(--trace);font-weight:700;text-decoration:none;}
   .purpose .go[hidden]{display:none;}
-  .items{align-items:start;}
+  /* 한 장을 펼쳐도 같은 줄의 다른 카드가 짧아져 회색 구멍이 생기지 않게 — 줄 높이를 함께 채운다 */
+  .items{align-items:stretch;}
   .items.filtered details:not(.hit){opacity:.38;}
   details.item>summary{list-style:none;display:block;cursor:pointer;padding:24px 22px 20px;}
   details.item>summary::-webkit-details-marker{display:none;}
