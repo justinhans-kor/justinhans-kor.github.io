@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>미래전력연구소 — 변압기 시험 및 진단</title>
-<meta name="description" content="고압 변압기 현장시험과 진단. 전압비·권선저항·절연역률·BCT·SFRA 주파수 응답 비교까지 9개 종목을 현장에서 측정하고 성적서로 냅니다.">
+<title>변압기 현장시험 · SFRA · 절연역률 · 정밀진단 업체 — 미래전력연구소</title>
+<meta name="description" content="변압기 현장시험·진단 전문 업체. 154 · 345 kV 주변압기 전압비·권선저항·절연역률·BCT 등 9개 종목과 SFRA 주파수 응답 비교를 교정된 장비로 측정하고 성적서로 드립니다.">
+<link rel="canonical" href="https://mrpower.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="미래전력연구소">
+<meta property="og:title" content="변압기 현장시험 · 진단 — 미래전력연구소">
+<meta property="og:description" content="154 · 345 kV 주변압기 9개 종목 + SFRA. 교정 장비로 현장에서 측정하고 성적서로 드립니다.">
+<meta property="og:url" content="https://mrpower.kr/">
+<meta property="og:image" content="https://mrpower.kr/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preload" href="/assets/fonts/Pretendard-Regular.site.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "미래전력연구소", "alternateName": "MIRAE POWER LAB", "url": "https://mrpower.kr/", "logo": "https://mrpower.kr/logo-mark.svg", "telephone": "+82-10-8001-0119", "email": "info@mrpower.kr", "taxID": "401-15-83004", "areaServed": "KR", "description": "변압기 현장시험·진단 전문 업체"}</script>
 <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
 <script>
 (function(){try{
@@ -16,38 +26,45 @@
 }catch(e){}})();
 </script>
 <style>
+  @font-face{font-family:"Pretendard";font-weight:400;font-style:normal;font-display:swap;
+    src:url("/assets/fonts/Pretendard-Regular.site.woff2") format("woff2");}
+  @font-face{font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;
+    src:url("/assets/fonts/Pretendard-Bold.site.woff2") format("woff2");}
   /* ══ 테마 토큰 ══
      라이트가 기준값. 다크는 아래 두 블록에서만 덮어쓴다.
      본문 규칙은 반드시 var()만 참조할 것 — 고정 헥사를 다시 넣으면
      한쪽 테마만 어긋난다. */
   :root{
     color-scheme:light;
-    --paper:#EDF0EE;      /* 계기 외함 도장 같은 차가운 밝은 회록 */
-    --paper-2:#E3E8E5;
+    /* mrpower tokens v1 — 6쪽+404 공통 (2026-12-17 디자인 합의) */
+    --r:3px; --bw:1px; --lh-body:1.7;
+    --acc:#0F6E56; --acc-hover:#0B5844; --cu:#B4761B;
+    --paper:#F6F8F7;      /* 종이 */
+    --paper-2:#F1F4F2;
     --ink:#14201E;        /* 거의 검은 녹 */
     --ink-2:#3D544D;
-    --ink-3:#6C837B;
-    --rule:#C6D0CB;
+    --ink-3:#526B63;
+    --rule:#D5DDD9;
     --trace:#0F6E56;      /* 기준 트레이스 */
     --trace-2:#B4761B;    /* 대상 트레이스 · 주의 */
     --mint:#7FD8C0;
 
     /* 면 · 선 */
-    --header-bg:rgba(237,240,238,.92);
-    --surface:#EDF0EE;       /* 종목 카드 바탕 */
-    --surface-2:#E3E8E5;     /* 카드 hover */
-    --panel:#E3E8E5;         /* 펼친 패널 바탕 */
-    --grid:#C6D0CB;          /* 종목 격자선 */
-    --hair:#C6D0CB;          /* 패널 안쪽 실선 */
-    --muted:#6C837B;
-    --panel-muted:#6C837B;
+    --header-bg:rgba(246,248,247,.92);
+    --surface:#FFFFFF;       /* 카드 바탕 */
+    --surface-2:#F6F8F7;     /* 카드 hover */
+    --panel:#F1F4F2;         /* 펼친 패널 · 보조 면 */
+    --grid:#D5DDD9;          /* 종목 격자선 */
+    --hair:#D5DDD9;          /* 패널 안쪽 실선 */
+    --muted:#526B63;
+    --panel-muted:#526B63;
     --thead-rule:#14201E;
     --out-rule:#14201E;
 
     /* 강조 버튼 · CTA */
-    --accent-bg:#14201E;
-    --accent-bg-hover:#0F6E56;
-    --accent-fg:#EDF0EE;
+    --accent-bg:#0F6E56;
+    --accent-bg-hover:#0B5844;
+    --accent-fg:#FFFFFF;
 
     /* 판정 배지 */
     --vd-bg:rgba(15,110,86,.13);
@@ -65,6 +82,9 @@
     --h2-ls:-.03em;
     --h3-ls:-.02em;
     --h3-w:700;
+
+    /* 여백 4단계 */
+    --sp-1:8px;--sp-2:16px;--sp-3:32px;--sp-section:80px;
 
     /* 캔버스 대역 음영 */
     --band-a1:.022;
@@ -95,6 +115,7 @@
     --thead-rule:#75908A;
     --out-rule:#5FD0AE;
 
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --cu:#E8A33D;
     --accent-bg:#5FD0AE;
     --accent-bg-hover:#7FE0C0;
     --accent-fg:#0B1416;
@@ -141,6 +162,7 @@
     --thead-rule:#75908A;
     --out-rule:#5FD0AE;
 
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --cu:#E8A33D;
     --accent-bg:#5FD0AE;
     --accent-bg-hover:#7FE0C0;
     --accent-fg:#0B1416;
@@ -171,11 +193,13 @@
   @media (max-width:760px){main[id],section[id]{scroll-margin-top:112px;}}
   body{
     margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
-    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-feature-settings:"tnum" 1;
+    font-size:16px;line-height:var(--lh-body);-webkit-font-smoothing:antialiased;
     word-break:keep-all;overflow-wrap:break-word;   /* 한글은 어절 단위로만 줄바꿈 — 「드/립니다」 같은 낱말 쪼개짐 방지 */
   }
   .mono{font-family:Consolas,"D2Coding","SF Mono",Menlo,monospace;}
+  table,.pv,.mono,.trust{font-variant-numeric:tabular-nums;}
   .wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
   a{color:inherit;}
   a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
@@ -252,7 +276,7 @@
   @keyframes draw{to{stroke-dashoffset:0;}}
 
   /* ── 구획 ── */
-  section.wrap{padding:88px 28px;border-bottom:1px solid var(--rule);}
+  section.wrap{padding:var(--sp-section) 28px;border-bottom:1px solid var(--rule);}
   .shead{display:flex;align-items:baseline;gap:18px;margin-bottom:38px;flex-wrap:wrap;}
   .shead h2{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:var(--h2-ls);font-weight:var(--hw);}
   .shead p{margin:0;color:var(--ink-3);font-size:13px;letter-spacing:.01em;}
@@ -367,6 +391,133 @@
   footer.wrap{padding:38px 28px 56px;font-size:12.5px;color:var(--ink-3);
     display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
   section.wrap:last-of-type{border-bottom:0;}
+
+  /* ══ 시안 2026-12-17 — 첫 화면 행동 버튼 · 신뢰 띠 ══ */
+  @media (max-width:760px){:root{--sp-section:56px;}}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center;}
+  .ctas .cta{margin-top:0;}
+  .cta2{display:inline-block;padding:13px 22px;border:1.5px solid var(--ink-2);color:var(--ink);
+    text-decoration:none;font-size:14.5px;}
+  .cta2:hover{border-color:var(--trace);color:var(--trace);}
+  .cta2 .mono{margin-left:6px;font-size:13px;color:var(--ink-2);}
+  .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:14px 0 0;
+    border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2);}
+  .trust li{display:flex;align-items:center;gap:8px;}
+  .trust li::before{content:"";width:6px;height:6px;background:var(--trace);flex:none;}
+  .trust li:last-child::before{display:none;}
+  .trust a{color:var(--trace);text-decoration:none;font-weight:700;}
+  .trust a:hover{text-decoration:underline;}
+  .navlinks a.navcta{color:var(--accent-fg);background:var(--accent-bg);padding:5px 12px;border:0;font-weight:700;}
+  .navlinks a.navcta:hover{background:var(--accent-bg-hover);color:var(--accent-fg);}
+  /* 시험 종목 — 목적별 강조 */
+  .purpose{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-14px 0 22px;font-size:13px;color:var(--ink-2);}
+  .purpose button{font:inherit;font-size:13.5px;padding:8px 14px;border:2px solid var(--rule);background:none;
+    color:var(--ink);cursor:pointer;}
+  .purpose button[aria-pressed="true"]{border-color:var(--trace);color:var(--trace);font-weight:700;}
+  .purpose button[aria-pressed="true"]::before{content:"✓ ";}
+  .purpose .go{margin-left:auto;color:var(--trace);font-weight:700;text-decoration:none;}
+  .purpose .go[hidden]{display:none;}
+  .items{align-items:start;}
+  .items.filtered details:not(.hit){opacity:.38;}
+  details.item>summary{list-style:none;display:block;cursor:pointer;padding:24px 22px 20px;}
+  details.item>summary::-webkit-details-marker{display:none;}
+  details.item>summary:hover{background:var(--surface-2);}
+  details.item>summary:focus-visible{outline:2px solid var(--trace);outline-offset:-3px;}
+  .item .tick{display:inline-block;float:right;font-size:12px;font-weight:700;color:var(--trace);
+    border:1.5px solid var(--trace);padding:2px 8px;letter-spacing:.02em;}
+  details.item[open] .tick .o{display:none;}
+  details.item:not([open]) .tick .c{display:none;}
+  .item .q{display:inline-block;margin:12px 22px 18px;font-size:13px;color:var(--trace);text-decoration:none;font-weight:700;}
+  .item .q:hover{text-decoration:underline;}
+  @media (max-width:600px){
+    details.item:not([open])>summary>p{display:none;}
+    details.item>summary{padding:16px 18px 12px;}
+    .item .q{margin:4px 18px 14px;}
+  }
+  .itemnote{margin:14px 0 0;font-size:12.5px;color:var(--ink-3);}
+  /* 장비 표 — 휴대폰에서 제조사를 장비명 아래로 */
+  .rigs .mk{display:none;font-weight:400;font-size:12px;color:var(--ink-3);}
+  @media (max-width:600px){.rigs .mk{display:block;}}
+  /* 사진 자리 — 대표님 사진이 오면 바꾼다 */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;}
+  @media (max-width:600px){.photos{grid-template-columns:1fr;}}
+  .ph{margin:0;aspect-ratio:4/3;border:2px dashed var(--rule);display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:16px;font-size:13px;color:var(--ink-3);background:var(--paper-2);}
+  .about{max-width:62ch;margin:0 0 18px;font-size:16px;color:var(--ink);}
+  .tbd{outline:2px dashed var(--trace-2);outline-offset:2px;}
+  .fine{font-size:13px;color:var(--ink-2);}
+  /* ══ 디자인 합의 반영 2026-12-17 (mrpower tokens v1) ══ */
+  /* 히어로 2단 — 왼쪽 글 · 오른쪽 계측 패널(밝은 화면에서도 패널만 어둡게) */
+  .hero.wrap{padding:56px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:44px;align-items:center;}
+  .heroplot{margin:0;border:var(--bw) solid #24333A;border-radius:var(--r);background:#0E1519;
+    padding:14px 14px 10px;color-scheme:dark;
+    --paper:#0E1519;--paper-2:#141E23;--ink:#E6EFEC;--ink-2:#A9BDB6;--ink-3:#75908A;--rule:#24333A;
+    --trace:#5FD0AE;--trace-2:#E8A33D;--band-a1:.030;--band-a2:.055;
+    --accent-bg:#5FD0AE;--accent-bg-hover:#7FE0C0;--accent-fg:#0B1416;}
+  .heroplot .cmpbar{color:var(--ink-3);}
+  .heroplot .cmpbar button{color:var(--ink-2);}
+  .heroplot .segs button.on{color:var(--accent-fg);}
+  @media (max-width:900px){
+    .hero.wrap{grid-template-columns:1fr;gap:22px;padding:22px 20px 4px;}
+    h1{margin-top:10px;}
+  }
+  /* 모서리 · 테두리 굵기 */
+  .cta,.cta2,.navlinks a.navcta,.purpose button,.item .tick,.tgl,.cmpbar button,.bands,.cmp,.ph,.trust,.peek figure{border-radius:var(--r);}
+  .items{border-radius:var(--r);overflow:hidden;}
+  .segs button{border-radius:0;}
+  .segs button:first-child{border-radius:var(--r) 0 0 var(--r);}
+  .segs button:last-child{border-radius:0 var(--r) var(--r) 0;}
+  /* 보조 버튼 — 흰 바탕 + 1px 테두리 */
+  .cta2{border:var(--bw) solid var(--rule);background:var(--surface);}
+  .cta2:hover{border-color:var(--acc);color:var(--acc);}
+  .purpose button{border-width:var(--bw);background:var(--surface);}
+  .purpose button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--acc);}
+  .ph{border-width:var(--bw);}
+  /* 신뢰 띠 — 면 + 1px 테두리 */
+  .trust{background:var(--panel);border:var(--bw) solid var(--rule);padding:12px 16px;}
+  /* 시험 카드 — 제목과 버튼이 붙지 않게 */
+  .item .tick{border-width:var(--bw);margin:0 0 8px 10px;}
+  .item h3{min-width:0;}
+  /* 카드 측정 곡선 — 실제 고객사 자료가 아님을 「예시」로 밝힌다 */
+  .spark{display:flex;align-items:center;gap:8px;margin:0 0 10px;}
+  .spark svg{width:132px;height:34px;display:block;flex:none;overflow:visible;}
+  .spark svg .ln{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .spark svg .lm{fill:none;stroke:var(--cu);stroke-width:1;stroke-dasharray:3 3;}
+  .spark svg .pt{fill:var(--acc);}
+  .spark svg .ax{stroke:var(--rule);stroke-width:1;}
+  .spark i{font-style:normal;font-size:11px;color:var(--ink-3);border:var(--bw) solid var(--rule);
+    border-radius:var(--r);padding:0 5px;line-height:1.6;}
+  @media (max-width:600px){details.item:not([open]) .spark{display:none;}}
+  .out{border-top:var(--bw) solid var(--rule);}
+  /* 시험 문의 — 약속 네 줄 */
+  .promise{list-style:none;margin:18px 0;padding:12px 16px;background:var(--panel);border:var(--bw) solid var(--rule);
+    border-radius:var(--r);font-size:14px;color:var(--ink-2);}
+  .promise li{padding:3px 0;}
+  .promise b{display:inline-block;min-width:92px;color:var(--ink);font-weight:700;}
+  @media (max-width:600px){.promise b{display:block;min-width:0;}}
+  /* 바닥글 바로가기 */
+  footer.wrap{background:var(--panel);max-width:none;border-top:var(--bw) solid var(--rule);
+    padding-left:max(28px,calc((100% - 1140px)/2 + 28px));padding-right:max(28px,calc((100% - 1140px)/2 + 28px));}
+  .flinks{display:flex;flex-wrap:wrap;gap:6px 20px;width:100%;margin-bottom:6px;}
+  .flinks a{color:var(--ink-2);text-decoration:none;font-size:13.5px;}
+  .flinks a:hover{color:var(--acc);text-decoration:underline;}
+  /* 인쇄 — 다크로 보고 있어도 밝게 */
+  @media print{
+    :root,:root[data-theme="dark"]{--paper:#fff;--paper-2:#f4f6f5;--ink:#111;--ink-2:#333;--ink-3:#555;--rule:#bbb;
+      --surface:#fff;--panel:#fafafa;--grid:#ccc;--hair:#ddd;--trace:#0F6E56;--muted:#555;--panel-muted:#555;color-scheme:light;}
+    header,.ctas,.navlinks,.tgl,.heroplot,.purpose,.item .q,.peek,.photos{display:none!important;}
+    details.item>.panel{display:block!important;}
+    @page{margin:14mm 12mm;}
+    section.wrap{padding:14px 0;}
+    .hero.wrap{padding:0;}
+    details.item{break-inside:avoid;}
+    .items{grid-template-columns:repeat(2,1fr)!important;}
+    body{font-size:11pt;}
+    footer.wrap::after{content:"출력 · mrpower.kr";}
+    footer.wrap{background:none;}
+    .flinks,.spark,.item .tick{display:none!important;}
+  }
 </style>
 </head>
 <body>
@@ -377,10 +528,9 @@
     <div class="navright">
       <nav class="navlinks">
         <a href="#tests">시험 종목</a>
-        <a href="#sfra">SFRA 진단</a>
-        <a href="#outputs">산출물</a>
-        <a href="#rigs">보유 장비</a>
-        <a href="#contact">시험 문의</a>
+        <a href="/find/">성적서 찾기</a>
+        <a href="/cal/">교정성적서</a>
+        <a class="navcta" href="견적요청서.html">견적 요청</a>
       </nav>
       <button id="themetoggle" class="tgl" type="button" aria-pressed="false"
               aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환">
@@ -401,11 +551,23 @@
 <main id="top">
 
 <div class="hero wrap">
+ <div class="herotext">
   <p class="eyebrow mono">고압 변압기 현장시험 · 진단 &nbsp;<span class="lat">field testing</span></p>
   <h1>변압기가 어떤 상태인지,<br><em>측정으로 답합니다.</em></h1>
-  <p class="lede">인수시험부터 정기점검까지, 측정과 진단을 현장에서 합니다. <span style="white-space:nowrap">전압비·권선저항·절연역률·BCT</span> 등 9개 종목에
-     SFRA 권선 변형 판독까지 더합니다. 결과는 성적서로 드립니다.</p>
-
+  <p class="lede">인수시험부터 정기점검까지 현장에서 측정합니다. 전압비·권선저항·절연역률·BCT 등 9개 종목에 SFRA 권선 변형 판독을 더해, 결과는 성적서로 드립니다.</p>
+  <div class="ctas">
+    <a class="cta" href="견적요청서.html">견적 요청</a>
+    <a class="cta2" href="tel:01080010119">전화 상담<span class="mono">010-8001-0119</span></a>
+  </div>
+  <ul class="trust">
+    <li>154 · 345 kV 주변압기</li>
+    <li>IEC · IEEE 기준 판정</li>
+    <li>KOLAS 인정기관 · 제조사 교정 장비</li>
+    <li>9개 종목 + SFRA</li>
+    <li>전국 출동</li>
+    <li><a href="/cal/">교정성적서 확인 →</a></li>
+  </ul>
+ </div>
   <figure class="heroplot">
     <canvas id="sfracv"
       aria-label="공장 출하 전 지문과 현장 측정 응답이 겹쳐지는 과정을 보여주는 예시 그래프"></canvas>
@@ -422,7 +584,79 @@
 
 <section id="tests" class="wrap">
   <div class="shead"><h2>시험 종목</h2><p class="mono">9 ITEMS · 현장 수행</p></div>
-  <div class="items" id="items"></div>
+  <div class="purpose" role="group" aria-label="목적별로 보기">
+    <span>목적별 :</span>
+    <button type="button" aria-pressed="false" data-p="ttr,pa,exc,z,r,bct,knee,ir,pf" data-sfra="1">인수 · 준공</button>
+    <button type="button" aria-pressed="false" data-p="ttr,r,ir,pf" data-sfra="0">정기점검</button>
+    <button type="button" aria-pressed="false" data-p="ttr,exc,z,r,ir" data-sfra="1">사고 후 (낙뢰 · 트립 · 이설)</button>
+    <a class="go" id="purposego" href="견적요청서.html" hidden>이 조합으로 견적 요청 →</a>
+  </div>
+  <div class="items" id="items">
+    <details class="item" data-key="ttr" data-q="ttr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>전압비 및 극성</h3><p class="en mono">Turns ratio</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="17" x2="132" y2="17"/><polyline class="ln" points="4,16 20,18 36,15 52,17 68,16 84,18 100,17 116,16 128,17"/></svg><i>예시</i></div><p>전 탭에서 권선비와 극성을 확인합니다. 17탭 3상이면 51회를 측정합니다.</p><p class="std mono">IEC 60076-1</p></summary>
+      <div class="panel"><p class="hl">최대 편차 +0.04 %<span class="vd ">적합</span></p><div class="pv"><b>A</b><span>3.8840&nbsp;&nbsp;+0.04 %</span></div><div class="pv"><b>B</b><span>3.8837&nbsp;&nbsp;+0.03 %</span></div><div class="pv"><b>C</b><span>3.8832&nbsp;&nbsp;+0.02 %</span></div>
+        <p class="cr">성적서 기재 판정기준 · 비오차 ±0.5 % 이하 (Ratio error)</p></div>
+      <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="pa" data-q="ttr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>위상각 및 벡터군</h3><p class="en mono">Phase relationship</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="20" y1="30" x2="20" y2="4"/><line class="ln" x1="20" y1="30" x2="20" y2="6"/><line class="ln" x1="20" y1="30" x2="44" y2="30"/><line class="ln" x1="20" y1="30" x2="40" y2="14"/><circle class="pt" cx="20" cy="30" r="2"/></svg><i>예시</i></div><p>측정 전압으로 벡터군을 판별해 명판 사양과 대조합니다.</p><p class="std mono">승인 사양 대조</p></summary>
+      <div class="panel"><p class="hl">YNd1 일치<span class="vd ">적합</span></p><div class="pv"><b>H1-H2</b><span>380.1 V</span></div><div class="pv"><b>H2-X2</b><span>332.4 V</span></div><div class="pv"><b>H2-H3</b><span>380.1 V</span></div><div class="pv"><b>H2-X3</b><span>384.2 V</span></div><div class="pv"><b>H3-H1</b><span>380.1 V</span></div><div class="pv"><b>H3-X2</b><span>332.4 V</span></div><div class="pv"><b>외 1건</b><span></span></div>
+        <p class="cr">성적서 기재 판정기준 · 승인 사양(명판)과 일치할 것</p></div>
+      <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="exc" data-q="ttr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>여자전류</h3><p class="en mono">Exciting current</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="8" width="16" height="24"/><rect class="pt" x="58" y="18" width="16" height="14"/><rect class="pt" x="94" y="4" width="16" height="28"/></svg><i>예시</i></div><p>상간 패턴과 이력으로 철심·권선의 이상을 봅니다. 절대 기준이 없는 참고 시험입니다.</p><p class="std mono">패턴 · 이력 대비</p></summary>
+      <div class="panel"><p class="hl">고–저–고 패턴<span class="vd ref">참고값</span></p><div class="pv"><b>H1</b><span>0.731</span></div><div class="pv"><b>H2</b><span>0.409</span></div><div class="pv"><b>H3</b><span>0.864</span></div>
+        <p class="cr">성적서 기재 판정기준 · 참고값 — 절대 기준 없음 (Reference value)</p></div>
+      <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="z" data-q="sc">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>단락임피던스 (%Z)</h3><p class="en mono">Impedance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="12" x2="132" y2="12"/><rect class="pt" x="22" y="13" width="16" height="19"/><rect class="pt" x="58" y="12" width="16" height="20"/><rect class="pt" x="94" y="13" width="16" height="19"/></svg><i>예시</i></div><p>명판값 대비와 상간 편차를 확인해 권선 변형 여부를 봅니다.</p><p class="std mono">IEC 60076-1</p></summary>
+      <div class="panel"><p class="hl">명판 11.0 % 대비 -0.36 %<span class="vd ">적합</span></p><div class="pv"><b>측정 %Z</b><span>10.96 %</span></div><div class="pv"><b>명판 %Z</b><span>11.0 %</span></div>
+        <p class="cr">성적서 기재 판정기준 · 명판값 대비 편차 ±10 % 이내 (The deviation must be less than ±10 %)</p></div>
+      <a class="q" href="견적요청서.html?test=sc">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="r" data-q="wr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>권선저항</h3><p class="en mono">Winding resistance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="10" width="16" height="22"/><rect class="pt" x="58" y="10" width="16" height="22"/><rect class="pt" x="94" y="11" width="16" height="21"/></svg><i>예시</i></div><p>기준온도로 환산해 상간 편차를 봅니다. 접속 불량과 단선을 잡아냅니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <div class="panel"><p class="hl">상간 편차 H 0.46 % · 상간 편차 X 0.22 %<span class="vd ">적합</span></p><div class="pv"><b>H A</b><span>2.379 Ω</span></div><div class="pv"><b>H B</b><span>2.382 Ω</span></div><div class="pv"><b>H C</b><span>2.390 Ω</span></div><div class="pv"><b>X A</b><span>93.939 mΩ</span></div><div class="pv"><b>X B</b><span>94.144 mΩ</span></div><div class="pv"><b>X C</b><span>94.147 mΩ</span></div>
+        <p class="cr">성적서 기재 판정기준 · 상간 편차 ±3.0 % 이하</p></div>
+      <a class="q" href="견적요청서.html?test=wr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="bct" data-q="bct">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>BCT 변류비 · 극성</h3><p class="en mono">BCT ratio &amp; polarity</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="8" x2="132" y2="8"/><line class="lm" x1="0" y1="26" x2="132" y2="26"/><line class="ax" x1="0" y1="17" x2="132" y2="17"/><circle class="pt" cx="12" cy="18" r="2.2"/><circle class="pt" cx="28" cy="16" r="2.2"/><circle class="pt" cx="44" cy="19" r="2.2"/><circle class="pt" cx="60" cy="17" r="2.2"/><circle class="pt" cx="76" cy="15" r="2.2"/><circle class="pt" cx="92" cy="18" r="2.2"/><circle class="pt" cx="108" cy="20" r="2.2"/><circle class="pt" cx="124" cy="17" r="2.2"/></svg><i>예시</i></div><p>탭별 비오차와 극성을 확인합니다. 코어 등급에 따라 판정 한계가 다릅니다.</p><p class="std mono">IEC 61869-2</p></summary>
+      <div class="panel"><p class="hl">최대 비오차 -0.44 % [BCT1]<span class="vd ">적합</span></p><div class="pv"><b>[BCT1]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT2]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT3]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT4]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT5]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT6]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>외 2건</b><span></span></div>
+        <p class="cr">성적서 기재 판정기준 · 비오차 BCT1–3(C200) · BCT4–6(C800) ±0.5 % 이하, BCT7–8(1.2) ±1.2 % 이하 (Ratio dev.)</p></div>
+      <a class="q" href="견적요청서.html?test=bct">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="knee" data-q="knee">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>BCT 포화특성 (Knee point)</h3><p class="en mono">BCT knee point</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><path class="ln" d="M4 31 C30 28 52 22 66 12 C78 6 100 4 128 3"/><circle class="pt" cx="66" cy="12" r="2.4"/></svg><i>예시</i></div><p>Knee point와 여자전류로 포화특성을 봅니다. 이력 대비로 판단합니다.</p><p class="std mono">참고 시험</p></summary>
+      <div class="panel"><p class="hl">8기 측정<span class="vd ref">참고값</span></p><div class="pv"><b>[BCT1]</b><span>182.75 V&nbsp;&nbsp;410.659 mA</span></div><div class="pv"><b>[BCT2]</b><span>197.41 V&nbsp;&nbsp;447.501 mA</span></div><div class="pv"><b>[BCT3]</b><span>197.55 V&nbsp;&nbsp;468.730 mA</span></div><div class="pv"><b>[BCT4]</b><span>645.10 V&nbsp;&nbsp;40.733 mA</span></div><div class="pv"><b>[BCT5]</b><span>616.58 V&nbsp;&nbsp;40.178 mA</span></div><div class="pv"><b>[BCT6]</b><span>595.03 V&nbsp;&nbsp;40.110 mA</span></div><div class="pv"><b>외 2건</b><span></span></div>
+        <p class="cr">성적서 기재 판정기준 · Knee point 는 참고값, 절연저항 5 MΩ 이상 (Reference value · Insulation Resistance)</p></div>
+      <a class="q" href="견적요청서.html?test=knee">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="ir" data-q="ir">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>절연저항</h3><p class="en mono">Insulation resistance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><path class="ln" d="M4 30 C20 16 40 10 70 7 C96 5 116 4 128 4"/></svg><i>예시</i></div><p>권선 구간과 철심·클램프를 나눠 측정하고, 성극지수까지 확인합니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <div class="panel"><p class="hl">최저 36,800 MΩ<span class="vd ">적합</span></p><div class="pv"><b>HV-LV</b><span>81,900 MΩ</span></div><div class="pv"><b>HV-GND</b><span>44,000 MΩ</span></div><div class="pv"><b>LV-GND</b><span>36,800 MΩ</span></div>
+        <p class="cr">성적서 기재 판정기준 · 권선 측 1,000 MΩ 이상 (Winding side)</p></div>
+      <a class="q" href="견적요청서.html?test=ir">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="pf" data-q="pf">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+        <h3>절연역률 및 정전용량</h3><p class="en mono">Insulation power factor</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="6" x2="132" y2="6"/><polyline class="ln" points="4,26 36,25 68,27 100,26 128,25"/></svg><i>예시</i></div><p>GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <div class="panel"><p class="hl">최대 보정 %PF 0.3253 %<span class="vd ">적합</span></p><div class="pv"><b>ICH+ICHL  GST</b><span>0.2147 %&nbsp;&nbsp;6,673.9 pF</span></div><div class="pv"><b>ICH  GSTg-A</b><span>0.2358 %&nbsp;&nbsp;2,485.2 pF</span></div><div class="pv"><b>ICHL  UST-A</b><span>0.2019 %&nbsp;&nbsp;4,188.7 pF</span></div><div class="pv"><b>ICL+ICLH  GST</b><span>0.2755 %&nbsp;&nbsp;10,414.5 pF</span></div><div class="pv"><b>ICL  GSTg-A</b><span>0.3253 %&nbsp;&nbsp;6,225.5 pF</span></div><div class="pv"><b>ICLH  UST-A</b><span>0.2014 %&nbsp;&nbsp;4,188.7 pF</span></div>
+        <p class="cr">성적서 기재 판정기준 · 사용품 보정역률 1.0 % 이하 (Corr. %PF)</p></div>
+      <a class="q" href="견적요청서.html?test=pf">이 시험 견적 요청 →</a>
+    </details>
+  </div>
+  <p class="itemnote">SFRA 는 아래 절에서 따로 설명합니다. 목적별 묶음은 일반적인 조합이며, 현장 사정에 맞춰 조정합니다. 절연유 분석(DGA)은 직접 수행하지 않습니다.</p>
 </section>
 
 <section id="sfra" class="wrap">
@@ -432,7 +666,7 @@
       <p>권선이 움직였는지는 전기적 수치만으로 알기 어렵습니다. SFRA는 20 Hz에서 2 MHz까지 쓸어 올리며
          변압기 고유의 응답을 기록합니다. 공장 출하 전에 남긴 지문과 현장 측정 응답을 겹쳐,
          어긋난 대역이 있는지 봅니다.</p>
-      <p>측정은 20 Hz ~ 2 MHz 전 대역에서 하고, 판독은 다음 세 대역을 중심으로 봅니다.
+      <p>측정은 20 Hz – 2 MHz 전 대역에서 하고, 판독은 다음 세 대역을 중심으로 봅니다.
          대역마다 드러나는 것이 다릅니다. 낮은 쪽은 철심, 가운데는 권선 전체의 변위,
          높은 쪽은 권선 내부 변형과 리드선 상태를 반영합니다.</p>
     </div>
@@ -442,6 +676,7 @@
       <div><span>고주파 600 kHz – 1 MHz</span><span>권선 내부 변형 · 리드선</span></div>
     </div>
   </div>
+  <p style="margin-top:22px"><a class="cta2" href="견적요청서.html?test=sfra">SFRA 견적 요청 →</a></p>
 </section>
 
 <section id="outputs" class="wrap">
@@ -463,12 +698,13 @@
   <table class="rigs">
     <thead><tr><th>장비</th><th>제조사</th><th>용도</th></tr></thead>
     <tbody>
-      <tr><td>TESTRANO 600</td><td>OMICRON</td><td>전압비 · 위상각 · 여자전류 · 임피던스 · 권선저항 · 절연역률</td></tr>
-      <tr><td>FRANEO 800</td><td>OMICRON</td><td>SFRA 주파수 응답</td></tr>
-      <tr><td>CPC 100</td><td>OMICRON</td><td>BCT 변류비 · 포화특성</td></tr>
-      <tr><td>IR5050</td><td>HIOKI</td><td>절연저항</td></tr>
+      <tr><td>TESTRANO 600<span class="mk">OMICRON</span></td><td>OMICRON</td><td>전압비 · 위상각 · 여자전류 · 임피던스 · 권선저항 · 절연역률</td></tr>
+      <tr><td>FRANEO 800<span class="mk">OMICRON</span></td><td>OMICRON</td><td>SFRA 주파수 응답</td></tr>
+      <tr><td>CPC 100<span class="mk">OMICRON</span></td><td>OMICRON</td><td>BCT 변류비 · 포화특성</td></tr>
+      <tr><td>IR5050<span class="mk">HIOKI</span></td><td>HIOKI</td><td>절연저항</td></tr>
     </tbody>
   </table>
+  <p class="fine" style="margin-top:14px">장비는 KOLAS 인정 교정기관 또는 제조사에서 1년 주기로 교정합니다. <a href="/cal/" style="color:var(--trace)">장비별 교정성적서 보기 →</a></p>
 
   <!-- 교보재 맛보기. 사진은 model/ 폴더에 함께 올린다. -->
   <div class="peek">
@@ -495,13 +731,23 @@
   <div class="shead"><h2>시험 문의</h2><p class="mono">시험 일정과 범위를 상담해 드립니다</p></div>
   <div class="contact">
     <div>
+      <p class="about">미래전력연구소(MIRAE POWER LAB)는 변압기 현장시험·진단 전문 업체입니다. 자체 보유·교정된 시험 장비로 현장에 출동하며, 측정부터 성적서 발행까지 직접 책임집니다. 현장 시험은 대표가 직접 나가 측정합니다.</p>
       <p>인수시험, 정기점검, 이상 발생 후 진단까지 맡습니다.
-         설비 사양과 시험 시점을 알려주시면 범위와 소요 시간을 정리해 회신드립니다.</p>
+         설비 사양과 시험 시점을 알려주시면 범위와 소요 시간을 정리해 영업일 3일 이내에 회신드립니다.</p>
       <p>기존 SFRA 측정 자료가 있으면 함께 주십시오 — 공장 출하 시험 기록이면 가장 좋습니다.
-         없으면 이번 측정이 다음 점검의 기준값이 됩니다.</p>
+         없으면 이번 측정이 다음 점검의 기준값이 됩니다.
+         다른 종목도 이전 성적서를 함께 보내 주시면 판정에 참고합니다.</p>
+      <ul class="promise">
+        <li><b>출동 권역</b> 전국</li>
+        <li><b>사고 후 진단</b> 영업일 기준 2일(48시간) 이내 출동</li>
+        <li><b>성적서</b> 시험 완료 후 영업일 3일 이내 PDF</li>
+        <li><b>자료</b> 보내 주신 명판 · 도면 자료는 해당 시험에만 쓰고 외부에 공개하지 않습니다</li>
+      </ul>
+      <p class="fine">판정은 IEC · IEEE 표준 및 발주처 · 제조사 기준에 맞춰 하고 기록합니다.
+         거래처 등록 서류(사업자등록증 · 통장 사본)는 요청하시면 바로 보내드립니다.</p>
       <!-- 견적 요청서 파일과 같은 폴더에 두면 그대로 열립니다.
            파일 이름을 바꾸면 여기 href 한 곳만 고치면 됩니다. -->
-      <a class="cta" href="견적요청서.html">시험 문의하기</a>
+      <a class="cta" href="견적요청서.html">견적 요청하기</a>
     </div>
     <table class="info">
       <tr><th>상호</th><td>미래전력연구소</td></tr>
@@ -509,8 +755,8 @@
       <tr><th>업종</th><td>변압기 시험 및 진단</td></tr>
       <tr><th>대표자</th><td>한승훈</td></tr>
       <tr><th>주소</th><td>대전광역시 유성구</td></tr>
-      <tr><th>전화</th><td class="mono"><a href="tel:01080010119">010-8001-0119</a></td></tr>
-      <tr><th>이메일</th><td class="mono"><a href="mailto:justin.hans@outlook.com">justin.hans@outlook.com</a></td></tr>
+      <tr><th>전화</th><td class="mono"><a href="tel:01080010119">010-8001-0119</a> <span style="font-family:Pretendard,sans-serif;letter-spacing:0;font-size:12px;color:var(--ink-3)">(대표 직통)</span></td></tr>
+      <tr><th>이메일</th><td class="mono"><a href="mailto:info@mrpower.kr">info@mrpower.kr</a></td></tr>
       <tr><th>시험기록판</th><td><a href="/find/">기록판 번호로 성적서 찾기</a></td></tr>
     </table>
   </div>
@@ -529,7 +775,7 @@ var IT=JSON.parse(document.getElementById("itemdata").textContent);
 /* 캔버스 색은 CSS 토큰에서 읽는다 — 팔레트를 :root 한 곳에서만 고치면 된다 */
 var RULE,INK,INK2,INK3,TRACE,TRACE2,BA1,BA2;
 function readTheme(){
-  var cs=getComputedStyle(document.documentElement);
+  var cs=getComputedStyle(document.getElementById("sfracv")||document.documentElement);
   function v(n){return cs.getPropertyValue(n).trim();}
   RULE=v("--rule"); INK=v("--ink"); INK2=v("--ink-2"); INK3=v("--ink-3");
   TRACE=v("--trace"); TRACE2=v("--trace-2");
@@ -554,14 +800,14 @@ var W=0,H=0,PX0=0,PX1=0,PY0=0,PY1=0,narrow=false;
 function fit(){
   var cw=cv.clientWidth||cv.parentNode.clientWidth||900;
   narrow=cw<620;
-  var ch=Math.round(cw*(narrow?0.92:0.40));
+  var ch=Math.round(cw*(narrow?0.70:0.56));
   var dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr);
   cv.style.height=ch+"px";
   g.setTransform(dpr,0,0,dpr,0,0);
   W=cw; H=ch;
   PX0=narrow?46:62; PX1=W-(narrow?8:14);
-  PY0=narrow?78:46; PY1=H-(narrow?66:58);
+  PY0=narrow?56:46; PY1=H-(narrow?50:72);
 }
 function sx(x){return PX0+(x-X0)/(X1-X0)*(PX1-PX0);}
 function sy(db){return PY0+(0-db)/100*(PY1-PY0);}
@@ -600,7 +846,7 @@ function marker(p,arr,color){
   txt(fmt(GRID[i]), Math.min(X+8,PX1-66), PY0+14, 12, al(INK2,.9), 400, "left", true);
 }
 function legend(pA,pB){
-  var lx=narrow?PX0-38:PX0+14, ly=narrow?22:PY0+18, gap=narrow?19:24;
+  var lx=narrow?PX0-38:PX0+14, ly=narrow?16:PY0+18, gap=narrow?17:24;
   if(pA>0){
     var a=Math.min(1,pA*4);
     g.strokeStyle=al(TRACE,a); g.lineWidth=2.2;
@@ -707,69 +953,38 @@ window.addEventListener("resize", function(){
      (원본은 여기서 0.9초 프레임으로 되돌아가 완성된 그래프가 풀렸다) */
   rt=setTimeout(function(){ fit(); render(raf? t : shownT); }, 150);
 });
-if(reduce) render(DUR);
-else{
-  render(0.9);
-  new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting && !raf && t===0) play(); });
-  },{threshold:.3}).observe(cv);
-}
+/* 처음부터 완성된 그래프를 그린다 — 느린 휴대폰에서 빈 격자만 보이면 「깨졌다」고 본다.
+   움직임은 「다시 보기」·권선 전환 때만 한 번 지나간다 */
+render(DUR);
 }
 
-/* ─────────── 시험 종목 카드 ─────────── */
-var DESC={
- ttr:["전 탭에서 권선비와 극성을 확인합니다. 17탭 3상이면 51회를 측정합니다.","IEC 60076-1"],
- pa:["측정 전압으로 벡터군을 판별해 명판 사양과 대조합니다.","승인 사양 대조"],
- exc:["상간 패턴과 이력으로 철심·권선의 이상을 봅니다. 절대 기준이 없는 참고 시험입니다.","패턴 · 이력 대비"],
- z:["명판값 대비와 상간 편차를 확인해 권선 변형 여부를 봅니다.","IEC 60076-1"],
- r:["기준온도로 환산해 상간 편차를 봅니다. 접속 불량과 단선을 잡아냅니다.","IEEE C57.152"],
- bct:["탭별 비오차와 극성을 확인합니다. 코어 등급에 따라 판정 한계가 다릅니다.","IEC 61869-2"],
- knee:["Knee point와 여자전류로 포화특성을 봅니다. 이력 대비로 판단합니다.","참고 시험"],
- ir:["권선 구간과 철심·클램프를 나눠 측정하고, 성극지수까지 확인합니다.","IEEE C57.152"],
- pf:["GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.","IEEE C57.152"]
-};
-var VL={pass:"적합", ref:"참고값", check:"확인 요", manual:"명판 대조"};
-var box=document.getElementById("items");
-if(box){
-  IT.forEach(function(it,n){
-    var d=DESC[it.key]||["",""];
-    var el=document.createElement("div");
-    el.className="item"; el.setAttribute("data-open","0");
-    var pid="p"+n;
-    el.innerHTML=
-      '<button type="button" aria-expanded="false" aria-controls="'+pid+'">'+
-        '<span class="tick">측정 예시 ▾</span>'+
-        '<h3>'+it.title+'</h3>'+
-        '<p class="en mono">'+it.en+'</p>'+
-        '<p>'+d[0]+'</p>'+
-        '<p class="std mono">'+d[1]+'</p>'+
-      '</button>'+
-      '<div class="panel" id="'+pid+'" hidden>'+
-        '<p class="hl">'+it.headline+
-          '<span class="vd '+(it.verdict==="pass"?"":it.verdict)+'">'+(VL[it.verdict]||"")+'</span></p>'+
-        it.rows.map(function(r){
-          return '<div class="pv"><b>'+r.lab+'</b><span>'+r.val+
-                 (r.dev?'&nbsp;&nbsp;'+r.dev:'')+'</span></div>';
-        }).join('')+
-        (it.more?'<div class="pv"><b>외 '+it.more+'건</b><span></span></div>':'')+
-        '<p class="cr">성적서 기재 판정기준 · '+(it.crit||'—')+'</p>'+
-      '</div>';
-    var btn=el.querySelector("button"), pan=el.querySelector(".panel");
-    btn.addEventListener("click", function(){
-      var open=el.getAttribute("data-open")==="1";
-      el.setAttribute("data-open", open?"0":"1");
-      btn.setAttribute("aria-expanded", open?"false":"true");
-      pan.hidden=open;
-      el.querySelector(".tick").textContent = open? "측정 예시 ▾" : "접기 ▴";
+/* ─────────── 시험 종목 — 목적별 강조 (카드는 HTML 에 직접 적혀 있다) ─────────── */
+var box=document.getElementById("items"), go=document.getElementById("purposego");
+Array.prototype.forEach.call(document.querySelectorAll(".purpose button"), function(btn){
+  btn.addEventListener("click", function(){
+    var on=btn.getAttribute("aria-pressed")!=="true";
+    Array.prototype.forEach.call(document.querySelectorAll(".purpose button"),function(o){o.setAttribute("aria-pressed","false");});
+    var keys=on? btn.getAttribute("data-p").split(","):[];
+    btn.setAttribute("aria-pressed", on?"true":"false");
+    box.classList.toggle("filtered", on);
+    var q=[];
+    Array.prototype.forEach.call(box.querySelectorAll("details.item"), function(d){
+      var hit=keys.indexOf(d.getAttribute("data-key"))>=0;
+      d.classList.toggle("hit", hit);
+      if(hit && q.indexOf(d.getAttribute("data-q"))<0) q.push(d.getAttribute("data-q"));
     });
-    box.appendChild(el);
+    if(on && btn.getAttribute("data-sfra")==="1") q.push("sfra");
+    go.hidden=!on; go.href="견적요청서.html"+(q.length?"?test="+q.join(","):"");
   });
-}
+});
 })();
 
 </script>
 
 <footer class="wrap">
+  <nav class="flinks" aria-label="바로가기">
+    <a href="/find/">성적서 찾기</a><a href="/cal/">교정성적서</a><a href="/model/">시험 설명용 모형</a><a href="견적요청서.html">견적 요청</a>
+  </nav>
   <span>미래전력연구소 · 사업자등록번호 401-15-83004</span>
   <span class="mono">MIRAE POWER LAB</span>
 </footer>
