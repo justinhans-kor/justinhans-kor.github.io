@@ -22,5 +22,6 @@ Disallow: /8
 Disallow: /9
 # 사내 현장기록 앱 (TEST NOTES)
 Disallow: /notes/
+Disallow: /notes-test/
 
 Sitemap: https://mrpower.kr/sitemap.xml
