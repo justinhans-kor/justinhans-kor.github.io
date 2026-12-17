@@ -495,6 +495,9 @@
   .promise li{padding:3px 0;}
   .promise b{display:inline-block;min-width:92px;color:var(--ink);font-weight:700;}
   @media (max-width:600px){.promise b{display:block;min-width:0;}}
+  /* 한글 소제목 · 머리글은 고정폭 글꼴을 쓰지 않는다 — 띄엄띄엄 읽히지 않게 (영문 .lat 만 고정폭) */
+  .shead p.mono,.hero .eyebrow.mono{font-family:inherit;letter-spacing:0;}
+  .hero .eyebrow .lat{font-family:Consolas,"D2Coding","SF Mono",Menlo,monospace;}
   /* 바닥글 바로가기 */
   footer.wrap{background:var(--panel);max-width:none;border-top:var(--bw) solid var(--rule);
     padding-left:max(28px,calc((100% - 1140px)/2 + 28px));padding-right:max(28px,calc((100% - 1140px)/2 + 28px));}
