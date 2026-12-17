@@ -278,6 +278,11 @@ h1{
 #fMaker{flex:0 0 118px}
 #fMakerEtc{flex:1 1 auto;min-width:0}
 #fMakerEtc[hidden]{display:none}
+/* 부싱 기준 글이 길어 휴대폰에서 줄 밖으로 나가던 것 — 제작사 아래 줄로 내려 접는다 (v3.3.9) */
+.mkrow{flex-wrap:wrap}
+#fMakerN{flex:1 1 100%;height:auto;line-height:1.45;white-space:normal;text-align:left;padding:1px 0 0 79px}
+#fMakerN:empty{display:none}
+#fMakerN .ivsub,#fMakerN .ivno{margin-left:0;margin-right:8px;display:inline-block}
 .ivno {margin-left:9px;font-size:11px;font-weight:700;color:#C8442B}
 .info em{font-family:var(--mono);font-size:10px;color:var(--mute);font-style:normal;flex:none}
 .info select{
@@ -1247,7 +1252,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
            보고서에서 읽어 채우되 화면에 내놓아 비었는지 보이게 하고 손으로도 고치게 둔다.
            표기가 «LS ELECTRIC · 엘에스» 처럼 흔들리므로 「기타」 뒤에 자유 입력을 붙인다.
            손으로 고르는 칸이라 읽어 온 값(BCT) 뒤, 맨 아래에 둔다. -->
-      <div class="irow"><span class="iname">제작사</span>
+      <div class="irow mkrow"><span class="iname">제작사</span>
         <select id="fMaker">
           <option value="">MAKER</option>
         </select>
