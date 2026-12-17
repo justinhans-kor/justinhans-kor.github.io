@@ -1036,6 +1036,42 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 .rb.dl{background:#fff;border:1px solid var(--line);color:var(--mute)}
 .rb.dl.arm{background:#C8442B;border-color:#C8442B;color:#fff}
 .empty{padding:22px 4px;text-align:center;font-size:12px;color:var(--mute)}
+/* ── v3.3.9 서고: 상태 줄 · 검색 · 현장 칩 · 회차 단추 · 비교 ── */
+.libstat{font-family:var(--mono);font-size:11px;color:var(--mute);margin:0 0 7px}
+.libstat b{color:var(--ink)}
+.libstat.warn{color:#C8442B;font-weight:700}
+.libq{display:flex;gap:6px;margin-bottom:6px}
+.libq input{flex:1;min-width:0;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:2px;
+  font-family:var(--sans);font-size:16px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
+.chips button{flex:0 0 auto;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:14px;background:#fff;
+  color:var(--mute);font-family:var(--sans);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.racts{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.racts button{height:26px;padding:0 8px;border:1px solid var(--line);border-radius:2px;background:#fff;
+  color:var(--navy);font-family:var(--sans);font-size:11px;font-weight:700;cursor:pointer}
+.racts .org{font-size:10px;color:var(--mute);align-self:center}
+.recbar{display:flex;gap:6px;margin:0 0 8px}
+.recbar[hidden]{display:none}
+.recbar button{flex:1;height:34px;border:1px solid var(--navy);border-radius:2px;background:#fff;color:var(--navy);
+  font-family:var(--sans);font-size:12.5px;font-weight:700;cursor:pointer}
+.recbar button:disabled{border-color:var(--line);color:var(--mute);cursor:default}
+.cmpbody{overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line);padding-top:6px}
+.cmpsum{background:#F7FAFC;border:1px solid #D6E3EA;border-radius:2px;padding:8px 9px;margin-bottom:8px;font-size:12px;line-height:1.55}
+.cmpsum .w{color:#C8442B;font-weight:700}
+.cmpsec{margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--navy)}
+.cmpt{width:100%;border-collapse:collapse;font-size:12px}
+.cmpt th{font-weight:400;color:var(--mute);text-align:right;padding:3px 4px;border-bottom:1px solid var(--line)}
+.cmpt th:first-child,.cmpt td:first-child{text-align:left}
+.cmpt td{padding:4px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
+.cmpt td.w{color:#C8442B;font-weight:700}
+.tycard{display:block;width:100%;text-align:left;padding:9px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;font-family:var(--sans)}
+.tycard b{font-size:13px;color:var(--ink)}
+.tycard span{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+#cmpsheet{z-index:55}
+.sheetft{flex-wrap:wrap}
+#oldBtn{flex:1 1 100%}
+.tyhd{font-size:11px;font-weight:700;color:var(--navy);margin:10px 0 2px}
 /* 저장 사용량 */
 .lsuse{
   margin-top:9px;font-family:var(--mono);font-size:10px;color:var(--mute);
@@ -1096,6 +1132,11 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 </header>
 
 <div class="wrap">
+  <!-- 회차 머리 (v3.3.9) — S/N 이 있을 때만 -->
+  <div class="recbar" id="recBar" hidden>
+    <button id="rbPrev">직전 회차 비교</button>
+    <button id="rbType">같은 타입</button>
+  </div>
   <!-- 온도 -->
   <section class="panel">
     <details class="tempbox2" id="tempBox" open>
@@ -1587,6 +1628,17 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 </div>
 
 <!-- 변경 이력 : 무엇이 언제 바뀌었는지 앱 안에 남긴다 -->
+<div class="sheet" id="cmpsheet" hidden>
+  <div class="sheetbg" id="cmpbg"></div>
+  <div class="sheetbox" role="dialog" aria-modal="true" aria-label="회차 비교">
+    <div class="sheethd">
+      <b id="cmpTitle">비교</b>
+      <button class="xbtn" id="cmpX">뒤로</button>
+    </div>
+    <div class="cmpbody" id="cmpBody"></div>
+  </div>
+</div>
+
 <div class="sheet" id="chsheet" hidden>
   <div class="sheetbg" id="chbg"></div>
   <div class="sheetbox" role="dialog" aria-modal="true" aria-label="변경 이력">
@@ -1596,6 +1648,18 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
     </div>
     <div class="chbox">
 
+      <div class="chver">
+        <h4>v3.3.9 <span>2026-12-17</span></h4>
+        <ul>
+          <li><b>성적서 서고로 쓰기</b> · 사무실 묶음 JSON(1년치)을 받아 현장에서 꺼내 보는 쓰임에 맞췄다</li>
+          <li><b>여러 파일 한꺼번에 가져오기</b> · 「가져오기」에서 JSON 여러 개를 함께 고른다. 같은 S/N+측정일은 나중에 저장된 쪽을 남긴다</li>
+          <li><b>목록 맨 위 상태 줄</b> · 총 건수 · 최신 측정일 · 저장공간 %. 80% 를 넘으면 붉게</li>
+          <li><b>찾기 · 현장 칩</b> · 고객명 · 공사명 · S/N 으로 찾고, 최근 현장(고객명) 8곳은 한 번에 고른다</li>
+          <li><b>직전 회차 비교</b> · 같은 S/N 의 바로 앞 회차와 나란히. 권선저항은 기준온도, 절연역률은 20℃ 환산값끼리. 맨 위에 기준을 넘은 항목과 변화가 큰 항목</li>
+          <li><b>같은 타입</b> · 정격전압·용량이 같은 변압기를 결선 → 제작사 순으로</li>
+          <li><b>1년 지난 회차 정리</b> · 가져온 회차만 지운다. 이 폰에서 직접 저장한 회차는 남긴다. 두 번 눌러 지우고 8초 안에 되돌린다</li>
+        </ul>
+      </div>
       <div class="chver">
         <h4>v3.3.8 <span>2026-12-02</span></h4>
         <ul>
@@ -1827,19 +1891,24 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
       </div>
       <button class="xbtn" id="sheetX">닫기</button>
     </div>
+    <div class="libstat" id="libStat"></div>
+    <div class="libq"><input id="recQ" type="search" placeholder="고객명 · 공사명 · S/N 찾기" aria-label="회차 찾기" autocomplete="off"></div>
+    <div class="chips" id="recChips" role="group" aria-label="최근 현장"></div>
     <div class="reclist" id="reclist"></div>
     <div class="lsuse" id="lsUse"></div>
     <div class="sheetft">
       <button id="expJson">JSON 내보내기</button>
       <button id="expCsv">CSV 내보내기</button>
       <button id="impBtn">가져오기</button>
+      <button id="oldBtn" hidden>1년 지난 회차 정리</button>
     </div>
+    <p class="snote" id="oldNote" hidden></p>
     <p class="snote">
       저장 위치는 이 브라우저 안(localStorage)입니다. 인터넷 기록 삭제·앱 재설치 시 사라지므로,
       현장 마무리 후 <b>JSON 내보내기</b>로 백업하시기 바랍니다.
       JSON은 가져오기로 그대로 복원되고, CSV는 엑셀 보고서 작업용(복원 불가)입니다.<br>아래 버튼은 <b>전체</b>, 각 행의 «내보내기»는 <b>그 건 하나만</b> 뽑습니다.
     </p>
-    <input type="file" id="impFile" accept=".json,application/json" hidden>
+    <input type="file" id="impFile" accept=".json,application/json" multiple hidden>
   </div>
 </div>
 
@@ -1879,7 +1948,7 @@ let wtiFromOil = false;   /* WTI 를 유온으로 대신 채웠는지. 저장·�
    권선온도·변류비 자릿수·극성 표기를 바로잡은 판이다 — 같은 원본을 읽어도
    3.3 과 3.3.1 은 다른 숫자를 낸다. 판번호가 없으면 JSON 만 보고 가릴 수 없다.
    문지기는 parseFloat 로 읽으므로("3.3.1" → 3.3) 셋째 자리가 붙어도 그대로 통과한다. */
-const APP_VER = "3.3.8";
+const APP_VER = "3.3.9";
 
 const $ = s => document.querySelector(s);
 
@@ -1948,6 +2017,7 @@ function tempDateUp(){
 }
 
 function snChipUp(){
+  try { recBarUp(); } catch(e){}
   const el = $("#snChip"), f = $("#fSn");
   if (!el || !f) return;
   const sn = (f.value || "").trim();
@@ -7909,6 +7979,7 @@ function updCount(){
 $("#saveRec").addEventListener("click", () => {
   const arr = lsLoad();
   const rec = collectRec();
+  delete rec.src;                         /* 이 폰에서 저장한 회차 — 정리 대상 아님 */
   rec.saved = new Date().toISOString();
 
   /* S/N 이 변압기 고유값이므로 S/N 을 먼저 본다.
@@ -7940,7 +8011,7 @@ $("#saveRec").addEventListener("click", () => {
     arr.unshift(rec);
   }
   curRecId = rec.id;
-  if (lsPut(arr)){ flashSave(over ? "\u2713 덮어씀" : "\u2713 저장"); updCount(); markSaved(); }
+  if (lsPut(arr)){ flashSave(over ? "\u2713 덮어씀" : "\u2713 저장"); updCount(); markSaved(); recBarUp(); }
 });
 
 /* ── 목록 ── */
@@ -7999,11 +8070,17 @@ document.addEventListener("keydown", e => {
 });
 
 function renderList(){
-  const arr = lsLoad();
+  const ALL = lsLoad();
+  libStatUp(ALL); chipsUp(ALL); oldUp(ALL);
+  const arr = libFilter(ALL);
   const box = $("#reclist");
   box.innerHTML = "";
-  if (!arr.length){
+  if (!ALL.length){
     box.innerHTML = '<p class="empty">저장된 현장이 없습니다.<br>값을 입력한 뒤 «현장 저장»을 누르세요.</p>';
+    return;
+  }
+  if (!arr.length){
+    box.innerHTML = '<p class="empty">찾는 회차가 없습니다.</p>';
     return;
   }
   arr.forEach(r => {
@@ -8011,10 +8088,11 @@ function renderList(){
     row.className = "recrow";
     const cur = (r.id === curRecId) ? ' cur' : '';
     row.innerHTML =
-      '<div class="meta"><div class="nm' + cur + '"></div><div class="sub"></div></div>' +
+      '<div class="meta"><div class="nm' + cur + '"></div><div class="sub"></div><div class="racts"></div></div>' +
       '<div class="rbs"></div>';
-    row.querySelector(".nm").textContent = recLabel(r) + recSeq(r, arr) + (cur ? "  ●" : "");
+    row.querySelector(".nm").textContent = recLabel(r) + recSeq(r, ALL) + (cur ? "  ●" : "");
     row.querySelector(".sub").textContent = recSub(r);
+    rowActs(row.querySelector(".racts"), r, ALL);
 
     const bs = row.querySelector(".rbs");
     let stepT = null;
@@ -8091,6 +8169,368 @@ function renderList(){
     box.appendChild(row);
   });
 }
+
+/* ══════════════════════════════════════════════════════════
+   v3.3.9 서고 — 사무실 묶음 JSON 을 현장에서 꺼내 보는 쓰임
+   상태 줄 · 찾기 · 현장 칩 · 직전 회차 비교 · 같은 타입 · 1년 지난 회차 정리
+   (2026-12-17 슬랙 #04 토론 실행안)
+   ══════════════════════════════════════════════════════════ */
+const YEAR_MS = 365 * 86400000;
+let libQ = "", libChip = "";
+
+const numv = v => {
+  if (v === undefined || v === null) return NaN;
+  const m = String(v).replace(/,/g, "").match(/-?\d+(\.\d+)?([eE][-+]?\d+)?/);
+  return m ? parseFloat(m[0]) : NaN;
+};
+const recDate = r => {
+  const d = String(((r.info || {}).fDate) || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  const t = new Date(r.saved || "");
+  return isNaN(t) ? "" : t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate());
+};
+const recSnOf = r => String(((r.info || {}).fSn) || "").trim();
+const recCustOf = r => String(((r.info || {}).fCust) || "").trim();
+/* 날짜 문자열은 그 날 0시(현지)로 */
+const dayMs = d => { const p = String(d).split("-").map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1).getTime(); };
+
+/* ── 상태 줄 ── */
+function libStatUp(all){
+  const el = $("#libStat"); if (!el) return;
+  const u = lsUsage();
+  const last = all.map(recDate).filter(Boolean).sort().pop() || "–";
+  const pct = u ? u.pct : NaN;
+  el.textContent = "";
+  const t = (s, bold) => { const x = document.createElement(bold ? "b" : "span"); x.textContent = s; el.appendChild(x); };
+  t("총 "); t(all.length + "건", 1); t(" · 최신 측정일 "); t(last, 1);
+  if (!isNaN(pct)){ t(" · 저장공간 "); t(pct.toFixed(0) + "%", 1); }
+  el.className = "libstat" + (pct >= 80 ? " warn" : "");
+}
+
+/* ── 찾기 · 현장 칩 (고객명 기준, 최근 측정일 순 8곳) ── */
+function chipsUp(all){
+  const box = $("#recChips"); if (!box) return;
+  const lastBy = new Map();
+  all.forEach(r => {
+    const c = recCustOf(r); if (!c) return;
+    const d = recDate(r);
+    if (!lastBy.has(c) || d > lastBy.get(c)) lastBy.set(c, d);
+  });
+  const top = Array.from(lastBy.entries()).sort((a, b) => b[1].localeCompare(a[1])).slice(0, 8).map(x => x[0]);
+  if (libChip && top.indexOf(libChip) < 0) top.unshift(libChip);
+  box.innerHTML = "";
+  box.hidden = !top.length;
+  const mk = (lab, val) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = lab;
+    b.setAttribute("aria-pressed", String(libChip === val));
+    b.addEventListener("click", () => { libChip = (libChip === val) ? "" : val; renderList(); });
+    box.appendChild(b);
+  };
+  if (top.length) mk("전체", "");
+  top.forEach(c => mk(c, c));
+}
+function libFilter(all){
+  const q = libQ.trim().toLowerCase();
+  return all.filter(r => {
+    if (libChip && recCustOf(r) !== libChip) return false;
+    if (!q) return true;
+    const i = r.info || {};
+    return [i.fCust, i.fPjt, i.fSn].some(v => String(v || "").toLowerCase().indexOf(q) >= 0);
+  });
+}
+(function(){
+  const q = $("#recQ");
+  if (q) q.addEventListener("input", () => { libQ = q.value; renderList(); });
+})();
+
+/* ── 목록 행 단추 ── */
+function prevOf(r, all){
+  const sn = recSnOf(r), d = recDate(r);
+  if (!sn) return null;
+  return all.filter(x => x !== r && x.id !== r.id && recSnOf(x) === sn && recDate(x) && recDate(x) < d)
+            .sort((a, b) => recDate(b).localeCompare(recDate(a)))[0] || null;
+}
+function rowActs(box, r, all){
+  const p = prevOf(r, all);
+  if (p){
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "직전 비교";
+    b.addEventListener("click", () => openCmp(p, r, "직전 회차 비교"));
+    box.appendChild(b);
+  }
+  const t = document.createElement("button");
+  t.type = "button"; t.textContent = "같은 타입";
+  t.addEventListener("click", () => openType(r));
+  box.appendChild(t);
+  const o = document.createElement("span");
+  o.className = "org";
+  o.textContent = r.src === "import" ? "가져옴" : "직접 저장";
+  box.appendChild(o);
+}
+
+/* ── 회차 머리 (화면에 S/N 이 있을 때) ── */
+function screenRec(){
+  try { return collectRec(); } catch(e){ return null; }
+}
+function recBarUp(){
+  const bar = $("#recBar"); if (!bar) return;
+  const sn = (($("#fSn") || {}).value || "").trim();
+  bar.hidden = !sn;
+  if (!sn) return;
+  const cur = { info:{ fSn:sn, fDate:(($("#fDate") || {}).value || "").trim() }, id:curRecId };
+  $("#rbPrev").disabled = !prevOf(cur, lsLoad());
+}
+$("#rbPrev").addEventListener("click", () => {
+  const cur = screenRec(); if (!cur) return;
+  cur.id = curRecId;
+  const p = prevOf(cur, lsLoad());
+  if (!p){ toast("같은 S/N 의 앞 회차가 없습니다"); return; }
+  openCmp(p, cur, "직전 회차 비교");
+});
+$("#rbType").addEventListener("click", () => { const cur = screenRec(); if (cur){ cur.id = curRecId; openType(cur); } });
+
+/* ── 비교·같은 타입 창 — 뒤로 가기 한 번에 닫힌다 ── */
+let cmpPushed = false;
+function cmpShow(title){
+  $("#cmpTitle").textContent = title;
+  $("#cmpsheet").hidden = false;
+  $("#cmpBody").scrollTop = 0;
+  if (!cmpPushed){ try { history.pushState({ tnCmp:1 }, ""); cmpPushed = true; } catch(e){} }
+}
+function cmpHide(){ $("#cmpsheet").hidden = true; }
+function cmpBack(){ if (cmpPushed){ history.back(); } else cmpHide(); }
+$("#cmpX").addEventListener("click", cmpBack);
+$("#cmpbg").addEventListener("click", cmpBack);
+addEventListener("popstate", () => { if (cmpPushed){ cmpPushed = false; cmpHide(); } });
+
+/* ── 회차 값 뽑기 (비교용) ──
+   권선저항: 그 회차의 WTI·재질로 기준온도 환산, mΩ 로 맞춤 (기준온도는 «이번» 회차 것)
+   절연역률: 20℃ 환산값(pfPickC) · 전압비: 명판비 대비 편차 % · 나머지는 측정값 그대로 */
+const R_MILLI = [1000, 1, 0.001];         /* Ω · mΩ · µΩ → mΩ */
+function rConv(rec, k, refT){
+  const v = numv((rec.r || [])[k]);
+  if (isNaN(v)) return NaN;
+  const side = (rec.r || []).length === 2 ? (k === 0 ? "H" : "X") : (k < 3 ? "H" : "X");
+  const u = R_MILLI[((rec.rU || {})[side]) || 0] || 1;
+  const m = (rec.matT === 225) ? 225 : 234.5;
+  const w = numv(rec.wti);
+  const f = isNaN(w) ? 1 : (m + refT) / (m + w);
+  return v * u * f;
+}
+function ttrDev(rec, k){
+  const t = numv((rec.t || [])[k]), n = numv(rec.tnom);
+  return (isNaN(t) || isNaN(n) || !n) ? NaN : (t - n) / n * 100;
+}
+function cmpRows(a, b){
+  /* 반환: [{sec, lab, A, B, unit, chg, chgKind:"pct"|"pp", warn}] — a = 앞(직전), b = 이번 */
+  const out = [];
+  const add = (sec, lab, va, vb, unit, kind, warn) => {
+    if (isNaN(va) && isNaN(vb)) return;
+    let chg = NaN;
+    if (!isNaN(va) && !isNaN(vb)){
+      chg = kind === "pp" ? vb - va : (va ? (vb - va) / Math.abs(va) * 100 : NaN);
+    }
+    out.push({ sec, lab, A:va, B:vb, unit, chg, kind, warn: warn || "" });
+  };
+  const nT = Math.max((a.t || []).length, (b.t || []).length);
+  for (let k = 0; k < nT; k++){
+    const da = ttrDev(a, k), db = ttrDev(b, k);
+    add("전압비", (TROWS[k] || k) + " 편차", da, db, "%", "pp",
+        (!isNaN(db) && Math.abs(db) > T_DEV_LIM) ? "편차 ±" + T_DEV_LIM + "% 초과" : "");
+  }
+  for (let k = 0; k < nT; k++){
+    add("전압비", (TROWS[k] || k) + " 여자전류", numv((a.e || [])[k]), numv((b.e || [])[k]), "", "pct");
+  }
+  PA_ROWS.forEach((lab, k) => add("위상각", lab, numv((a.pa || [])[k]), numv((b.pa || [])[k]), "V", "pct"));
+  [0, 1, 2].forEach(k => add("단락전류", "%Z " + (k + 1), numv((a.zp || [])[k]), numv((b.zp || [])[k]), "%", "pct"));
+  const refT = b.baseT === 85 ? 85 : 75;
+  const nR = Math.max((a.r || []).length, (b.r || []).length);
+  const rLab = nR === 2 ? ["A", "a"] : RROWS;
+  for (let k = 0; k < nR; k++){
+    const ra = rConv(a, k, refT), rb = rConv(b, k, refT);
+    const c = (!isNaN(ra) && !isNaN(rb) && ra) ? (rb - ra) / ra * 100 : NaN;
+    add("권선저항 (" + refT + "℃ 환산, mΩ)", rLab[k], ra, rb, "", "pct",
+        (!isNaN(c) && Math.abs(c) > 2) ? "직전 대비 ±2% 초과" : "");
+  }
+  const irA = {}, irB = {};
+  (a.ir || []).forEach(o => irA[o.lab] = numv(o.v));
+  (b.ir || []).forEach(o => irB[o.lab] = numv(o.v));
+  IR_ALL.forEach(l => {
+    const va = irA[l] === undefined ? NaN : irA[l], vb = irB[l] === undefined ? NaN : irB[l];
+    add("절연저항 (MΩ)", l, va, vb, "", "pct",
+        (!isNaN(va) && !isNaN(vb) && va > 0 && vb <= va / 2) ? "직전의 절반 이하" : "");
+  });
+  ["ICH", "ICL", "ICT"].forEach(n => {
+    const va = numv(pfPickC(a, "win", n)), vb = numv(pfPickC(b, "win", n));
+    add("절연역률 (20℃ 환산, %)", n, va, vb, "", "pp",
+        (!isNaN(vb) && vb >= 0.5) ? "0.5% 이상" : "");
+  });
+  ["H1", "H2", "H3", "H0"].forEach(n => {
+    add("부싱 C1 PF (%)", n, numv(pfPick(a.pf, "c1", n, "pf")), numv(pfPick(b.pf, "c1", n, "pf")), "", "pp");
+  });
+  return out;
+}
+const fmtN = v => {
+  if (isNaN(v)) return "–";
+  const a = Math.abs(v);
+  return a >= 1000 ? v.toFixed(0) : a >= 100 ? v.toFixed(1) : a >= 1 ? v.toFixed(3) : v.toFixed(4);
+};
+const fmtChg = (c, kind) => isNaN(c) ? "–" : (c >= 0 ? "+" : "") + (kind === "pp" ? c.toFixed(3) + "%p" : c.toFixed(1) + "%");
+
+function openCmp(a, b, title){
+  const rows = cmpRows(a, b);
+  const body = $("#cmpBody");
+  body.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "cmpsum";
+  const ln = (txt, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = txt; head.appendChild(d); };
+  ln((recLabel(b)) + " · " + (recDate(a) || "?") + " → " + (recDate(b) || "이번(화면)"));
+  if (recLabel(a) !== recLabel(b)) ln("비교 대상: " + recLabel(a) + (recCustOf(a) ? " · " + recCustOf(a) : ""));
+  const warns = rows.filter(x => x.warn);
+  warns.forEach(x => ln("주의 · " + x.sec.replace(/\s*\(.*\)/, "") + " " + x.lab + " — " + x.warn
+                        + " (" + fmtN(x.A) + " → " + fmtN(x.B) + ")", "w"));
+  const big = rows.filter(x => !x.warn && !isNaN(x.chg) && x.kind === "pct" && Math.abs(x.chg) >= 0.5)
+                  .sort((p, q) => Math.abs(q.chg) - Math.abs(p.chg)).slice(0, 3);
+  if (big.length) ln("변화 큰 항목 · " + big.map(x => x.sec.replace(/\s*\(.*\)/, "") + " " + x.lab + " " + fmtChg(x.chg, x.kind)).join(" · "));
+  if (!warns.length && !big.length) ln("기준을 넘거나 크게 바뀐 항목이 없습니다");
+  ln("참고 표시입니다 · 판정은 성적서 기준을 따릅니다 · SFRA·BCT 는 비교에서 뺌");
+  body.appendChild(head);
+
+  let sec = "", tb = null;
+  rows.forEach(x => {
+    if (x.sec !== sec){
+      sec = x.sec;
+      const h = document.createElement("div"); h.className = "cmpsec"; h.textContent = sec; body.appendChild(h);
+      const t = document.createElement("table"); t.className = "cmpt";
+      t.innerHTML = "<thead><tr><th></th><th>직전</th><th>이번</th><th>변화</th></tr></thead><tbody></tbody>";
+      body.appendChild(t); tb = t.tBodies[0];
+    }
+    const tr = document.createElement("tr");
+    [x.lab, fmtN(x.A), fmtN(x.B), fmtChg(x.chg, x.kind)].forEach((v, i) => {
+      const td = document.createElement("td"); td.textContent = v;
+      if (i === 3 && x.warn) td.className = "w";
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  if (!rows.length){
+    const p = document.createElement("p"); p.className = "empty"; p.textContent = "두 회차에 함께 있는 측정값이 없습니다.";
+    body.appendChild(p);
+  }
+  cmpShow(title);
+}
+
+/* ── 같은 타입 — ① 정격전압·용량 ② 결선 ③ 제작사 ── */
+const kvOf = v => { const x = numv(v); return isNaN(x) ? NaN : (x > 1000 ? x / 1000 : x); };
+const near = (a, b, tol) => !isNaN(a) && !isNaN(b) && Math.abs(a - b) <= Math.max(Math.abs(a), Math.abs(b)) * tol;
+const vecOf = r => String(r.vec || "").toUpperCase().replace(/[\s\-_]/g, "");
+const makerOf = r => { const i = r.info || {}; return String(i.fMaker === "기타" ? (i.fMakerEtc || "기타") : (i.fMaker || "")).trim(); };
+function judgeLine(r){
+  const bits = [];
+  const dv = [0, 1, 2].map(k => ttrDev(r, k)).filter(x => !isNaN(x));
+  if (dv.length){ const m = Math.max.apply(null, dv.map(Math.abs)); bits.push("전압비 편차 " + m.toFixed(2) + "%" + (m > T_DEV_LIM ? " 주의" : "")); }
+  const rr = (r.r || []).slice(0, 3).map(numv).filter(x => !isNaN(x));
+  if (rr.length === 3){ const avg = (rr[0] + rr[1] + rr[2]) / 3; const imb = (Math.max.apply(null, rr) - Math.min.apply(null, rr)) / avg * 100; bits.push("R 상간 " + imb.toFixed(1) + "%" + (imb > 2 ? " 주의" : "")); }
+  const pf = ["ICH", "ICL", "ICT"].map(n => numv(pfPickC(r, "win", n))).filter(x => !isNaN(x));
+  if (pf.length){ const m = Math.max.apply(null, pf); bits.push("PF " + m.toFixed(2) + "%" + (m >= 0.5 ? " 주의" : "")); }
+  return bits.join(" · ") || "판정 값 없음";
+}
+function openType(t){
+  const ti = t.info || {};
+  const v1 = kvOf(ti.fV1), v2 = kvOf(ti.fV2), cap = numv(ti.fCap);
+  const body = $("#cmpBody");
+  body.innerHTML = "";
+  const head = document.createElement("div"); head.className = "cmpsum";
+  head.textContent = "기준: " + (isNaN(v1) ? "?" : v1) + " / " + (isNaN(v2) ? "?" : v2) + " kV · "
+    + (isNaN(cap) ? "?" : cap) + " MVA · " + (t.vec || "결선 ?") + " · " + (makerOf(t) || "제작사 ?");
+  body.appendChild(head);
+  if (isNaN(v1) || isNaN(v2) || isNaN(cap)){
+    const p = document.createElement("p"); p.className = "empty";
+    p.textContent = "정보 탭의 1차·2차 전압과 정격용량이 있어야 같은 타입을 찾습니다.";
+    body.appendChild(p); cmpShow("같은 타입"); return;
+  }
+  const sn = recSnOf(t), vt = vecOf(t), mk = makerOf(t);
+  const hits = lsLoad().filter(r => {
+    if (sn && recSnOf(r) === sn) return false;          /* 같은 변압기는 「직전 회차 비교」 로 */
+    const i = r.info || {};
+    return near(kvOf(i.fV1), v1, 0.01) && near(kvOf(i.fV2), v2, 0.01) && near(numv(i.fCap), cap, 0.05);
+  }).map(r => ({ r, v: vt && vecOf(r) === vt, m: mk && makerOf(r) === mk }))
+    .sort((a, b) => (b.v - a.v) || (b.m - a.m) || recDate(b.r).localeCompare(recDate(a.r)));
+  const groups = [
+    ["결선 · 제작사까지 같음", h => h.v && h.m],
+    ["결선 같음", h => h.v && !h.m],
+    ["전압 · 용량만 같음", h => !h.v]
+  ];
+  let n = 0;
+  groups.forEach(([lab, fn]) => {
+    const g = hits.filter(fn).slice(0, 30);
+    if (!g.length) return;
+    const h = document.createElement("div"); h.className = "tyhd"; h.textContent = lab + " · " + g.length + "건"; body.appendChild(h);
+    g.forEach(x => {
+      const r = x.r, b = document.createElement("button");
+      b.type = "button"; b.className = "tycard";
+      const bb = document.createElement("b");
+      bb.textContent = (recCustOf(r) || "고객 ?") + " · " + (recDate(r) || "?") + " · " + recLabel(r);
+      const sp = document.createElement("span"); sp.textContent = judgeLine(r) + (makerOf(r) ? " · " + makerOf(r) : "") + (r.vec ? " · " + r.vec : "");
+      b.appendChild(bb); b.appendChild(sp);
+      b.addEventListener("click", () => openCmp(r, t, "같은 타입 비교"));
+      body.appendChild(b); n++;
+    });
+  });
+  if (!n){
+    const p = document.createElement("p"); p.className = "empty";
+    p.textContent = "전압 · 용량이 같은 다른 변압기가 서고에 없습니다.";
+    body.appendChild(p);
+  }
+  cmpShow("같은 타입");
+}
+
+/* ── 1년 지난 회차 정리 — 가져온 회차만, 두 번 눌러 지우고 8초 되돌리기 ── */
+let oldArmed = false, oldArmT = null, oldUndo = null, oldUndoT = null;
+function oldSplit(all){
+  const cut = Date.now() - YEAR_MS;
+  const isOld = r => { const d = recDate(r); return d && dayMs(d) < cut; };
+  return { del: all.filter(r => isOld(r) && r.src === "import"), keep: all.filter(r => isOld(r) && r.src !== "import") };
+}
+function oldUp(all){
+  const b = $("#oldBtn"), note = $("#oldNote"); if (!b) return;
+  if (oldUndo){ b.hidden = false; return; }
+  const s = oldSplit(all);
+  b.hidden = !s.del.length;
+  if (!oldArmed) b.textContent = "1년 지난 회차 정리 (" + s.del.length + "건)";
+  note.hidden = !(s.del.length || s.keep.length);
+  note.textContent = s.keep.length ? "직접 저장한 1년 지난 회차 " + s.keep.length + "건은 정리하지 않습니다." : "가져온 회차만 정리합니다 · 원본은 사무실 00 폴더에 있습니다.";
+}
+$("#oldBtn").addEventListener("click", () => {
+  const b = $("#oldBtn");
+  if (oldUndo){                                   /* 되돌리기 */
+    clearTimeout(oldUndoT);
+    const arr = lsLoad().concat(oldUndo);
+    oldUndo = null;
+    if (lsPut(arr)){ updCount(); renderList(); toast("되돌렸습니다"); }
+    return;
+  }
+  const s = oldSplit(lsLoad());
+  if (!s.del.length) return;
+  if (!oldArmed){
+    oldArmed = true; b.textContent = "한번 더 누르면 " + s.del.length + "건 정리";
+    clearTimeout(oldArmT);
+    oldArmT = setTimeout(() => { oldArmed = false; renderList(); }, 3500);
+    return;
+  }
+  clearTimeout(oldArmT); oldArmed = false;
+  const ids = new Set(s.del.map(r => r.id));
+  const next = lsLoad().filter(r => !ids.has(r.id));
+  if (lsPut(next)){
+    oldUndo = s.del;
+    b.textContent = "되돌리기 (" + s.del.length + "건)";
+    updCount(); renderList();
+    toast(s.del.length + "건 정리했습니다 · 8초 안에 되돌릴 수 있습니다");
+    oldUndoT = setTimeout(() => { oldUndo = null; renderList(); }, 8000);
+  }
+});
+setTimeout(() => { try { recBarUp(); } catch(e){} }, 0);
 
 /* ── 건별 내보내기 ──
    시험체크시트 작업은 워크북 1개 = 변압기 1건이므로,
@@ -8195,7 +8635,7 @@ function recKey(r){
   return (sn && dt) ? sn + "|" + dt : "";
 }
 const recT = r => { const t = Date.parse((r && r.saved) || ""); return isNaN(t) ? 0 : t; };
-function mergeInc(arr, inc){
+function mergeInc(arr, inc, mark){
   let add = 0, upd = 0, skip = 0, dup = 0;
   const ids = [];
   /* 폰에 이미 있던 같은 회차 중복 정리 — 최신 저장분만 남긴다 */
@@ -8211,6 +8651,7 @@ function mergeInc(arr, inc){
   }
   inc.forEach(r => {
     if (!r || typeof r !== "object") return;
+    if (mark) r.src = mark;               /* v3.3.9 — 가져온 회차 표시 (정리 대상) */
     let k = r.id ? arr.findIndex(x => x.id === r.id) : -1;
     const key = recKey(r);
     if (k < 0 && key) k = arr.findIndex(x => recKey(x) === key);
@@ -8389,7 +8830,7 @@ $("#jsFile").addEventListener("change", () => {
     }
 
     const arr = lsLoad();
-    const mg = mergeInc(arr, inc);
+    const mg = mergeInc(arr, inc, "import");
     let add = mg.add, upd = mg.upd;
     if (!lsPut(arr)) return;
     updCount(); renderList();
@@ -8413,25 +8854,41 @@ $("#jsFile").addEventListener("change", () => {
 });
 
 $("#impBtn").addEventListener("click", () => $("#impFile").click());
-$("#impFile").addEventListener("change", () => {
-  const f = $("#impFile").files[0];
-  if (!f) return;
-  const fr = new FileReader();
-  fr.onload = () => {
-    let inc = null;
-    try {
-      const o = JSON.parse(fr.result);
-      inc = Array.isArray(o) ? o : (o && Array.isArray(o.records) ? o.records : null);
-    } catch(e){ inc = null; }
-    if (!inc){ toast("읽을 수 없는 파일입니다 (JSON만 가능)"); $("#impFile").value = ""; return; }
-
-    const arr = lsLoad();
-    const mg = mergeInc(arr, inc);
-    let add = mg.add, upd = mg.upd;
-    if (lsPut(arr)){ updCount(); renderList(); toast("추가 " + add + "건 · 갱신 " + upd + "건" + mg.note); }
-    $("#impFile").value = "";
-  };
-  fr.readAsText(f, "utf-8");
+$("#impFile").addEventListener("change", async () => {
+  /* v3.3.9 — 여러 파일을 한꺼번에. 사무실 묶음(TN_묶음_날짜.json)도 그대로 받는다. */
+  const files = Array.from($("#impFile").files || []);
+  $("#impFile").value = "";
+  if (!files.length) return;
+  const read = f => new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.onerror = () => res(null);
+    fr.readAsText(f, "utf-8");
+  });
+  let inc = [], bad = 0, old = 0;
+  for (const f of files){
+    const txt = await read(f);
+    let o = null, recs = null;
+    try { o = JSON.parse(txt); recs = Array.isArray(o) ? o : (o && Array.isArray(o.records) ? o.records : null); }
+    catch(e){ recs = null; }
+    if (!recs){ bad++; continue; }
+    /* JSON 불러오기와 같은 판번호 거름망 — 권선저항 단위가 어긋난 구판은 받지 않는다 */
+    const av = parseFloat(String((o && !Array.isArray(o) && o.appVer) || ""));
+    const ru = (((recs[0] || {}).pf) || {}).ru;
+    if (!Array.isArray(o) && (isNaN(av) || av < 3.3) && ru !== 1){ old++; continue; }
+    inc = inc.concat(recs);
+  }
+  if (!inc.length){
+    toast(bad ? "읽을 수 없는 파일입니다 (JSON만 가능)" : "v3.3 미만 파일입니다 · v3.3 이상에서 다시 내보내세요");
+    return;
+  }
+  const arr = lsLoad();
+  const mg = mergeInc(arr, inc, "import");
+  if (lsPut(arr)){
+    updCount(); renderList(); recBarUp();
+    toast("파일 " + files.length + "개 · 추가 " + mg.add + "건 · 갱신 " + mg.upd + "건" + mg.note
+          + (bad ? " · 못 읽음 " + bad : "") + (old ? " · 구판 " + old : ""));
+  }
 });
 
 updCount();
