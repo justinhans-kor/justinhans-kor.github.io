@@ -451,11 +451,9 @@
   /* 히어로 2단 — 왼쪽 글 · 오른쪽 계측 패널(밝은 화면에서도 패널만 어둡게) */
   .hero.wrap{padding:56px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
     gap:44px;align-items:center;}
-  .heroplot{margin:0;border:var(--bw) solid #24333A;border-radius:var(--r);background:#0E1519;
-    padding:14px 14px 10px;color-scheme:dark;
-    --paper:#0E1519;--paper-2:#141E23;--ink:#E6EFEC;--ink-2:#A9BDB6;--ink-3:#75908A;--rule:#24333A;
-    --trace:#5FD0AE;--trace-2:#E8A33D;--band-a1:.030;--band-a2:.055;
-    --accent-bg:#5FD0AE;--accent-bg-hover:#7FE0C0;--accent-fg:#0B1416;}
+  /* 그래프 판은 페이지 밝기를 따른다 — 밝은 모드는 흰 판, 어두운 모드는 어두운 계측 패널 (2026-12-17 대표 결정) */
+  .heroplot{margin:0;border:var(--bw) solid var(--rule);border-radius:var(--r);background:var(--surface);
+    padding:14px 14px 10px;}
   .heroplot .cmpbar{color:var(--ink-3);}
   .heroplot .cmpbar button{color:var(--ink-2);}
   .heroplot .segs button.on{color:var(--accent-fg);}
