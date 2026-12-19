@@ -282,6 +282,9 @@ h1{
 .mkrow{flex-wrap:wrap}
 #fMakerN{flex:1 1 100%;height:auto;line-height:1.45;white-space:normal;text-align:left;padding:1px 0 0 79px}
 #fMakerN:empty{display:none}
+/* BCT 조·탭 수 뒤의 등급 요약이 길면 휴대폰에서 줄 밖으로 나가던 것 — 줄바꿈해 칸 안에 둔다 (12/19) */
+#fBctN{height:auto;min-height:31px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;padding:6px 5px 4px 0}
+#fBctN .ivsub,#fBctN .ivno{display:inline-block}
 #fMakerN .ivsub,#fMakerN .ivno{margin-left:0;margin-right:8px;display:inline-block}
 .ivno {margin-left:9px;font-size:11px;font-weight:700;color:#C8442B}
 .info em{font-family:var(--mono);font-size:10px;color:var(--mute);font-style:normal;flex:none}
@@ -1251,7 +1254,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
         </span>
       </div>
       <!-- BCT 는 명판 항목이 아니라 «읽어 온 결과» 다. 명판 사이에 끼면 흐름이 끊긴다. -->
-      <div class="irow"><span class="iname">BCT</span>
+      <div class="irow bctrow"><span class="iname">BCT</span>
         <span class="ival" id="fBctN">–</span></div>
 
       <!-- 제작사는 «판정을 바꾸는» 값이다 — LS 는 부싱 C1 기준이 0.7%, 나머지는 0.5%.
