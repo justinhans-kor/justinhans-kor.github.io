@@ -611,7 +611,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <section class="sec send">
   <h2><span class="n">07</span> 보내기 <span class="note">메일을 권합니다</span></h2>
   <div class="pad">
-    <button class="go" id="bMail" type="button">① 내용 복사 → ② 메일로 보내기 <em>붙여넣고 전송</em></button>
+    <button class="go" id="bMail" type="button">메일로 보내기 <em id="mailWhy">내용이 채워진 메일 창이 열립니다 — 전송만 누르세요</em></button>
     <p class="s2">다른 방법으로 보내시려면</p>
     <div class="s2row">
       <a class="go sms hide" id="bSms">문자 열기 <em id="smsWhy">본문까지 채워져 열립니다</em></a>
@@ -1277,6 +1277,13 @@ if(KAKAO_CHAT){
 
 /* 메일 — 내용을 복사해 두고 «제목만 채운» 메일 창을 연다.
    붙여넣어야 보내진다. 그 대신 보낸편지함에 읽을 수 있는 기록이 그대로 남는다. */
+/* 메일 주소(mailto)에 본문을 얼마나 실을 수 있는가 — 휴대폰 · Mac 메일은 길어도 받고,
+   Windows(Outlook 등)는 약 2,000자에서 자른다. 단추 아래 작은 글씨도 여기에 맞춘다. */
+var MAIL_MAX = (/Android|iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)) ? 60000 : 1900;
+(function(){
+  var w = $('#mailWhy');
+  if(w && MAIL_MAX < 60000) w.textContent = '메일 창이 열리고 내용은 복사됩니다 — 붙여넣고 전송';
+})();
 $('#bMail').onclick = function(){
   var btn = this;
   if(btn.dataset.lock) return;                     // 연타 방지 — 5초 동안 다시 안 열린다
@@ -1284,11 +1291,21 @@ $('#bMail').onclick = function(){
   btn.dataset.lock = '1'; btn.setAttribute('aria-disabled','true'); btn.style.opacity = '.55';
   setTimeout(function(){ delete btn.dataset.lock; btn.removeAttribute('aria-disabled'); btn.style.opacity = ''; }, 5000);
   var text = fullText(d);
-  copyNow(text);                                   // 동기로 먼저 끝내 둔다
-  location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d));
+  copyNow(text);                                   // 동기로 먼저 끝내 둔다 — 메일 앱이 본문을 잘라도 붙여넣을 수 있게
+  /* 2026-12-19 대표 결정 — 버튼 하나에 두 단계(복사 → 붙여넣기)가 헷갈린다.
+     본문까지 채운 메일 창을 연다. 다만 메일 앱이 받는 주소 길이에 한계가 있어
+     (PC 의 Outlook 등은 약 2,000자에서 자른다) 길면 예전처럼 «복사 + 제목만» 으로 연다.
+     한글은 주소 안에서 한 글자가 9자가 되므로 PC 에서는 대개 길이를 넘는다. */
+  var full = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d)) +
+             '&body=' + encodeURIComponent(text);
+  var fits = full.length <= MAIL_MAX;
+  location.href = fits ? full
+                       : 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d));
   /* 용량이나 전압을 비운 변압기가 있으면 명판 사진을 한 번 더 부탁한다 (2026-12-18 토론 — 빈칸으로 온 건) */
   var noSpec = d.trs.some(function(t){ return !t.cap || !t.volt; });
-  sendMsg('접수번호 <b>' + esc(d.no) + '</b> — 내용이 <b>복사</b>되었습니다. 열린 메일 창에 <b>붙여넣고 전송</b>해 주세요. ' +
+  sendMsg('접수번호 <b>' + esc(d.no) + '</b> — ' +
+          (fits ? '메일 창에 <b>내용이 채워져</b> 있습니다. <b>전송</b>만 눌러 주세요. 본문이 비어 있으면 붙여넣기(복사해 두었습니다)를 해 주세요. '
+                : '내용이 길어 메일 창에 다 넣지 못했습니다. <b>복사</b>해 두었으니 열린 메일 창에 <b>붙여넣고 전송</b>해 주세요. ') +
           (noSpec ? '<br><b>용량 · 전압을 비운 변압기가 있습니다 — 명판 사진을 꼭 함께 첨부해 주세요.</b> ' : '') +
           '끝의 긴 줄도 함께 보내주셔야 합니다.' +
           '<br>도면 · 명판 사진이 있으면 이때 함께 첨부해 주세요.' +
