@@ -180,6 +180,9 @@ label{
   color:var(--muted);
 }
 label .req{color:var(--bad); margin-left:3px}
+.oltc-hint.hide{display:none}
+.oltc-hint{font-size:12px; color:var(--muted); margin-top:5px; line-height:1.45}
+select.bad{border-color:var(--bad)}
 label .opt{
   margin-left:5px; padding:1px 6px; border-radius:var(--r); background:var(--sunk);
   border:1px solid var(--line); color:var(--muted); font-size:9px;
@@ -747,12 +750,14 @@ function trRow(){
       '<div class="f"><label>대수</label><input data-k="qty" type="number" min="1" step="1" value="1"></div>' +
       '<div class="f"><label>용량</label><input data-k="cap" placeholder="70 MVA, 4000 kVA"></div>' +
       '<div class="f"><label>전압 (권선별)</label><input data-k="volt" placeholder="154 / 22.9 kV · 3권선이면 345 / 154 / 22.9"></div>' +
+      '<div class="f"><label>OLTC 부하시 탭절환 <span class="req">*</span></label><select data-k="oltc">' +
+        '<option value="">선택해 주세요</option><option>있음</option><option>없음</option>' +
+        '<option value="모름">모름 (명판 사진으로 확인)</option></select>' +
+        '<div class="oltc-hint hide">명판 사진을 함께 보내 주세요 — OLTC 가 있으면 대당 약 1.6시간이 더 걸려, 일정은 «있음» 기준으로 넉넉히 잡았습니다.</div></div>' +
     '</div>' +
     '<div class="grid extra">' +
       '<div class="f"><label>부싱 CT 수량</label><input data-k="bct" placeholder="6 · 없으면 0"></div>' +
       '<div class="f"><label>부싱 개수 (C1 대상)</label><input data-k="bush" placeholder="6"></div>' +
-      '<div class="f"><label>OLTC 부하시 탭절환</label><select data-k="oltc">' +
-        '<option>없음</option><option>있음</option><option>모름</option></select></div>' +
       '<div class="f"><label>제조사</label><input data-k="maker" placeholder="LS, 효성"></div>' +
       '<div class="f"><label>제조번호 S/N</label><input data-k="sn" placeholder="예) 1234567-01"></div>' +
       '<div class="f"><label>절연 방식</label><select data-k="ins">' +
@@ -760,14 +765,14 @@ function trRow(){
       '<div class="f"><label>상(相)</label><select data-k="ph">' +
         '<option>3상</option><option>단상</option></select></div>' +
     '</div>' +
-    '<button type="button" class="more-tr">+ 자세히 (부싱 · OLTC · 제조사)</button>';
+    '<button type="button" class="more-tr">+ 자세히 (부싱 · 제조사 · S/N)</button>';
   $('.del', d).onclick = function(){
     if($$('#trs .tr').length <= 1){ flash('변압기는 최소 한 대가 필요합니다.', true); return; }
     d.remove(); renumber(); drawCalc(); drawBudget();
   };
   $('.more-tr', d).onclick = function(){
     var open = d.classList.toggle('open');
-    this.textContent = open ? '− 자세히 접기' : '+ 자세히 (부싱 · OLTC · 제조사)';
+    this.textContent = open ? '− 자세히 접기' : '+ 자세히 (부싱 · 제조사 · S/N)';
   };
   return d;
 }
@@ -782,6 +787,14 @@ function renumber(){
   d1.addEventListener('input', function(){ if(d1.value) tb.checked = false; });
   tb.addEventListener('change', function(){ if(tb.checked){ d1.value = ''; d1.classList.remove('bad'); } });
 })();
+/* OLTC «모름» 을 고르면 안내 한 줄 */
+document.addEventListener('change', function(e){
+  var sel = e.target;
+  if(!sel.matches || !sel.matches('select[data-k="oltc"]')) return;
+  sel.classList.remove('bad');
+  var h = sel.parentNode.querySelector('.oltc-hint');
+  if(h) h.classList.toggle('hide', sel.value !== '모름');
+});
 $('#addTr').onclick = function(){
   $('#trs').appendChild(trRow()); renumber(); drawCalc(); drawBudget();
 };
@@ -909,7 +922,7 @@ function estimate(d){
     var per = 0;
     items.forEach(function(k){
       var m = RATES.minPerItem[k] || 0;
-      if(t.oltc === '있음' && RATES.oltcExtra[k]) m += RATES.oltcExtra[k];
+      if((t.oltc === '있음' || t.oltc === '모름') && RATES.oltcExtra[k]) m += RATES.oltcExtra[k];
       /* BCT 관련 시험은 부싱 CT 개수만큼 되풀이한다.
          수량을 안 적었으면 시간을 셀 수 없다 — 0분으로 삼키지 말고 알린다. */
       if(k === 'bct' || k === 'knee'){
@@ -1072,6 +1085,12 @@ function validate(){
   /* 예산은 선택 — 비워 두면 «미정 · 견적 후 협의» 로 나간다 (2026-12-18 토론) */
   BUD_MISS = false; drawBudget();
   if(!d.items.length && !d.etc) miss.push('시험 항목');
+  /* OLTC 는 꼭 고르게 한다 — 처음 값 «없음» 으로 넘어와 시간이 틀어지던 것 (2026-12-19 대표 · 피대리 · 클대리) */
+  var oltcMiss = 0;
+  $$('#trs .tr select[data-k="oltc"]').forEach(function(sel){
+    var bad = !sel.value; sel.classList.toggle('bad', bad); if(bad) oltcMiss++;
+  });
+  if(oltcMiss) miss.push('OLTC 유무' + (d.trs.length > 1 ? ' (' + oltcMiss + '종)' : '') + ' — 모르시면 «모름»');
   /* 회신을 «이메일» 로 골랐으면 이메일 주소가 있어야 한다 (2026-12-19 피대리2) */
   var cm = $('#coMail'), needMail = (d.co.reply === '이메일') && !d.co.mail;
   if(cm) cm.classList.toggle('bad', needMail);
@@ -1080,7 +1099,7 @@ function validate(){
     flash('아직 안 채워진 곳이 있습니다 — ' + miss.join(', ') +
           (needMail ? ' (전화로 회신받으시려면 「회신 방법」을 전화로 바꾸셔도 됩니다)' : ''), true);
     /* 덜 채운 칸이 접힌 절 안에 있으면 그 절을 펼쳐야 보인다 */
-    var f = $('input.bad') || $('.stepper.bad');
+    var f = $('input.bad') || $('select.bad') || $('.stepper.bad');
     if(!f && !d.items.length && !d.etc) f = $('#items');
     if(f){
       var sec = f.closest('details.sec');
@@ -1389,6 +1408,7 @@ $('#bMail').onclick = function(){
                        : 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d));
   /* 용량이나 전압을 비운 변압기가 있으면 명판 사진을 한 번 더 부탁한다 (2026-12-18 토론 — 빈칸으로 온 건) */
   var noSpec = d.trs.some(function(t){ return !t.cap || !t.volt; });
+  var oltcUnk = d.trs.some(function(t){ return t.oltc === '모름'; });
   sendMsg('<ol class="steps">' +
           '<li>' + (fits ? '열린 메일 창에서 <b>전송</b>을 눌러 주세요.' +
                            (short ? ' PC 메일에는 요약만 실립니다 — 상세는 끝의 긴 줄에 들어 있습니다.' : '') +
@@ -1396,6 +1416,7 @@ $('#bMail').onclick = function(){
                          : '열린 메일 창에 <b>붙여넣고 전송</b>해 주세요(내용이 길어 복사해 두었습니다).') +
           ' 끝의 긴 줄은 지우지 말아 주세요.</li>' +
           '<li>' + (noSpec ? '<b>용량 · 전압을 비운 변압기가 있습니다 — 명판 사진을 꼭 첨부해 주세요.</b>'
+                 : oltcUnk ? '<b>OLTC 를 «모름» 으로 고르셨습니다 — 명판 사진을 꼭 첨부해 주세요.</b>'
                            : '도면 · 명판 사진이 있으면 함께 첨부해 주세요.') + '</li>' +
           '<li>메일 창이 열리지 않았다면 아래 <b>[전체 복사]</b> 를 눌러 <b>' + esc(MAIL_TO) + '</b> 로 보내 주세요.</li>' +
           '</ol>' +
@@ -1454,7 +1475,7 @@ function restore(d){
     var el = trRow();
     $$('[data-k]', el).forEach(function(i){ if(t[i.dataset.k] != null) i.value = t[i.dataset.k]; });
     /* 부수 항목에 값이 있으면 [자세히] 를 펼쳐 보이게 한다 */
-    var hasExtra = ['bct','bush','maker','sn'].some(function(k){ return t[k]; }) || t.oltc === '있음';
+    var hasExtra = ['bct','bush','maker','sn'].some(function(k){ return t[k]; });
     if(hasExtra){
       el.classList.add('open');
       $('.more-tr', el).textContent = '− 자세히 접기';
