@@ -1104,6 +1104,27 @@ function fullText(d){
     '\nQREQ1:' + pack(d);
 }
 
+/* 짧은 본문 — Windows PC 처럼 메일 주소 길이가 짧은 곳에서 «전송만» 으로 끝나게 (2026-12-19 대표 결정 B).
+   시험 항목은 영문 약어로 적어 길이를 아낀다(한글은 주소 안에서 9배로 부푼다).
+   자세한 내용은 맨 끝 긴 줄(QREQ1)에 다 들어 있고 접수함이 그 줄을 읽는다. */
+var ITEM_ABBR = { ttr:'TTR', sc:'%Z', wr:'WR', ir:'IR', pf:'PF', bpf:'Bushing C1', bpf2:'Bushing C2',
+                  bct:'BCT', knee:'Knee', sfra:'SFRA' };
+function shortText(d){
+  var n = 0;
+  d.trs.forEach(function(t){ n += Math.max(1, parseInt(t.qty,10) || 1); });
+  var it = d.items.map(function(k){ return ITEM_ABBR[k] || k; });
+  if(d.etc) it.push('기타');
+  return '■ 변압기 현장시험 견적 요청 ' + (d.no || qno()) +
+    '\n' + d.co.name + ' / ' + d.co.per +
+    '\n' + d.site.name + ' · ' + (d.site.d1 || '일정 협의') +
+    '\n변압기 ' + n + '대 · ' + it.join(', ') +
+    '\n(상세는 아래 줄)' +
+    '\nQREQ1:' + pack(d);
+}
+/* 짧은 본문과 함께 쓰는 짧은 제목 — 「[견적요청]」 과 접수번호는 남긴다(매시간 확인 예약이 이것으로 찾는다) */
+function mailSubjectShort(d){
+  return '[견적요청] ' + d.co.name + ' (' + (d.no || qno()) + ')';
+}
 function mailSubject(d){
   return '[견적요청] ' + d.site.name + ' 변압기 현장시험 — ' + d.co.name + ' (' + (d.no || qno()) + ')';
 }
@@ -1282,7 +1303,7 @@ if(KAKAO_CHAT){
 var MAIL_MAX = (/Android|iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)) ? 60000 : 1900;
 (function(){
   var w = $('#mailWhy');
-  if(w && MAIL_MAX < 60000) w.textContent = '메일 창이 열리고 내용은 복사됩니다 — 붙여넣고 전송';
+  /* PC 도 짧은 본문이 들어가므로 같은 안내. 아주 긴 요청만 예외로 복사로 넘어간다 */
 })();
 $('#bMail').onclick = function(){
   var btn = this;
@@ -1298,13 +1319,20 @@ $('#bMail').onclick = function(){
      한글은 주소 안에서 한 글자가 9자가 되므로 PC 에서는 대개 길이를 넘는다. */
   var full = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d)) +
              '&body=' + encodeURIComponent(text);
-  var fits = full.length <= MAIL_MAX;
+  var fits = full.length <= MAIL_MAX, short = false;
+  if(!fits){                                       // PC — 짧은 본문으로 다시 맞춰 본다
+    var sh = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubjectShort(d)) +
+             '&body=' + encodeURIComponent(shortText(d));
+    if(sh.length <= MAIL_MAX){ full = sh; fits = true; short = true; }
+  }
   location.href = fits ? full
                        : 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d));
   /* 용량이나 전압을 비운 변압기가 있으면 명판 사진을 한 번 더 부탁한다 (2026-12-18 토론 — 빈칸으로 온 건) */
   var noSpec = d.trs.some(function(t){ return !t.cap || !t.volt; });
   sendMsg('접수번호 <b>' + esc(d.no) + '</b> — ' +
-          (fits ? '메일 창에 <b>내용이 채워져</b> 있습니다. <b>전송</b>만 눌러 주세요. 본문이 비어 있으면 붙여넣기(복사해 두었습니다)를 해 주세요. '
+          (fits ? '메일 창에 <b>내용이 채워져</b> 있습니다. <b>전송</b>만 눌러 주세요. ' +
+                  (short ? '(PC 메일은 길이 제한이 있어 요약만 실었습니다 — 자세한 내용은 끝의 긴 줄에 다 들어 있습니다.) ' : '') +
+                  '본문이 비어 있으면 붙여넣기(전체 내용을 복사해 두었습니다)를 해 주세요. '
                 : '내용이 길어 메일 창에 다 넣지 못했습니다. <b>복사</b>해 두었으니 열린 메일 창에 <b>붙여넣고 전송</b>해 주세요. ') +
           (noSpec ? '<br><b>용량 · 전압을 비운 변압기가 있습니다 — 명판 사진을 꼭 함께 첨부해 주세요.</b> ' : '') +
           '끝의 긴 줄도 함께 보내주셔야 합니다.' +
