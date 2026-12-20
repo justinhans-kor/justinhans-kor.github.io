@@ -1132,6 +1132,9 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 #zxrows tr.zsum td.lab2{font-size:10px;font-weight:600;color:var(--mute)}
 .t1ph{height:30px;font-size:13px;padding:0 4px;border-radius:6px;margin-left:6px}
 .t1phI{flex:1;margin-left:0;height:34px;font-size:14px}
+#scrows td.schd{font-size:11px;color:#1E2761;padding:8px 2px 2px;text-align:left}
+#scrows small{font-size:9px;color:#8A97A4}
+#trows td.lab small.sctl{display:block;font-size:8.5px;color:#8A97A4;font-weight:600;line-height:1.1}
 </style>
 </head>
 <body>
@@ -1248,11 +1251,14 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
           <option>YNyn0</option>
           <option>YNd1</option>
           <option>YNd11</option>
+          <option>Yd1</option>
+          <option>Yd11</option>
           <option>Dyn1</option>
           <option>Dyn11</option>
           <option>Dd0</option>
           <option>Ii0</option>
           <option>Ii6</option>
+          <option>SCOTT</option>
         </select>
         </span>
       </div>
@@ -1414,7 +1420,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
         <select id="fVec2" aria-label="결선">
           <option value="">VECTOR GROUP</option>
           <option>YNyn0+d1</option><option>YNyn0</option><option>YNd1</option>
-          <option>YNd11</option><option>Dyn1</option><option>Dyn11</option><option>Dd0</option><option>Ii0</option><option>Ii6</option>
+          <option>YNd11</option><option>Yd1</option><option>Yd11</option><option>Dyn1</option><option>Dyn11</option><option>Dd0</option><option>Ii0</option><option>Ii6</option><option>SCOTT</option>
         </select>
       </span>
     </div>
@@ -1426,7 +1432,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
           <div class="vhint" id="vhint">7개 값 입력 시 표시</div>
         </div>
       </div>
-      <div class="tcol"><table><tbody id="parows"></tbody></table></div>
+      <div class="tcol"><table><tbody id="parows"></tbody><tbody id="scrows" hidden></tbody></table></div>
     </div>
     <div class="pamsg" id="paMsg"></div>
   </section>
@@ -1532,7 +1538,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
     </div>
     <table>
       <thead>
-        <tr><th class="l">상</th><th>실측비</th><th>편차</th><th>여자전류</th></tr>
+        <tr><th class="l" id="tHdL">상</th><th>실측비</th><th>편차</th><th>여자전류</th></tr>
       </thead>
       <tbody id="trows"></tbody>
     </table>
@@ -1550,9 +1556,9 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
       </div>
       <div class="curve"><svg id="tgSvg" viewBox="0 0 320 132" role="img" aria-label="탭별 전압비 곡선"></svg></div>
       <div class="rglg">
-        <span><i style="background:#C8442B"></i><b>A</b></span>
-        <span><i style="background:#C9922B"></i><b>B</b></span>
-        <span><i style="background:#2B62C8"></i><b>C</b></span>
+        <span><i style="background:#C8442B"></i><b id="tgL0">A</b></span>
+        <span><i style="background:#C9922B"></i><b id="tgL1">B</b></span>
+        <span><i style="background:#2B62C8"></i><b id="tgL2">C</b></span>
         <em id="tgNote"></em>
       </div>
     </div>
@@ -2192,7 +2198,8 @@ function tabHas(i){
     case 0: return true;                                   /* 정보는 늘 쓴다 */
     case 1: return any(["in_t0","in_t1","in_t2","in_e0","in_e1","in_e2"])
                 || !!((pfData || {}).ttr || []).length;
-    case 2: return any(["pa0","pa1","pa2","pa3","pa4","pa5","pa6"]);
+    case 2: return any(["pa0","pa1","pa2","pa3","pa4","pa5","pa6"])
+                || any([...Array(14).keys()].map(k => "sc"+k));      /* SCOTT 위상각·극성 */
     case 3: return any(["zv0","zv1","zv2","zi0","zi1","zi2","zk0","zk1","zk2"])
                 || !!(((pfData || {}).sc3 || []).length || ((pfData || {}).sc1 || []).length);
     case 4: return any(RROWS.map((l,k) => "in_r"+k))
@@ -3001,9 +3008,16 @@ function zTapVAuto(){
 }
 
 function nomRatio(){
+  if (isScott()){                 /* M좌 = 1차 / 2차 (스코트는 탭이 2차에 있기도 해서 탭전압을 쓰지 않는다) */
+    const a = parseFloat($("#fV1").value), b = parseFloat($("#fV2").value);
+    return (isNaN(a) || isNaN(b) || b <= 0) ? null : a / b;
+  }
   const v1 = nomV1(), v2 = parseFloat($("#fV2").value);
   if (isNaN(v1) || isNaN(v2) || v2 <= 0) return null;
   const vec = ($("#fVec").value || "").trim();
+  /* Yd (1차 중성점 없음) — 현장 성적서 방식 «1차 × √3/2 ÷ 2차» (대표님 2026-12-21 확정).
+     한울 5·6호기 여자변압기 22000/660 Yd1 : 3탭 28.868 (공장 권수비 19.245 와 1.5 배 차이) */
+  if (/^Yd/.test(vec)) return (v1 * Math.sqrt(3) / 2) / v2;
   const m = vec.match(/^([YDyd])/);           /* 첫 글자 = 1차 결선 */
   const m2 = vec.replace(/^[A-Z]{1,2}N?/, "").match(/([yd])/);   /* 소문자 = 2차 결선 */
   const kH = (m  && /y/i.test(m[1]))  ? Math.sqrt(3) : 1;
@@ -3025,6 +3039,8 @@ function tNomAuto(){
 function nomLabel(){
   const vec = ($("#fVec").value || "").trim();
   if (!vec) return null;
+  if (isScott(vec)) return "= 1차 / 2차";
+  if (/^Yd/.test(vec)) return "= 1차×√3/2 / 2차";
   const m  = vec.match(/^([YDyd])/);
   const m2 = vec.replace(/^[A-Z]{1,2}N?/, "").match(/([yd])/);
   if (!m || !m2) return null;
@@ -3062,12 +3078,29 @@ function tNomCalcShow(){
   }
 }
 
+/* SCOTT — 전압비 두 줄: A 칸 = M좌 (U-W / u-ou), B 칸 = T좌 (V-M / v-ov). C 줄은 감춘다.
+   명판비 칸은 M좌 정격비(1차/2차). T좌 정격비 = M좌 × √3/2 (build_scott 와 같다) */
+const SC_T_LAB = ["M좌", "T좌"];
+function tRowMode(){
+  const sc = isScott();
+  document.querySelectorAll("#trows tr").forEach((tr, i) => {
+    if (i > 2) return;
+    const lab = tr.querySelector("td.lab");
+    if (lab) lab.textContent = sc ? (i < 2 ? SC_T_LAB[i] : "") : TROWS[i];
+    if (i === 2) tr.hidden = sc;
+  });
+  const h = $("#tHdL"); if (h) h.textContent = sc ? "좌" : "상";
+}
+function tNomOf(nom, i){ return (isScott() && i === 1) ? nom * Math.sqrt(3) / 2 : nom; }
 function calcTTR(){
   tNomAuto();
   tNomCalcShow();
+  tRowMode();
 
-  const nom = parseFloat($("#tNom").value);
+  const nom0 = parseFloat($("#tNom").value);
+  const sc = isScott();
   const vals = TROWS.map((l,i) => {
+    if (sc && i === 2) return null;
     const v = parseFloat($("#in_t"+i).value);
     return isNaN(v) ? null : v;
   });
@@ -3076,7 +3109,7 @@ function calcTTR(){
 
   let maxDev = 0, has = false;
   vals.forEach((v,i) => {
-    const cell = $("#dev_t"+i);
+    const cell = $("#dev_t"+i), nom = tNomOf(nom0, i);
     if (v === null || isNaN(nom) || nom <= 0){
       cell.textContent = "–"; cell.classList.add("empty"); return;
     }
@@ -3088,7 +3121,7 @@ function calcTTR(){
     has = true;
   });
 
-  $("#avg_t").textContent = avg !== null ? avg.toFixed(4) : "–";
+  $("#avg_t").textContent = (avg !== null && !sc) ? avg.toFixed(4) : "–";
   const mx = $("#max_t"), jd = $("#jd_t");
   mx.textContent = has ? "최대 " + maxDev.toFixed(3) + "%" : "–";
   jd.className = "";
@@ -3125,7 +3158,11 @@ function tMsg(){
         + "  (PTM 값을 씁니다)");
   }
 
-  if (e.every(x => !isNaN(x) && x > 0)){
+  if (isScott()){
+    if (!isNaN(nom) && nom > 0)
+      L.push("SCOTT 명판비 — M좌 (U-W/u-ou) " + nom.toFixed(4) + " · T좌 (V-M/v-ov) = M좌 × √3/2 = " + (nom * Math.sqrt(3) / 2).toFixed(4));
+    if (!isNaN(e[0]) && !isNaN(e[1])) L.push("여자전류 M좌 " + e[0] + " · T좌 " + e[1] + " mA");
+  } else if (e.every(x => !isNaN(x) && x > 0)){
     const out = (e[0]+e[2])/2, mid = e[1];
     const r = out/mid;
     L.push("여자전류 A " + e[0] + " · B " + e[1] + " · C " + e[2] + " mA");
@@ -3208,10 +3245,13 @@ function tgDraw(){
   const get = (tp,ph,k) => { const r = rows.find(x => x.tap===tp && x.ph===ph); return r ? r[k] : NaN; };
   const series = TROWS.map(ph => taps.map(tp => get(tp,ph,"ttr")));
   const excs   = TROWS.map(ph => taps.map(tp => get(tp,ph,"ip")));
+  const scT = isScott();
   const devs   = TROWS.map(ph => taps.map(tp => {
     const v = get(tp,ph,"ttr"), n = get(tp,ph,"nom");
+    if (scT && ph === "C") return NaN;              /* SCOTT 은 M좌·T좌 두 줄 */
     return (isNaN(v) || isNaN(n) || !n) ? 0 : (v-n)/n*100;
   }));
+  [0, 1, 2].forEach(i => { const e = $("#tgL"+i); if (e){ e.textContent = scT ? (["M좌","T좌",""][i]) : TROWS[i]; e.parentElement.hidden = scT && i === 2; } });
 
   const X0 = 8, X1 = 286, Y0 = 12, Y1 = 100;
   const tMin = taps[0], tMax = taps[taps.length-1];
@@ -3219,13 +3259,13 @@ function tgDraw(){
 
   let yLo, yHi, vals, fmt, ticks;
   if (tgMode === "dev"){
-    const mx = Math.max(...devs.flat().map(Math.abs), T_DEV_LIM);
+    const mx = Math.max(...devs.flat().filter(x => !isNaN(x)).map(Math.abs), T_DEV_LIM);
     const a = Math.max(T_DEV_LIM, Math.ceil(mx*10)/10);
     yLo = -a; yHi = a; vals = devs;
     fmt = v => (v>0?"+":"") + v.toFixed(2);
     ticks = [a, 0, -a];
     $("#tgNote").textContent = "판정선 ±" + T_DEV_LIM + "% · 최대 "
-      + Math.max(...devs.flat().map(Math.abs)).toFixed(3) + "%"
+      + Math.max(...devs.flat().filter(x => !isNaN(x)).map(Math.abs)).toFixed(3) + "%"
       + (CUR_CMP.tg ? "  ·  점선 " + CUR_CMP.tg.label : "");
   } else if (tgMode === "exc"){
     /* 여자전류는 절대 기준이 없다. 외측상(A·C)이 비슷하고 중앙상(B)이 낮은
@@ -3316,6 +3356,7 @@ function tgDraw(){
    권선저항과 같은 틀이다. 다만 전압비는 명판비가 있어 편차가 명판 대비이고,
    상간 편차가 아니다. 두 가지를 다 보여야 탭절환기 접촉 불량을 가려낸다.
    여자전류는 단위가 달라 아래 따로 묶는다. */
+function PH3(tag){ tag = tag || "th"; return (isScott() ? ["M좌","T좌","–"] : TROWS).map(x => "<" + tag + ">" + x + "</" + tag + ">").join(""); }
 function tAllRender(){
   const box = $("#tAllBox"), wrap = $("#tAll");
   const all = (pfData && pfData.ttr) ? pfData.ttr : [];
@@ -3335,7 +3376,9 @@ function tAllRender(){
   const line = tp => {
     const v = TROWS.map(ph => get(tp,ph,"ttr"));
     const n = get(tp,"A","nom");
-    const dv = v.map(x => (!isNum(x) || !isNum(n) || !n) ? NaN : (x-n)/n*100).filter(isNum);
+    /* 상(좌)마다 제 명판비로 — SCOTT T좌는 M좌 × √3/2 라 A 명판비로 재면 −13 % 가 된다 */
+    const dv = v.map((x, j) => { const nj = isNum(get(tp,TROWS[j],"nom")) ? get(tp,TROWS[j],"nom") : n;
+      return (!isNum(x) || !isNum(nj) || !nj) ? NaN : (x-nj)/nj*100; }).filter(isNum);
     const mx = dv.length ? Math.max(...dv.map(Math.abs)) : NaN;
     return "<tr class='pick" + (tp === cur ? " cur" : "") + "' data-t='" + tp + "'>"
       + "<td class='tp'>" + tp + "</td>"
@@ -3367,12 +3410,12 @@ function tAllRender(){
   wrap.innerHTML =
     "<table>" + CG + "<thead>"
     + cap("전압비 <em>명판 대비 편차</em>")
-    + "<tr><th>Tap</th><th>명판비</th><th>A</th><th>B</th><th>C</th><th>편차</th></tr>"
+    + "<tr><th>Tap</th><th>" + (isScott() ? "M좌 명판비" : "명판비") + "</th>" + PH3() + "<th>편차</th></tr>"
     + "</thead><tbody>"
     + taps.map(line).join("")
     + (eBody
         ? cap("여자전류 <em>mA · 상간 편차</em>")
-          + "<tr class='subhd'><td></td><td></td><td>A</td><td>B</td><td>C</td><td>편차</td></tr>"
+          + "<tr class='subhd'><td></td><td></td>" + PH3("td") + "<td>편차</td></tr>"
           + eBody
         : "")
     + "</tbody></table>";
@@ -3405,6 +3448,9 @@ const PA_PAT = {
   "YNyn0":    { phi:0,   big:["H2-X3","H3-X2"],  txt:"H2-X2 ≒ H3-X3 < H2-X3 ≒ H3-X2" },
   "YNd1":     { phi:-30, big:["H2-X3"],          txt:"H2-X2 ≒ H3-X2 ≒ H3-X3 < H2-X3" },
   "YNd11":    { phi:30,  big:["H3-X2"],          txt:"H2-X2 ≒ H2-X3 ≒ H3-X3 < H3-X2" },
+  /* Yd — 1차 중성점을 안 낸 성형. 위상각 패턴은 YNd 와 같다 (2026-12-21) */
+  "Yd1":      { phi:-30, big:["H2-X3"],          txt:"H2-X2 ≒ H3-X2 ≒ H3-X3 < H2-X3" },
+  "Yd11":     { phi:30,  big:["H3-X2"],          txt:"H2-X2 ≒ H2-X3 ≒ H3-X3 < H3-X2" },
   "Dyn1":     { phi:-30, big:["H2-X3"],          txt:"H2-X2 ≒ H3-X2 ≒ H3-X3 < H2-X3" },
   "Dyn11":    { phi:30,  big:["H3-X2"],          txt:"H2-X2 ≒ H2-X3 ≒ H3-X3 < H3-X2" },
   "Dd0":      { phi:0,   big:["H2-X3","H3-X2"],  txt:"H2-X2 ≒ H3-X3 < H2-X3 ≒ H3-X2" }
@@ -3460,6 +3506,10 @@ function paRowMode(){
     cap.insertAdjacentElement("afterend", sel);
   }
   syncT1(one);
+  const sc = isScott();
+  $("#parows").hidden = sc; $("#scrows").hidden = !sc;
+  if (sc && cap) cap.textContent = "위상각 · 극성 [V] · SCOTT";
+  const vh = $("#vhint"); if (vh && sc && !vh.textContent) vh.textContent = "SCOTT — 값을 넣으면 그립니다";
 }
 /* 단자 고르기 두 곳(정보 탭 결선 아래 · 극성 칸 위) — 같은 값을 보이고 같이 바뀐다 */
 function syncT1(one){
@@ -3595,6 +3645,7 @@ function checkPA(){
 
   const box = $("#paMsg");
   paRowMode();
+  if (isScott(vec)){ paPaint([]); checkScott(box); return; }
   if (pa1ph(vec)){ paPaint([]); check1ph(box); return; }
   const pat = PA_PAT[vec];
   const vals = PA_HX.map((lab,k) => parseFloat($("#pa"+(3+k)).value));
@@ -3756,7 +3807,7 @@ function paGeom(v, vg, tight){
 
   g+=D(h1,3,"vp")+D(h2,3,"vp")+D(h3,3,"vp");
   g+=D(x2,2.5,"vq")+D(x3,2.5,"vq");
-  if (hvY) g+=D(h0,2.5,"vp");
+  if (hvY && mm && mm[1] === "YN") g+=D(h0,2.5,"vp");   /* Y(중성점 없음)는 점을 찍지 않는다 */
   if (lvY) g+=D(x0,2.5,"vq");
 
   /* v3.3.4 — H1 은 오른쪽 맞춤이라 -4 가 곧 「점에서 왼쪽 4」다.
@@ -3820,7 +3871,7 @@ function paGeom(v, vg, tight){
     /* H1 은 X1 과 같은 점이라 원 안에 물린다 — 원 «왼쪽 아래» 로 물러나게 한다 */
     g+=(D2(h1,[cx0,cy0])<rc ? AT([cx0-rc-2, cy0+rc+5],"H1") : TXE(h1,"H1",-4,11));
     g+=TX(h2,"H2",-9,-8)+TX(h3,"H3",7,11);
-    if (hvY) g+=TX(h0,"H0",6,-5);
+    if (hvY && mm && mm[1] === "YN") g+=TX(h0,"H0",6,-5);
     /* 무리 이름은 「LV」 한 낱말. 세 점의 이름은 확대 박스가 맡는다 */
     g+=AT([cx0-rc*0.62, cy0-rc*0.62],"LV");
 
@@ -3887,7 +3938,7 @@ function paGeom(v, vg, tight){
     /* 접지 않을 때는 «글자 차례»를 v3.3.4 그대로 둔다 — 성적서 쪽과 글자
        하나까지 맞춰 놓은 대조가 차례까지 본다(스킬 build_pa.pa_geom). */
     g+=TX(x1,"X1",-18,-5)+TX(x2,"X2",-13,-9)+TX(x3,"X3",-13,12);
-    if (hvY) g+=TX(h0,"H0",6,-5);
+    if (hvY && mm && mm[1] === "YN") g+=TX(h0,"H0",6,-5);
     if (lvY) g+=TX(x0,"X0",6,-5);
   }
 
@@ -3976,8 +4027,194 @@ function paGeom1ph(uv, lv, m, r, vec){
   return { g, vb:"0 0 200 260" };
 }
 
+
+/* ══════════════════════════════════════════════════════════
+   SCOTT (스코트) — 위상각 8칸 + 극성 6칸 (2026-12-21)
+   칸 차례·판정은 LS 성적서 「위상각/극성 시험」과 build_scott(tr-ls-form) 그대로.
+     위상각 (3상 인가) : U-M · W-M · V-M · U-W · u-ou · v-ov · M-ov(공통 V-v) · W-ou(공통 U-u)
+       판정 U-M ≒ W-M · V-M < U-W · u-ou ≒ v-ov · M-ov < W-ou  (≒ 는 2 % 안)
+     극성 (좌별 단상 인가) : 주좌 U-W · U-u · u-ou / T좌 V-M · V-v · v-ov
+       감극성 V1 = V2 + V3 (1 % 안) — 스코트는 감극성
+   회차 JSON : vec "SCOTT" · pa 8개 · pol 6개
+   ══════════════════════════════════════════════════════════ */
+const SC_PA  = ["U-M", "W-M", "V-M", "U-W", "u-ou", "v-ov", "M-ov", "W-ou"];
+const SC_POL = ["U-W", "U-u", "u-ou", "V-M", "V-v", "v-ov"];
+const SC_NEAR = 0.02, SC_POL_TOL = 0.01;
+function isScott(v){ return String(v === undefined ? $("#fVec").value : v || "").trim().toUpperCase() === "SCOTT"; }
+function scNum(i){ const e = $("#sc"+i); return e ? parseFloat(String(e.value).replace(/,/g, "")) : NaN; }
+function scVals(){ const a = []; for (let i = 0; i < 14; i++) a.push(scNum(i)); return a; }
+function scFill(s){
+  const on = isScott(s && s.vec);
+  SC_PA.forEach((l, i) => { const e = $("#sc"+i); if (e) e.value = on && s.pa && s.pa[i] != null ? s.pa[i] : ""; });
+  SC_POL.forEach((l, i) => { const e = $("#sc"+(8+i)); if (e) e.value = on && s.pol && s.pol[i] != null ? s.pol[i] : ""; });
+  if (on) PA_ROWS.forEach((l, i) => { const e = $("#pa"+i); if (e){ e.value = ""; delete e.dataset.manual; } });
+}
+function scClear(){ for (let i = 0; i < 14; i++){ const e = $("#sc"+i); if (e) e.value = ""; } }
+
+/* 판정 — 값이 빈 줄은 ok:null (보류) */
+function judgeScott(v){
+  const d = {}; SC_PA.forEach((l, i) => d[l] = v[i]);
+  const has = (...k) => k.every(x => !isNaN(d[x]));
+  const near = (a, b) => Math.abs(a - b) <= SC_NEAR * Math.max(a, b);
+  const f = x => isNaN(x) ? "–" : x.toFixed(1);
+  const pa = [
+    { c:"U-M ≒ W-M",   m:f(d["U-M"]) + " ≒ " + f(d["W-M"]),   ok: has("U-M","W-M") ? near(d["U-M"], d["W-M"]) : null },
+    { c:"V-M < U-W",   m:f(d["V-M"]) + " < " + f(d["U-W"]),   ok: has("V-M","U-W") ? d["V-M"] < d["U-W"] : null },
+    { c:"u-ou ≒ v-ov", m:f(d["u-ou"]) + " ≒ " + f(d["v-ov"]), ok: has("u-ou","v-ov") ? near(d["u-ou"], d["v-ov"]) : null },
+    { c:"M-ov < W-ou", m:f(d["M-ov"]) + " < " + f(d["W-ou"]), ok: has("M-ov","W-ou") ? d["M-ov"] < d["W-ou"] : null }
+  ];
+  let note = "";
+  if (has("U-W","V-M")){
+    const th = d["U-W"] * Math.sqrt(3) / 2;
+    if (Math.abs(d["V-M"] - th) > 0.01 * th) note = "V-M " + f(d["V-M"]) + " V 가 이론값 U-W×√3/2 = " + f(th) + " V 와 1 % 넘게 다릅니다 — 확인";
+  }
+  const seat = (o, name, T) => {
+    const a = v[8+o], x = v[9+o], s = v[10+o];
+    const r = { name, T, a, x, s, ok:null, kind:"" };
+    if (isNaN(a) || isNaN(x) || isNaN(s) || a <= 0) return r;
+    const tol = SC_POL_TOL * a;
+    r.tol = tol; r.sum = x + s;
+    if (Math.abs(x + s - a) <= tol){ r.ok = true; r.kind = "감극성"; }
+    else if (Math.abs(x - (a + s)) <= tol){ r.ok = false; r.kind = "가극성"; }
+    else { r.ok = false; r.kind = "보류"; }
+    return r;
+  };
+  const pol = [seat(0, "주좌 (M좌)", ["U","W","u","ou"]), seat(3, "T좌", ["V","M","v","ov"])];
+  return { d, pa, pol, note };
+}
+
+function checkScott(box){
+  const J = judgeScott(scVals());
+  const mk = o => (o.ok === null ? "· " : o.ok ? "✓ " : "✗ ");
+  const L = [];
+  L.push("<b>SCOTT 위상각</b> (3상 인가 · 판정 U-M≒W-M · V-M&lt;U-W · u-ou≒v-ov · M-ov&lt;W-ou)");
+  J.pa.forEach(o => L.push(mk(o) + o.c.replace("<", "&lt;") + " — " + o.m.replace("<", "&lt;")));
+  if (J.note) L.push("⚠ " + J.note);
+  L.push("<b>SCOTT 극성</b> (좌별 단상 인가 · 감극성 V1 = V2 + V3, 1 % 안)");
+  J.pol.forEach(p => {
+    const [A,B,a,b] = p.T;
+    if (p.ok === null){ L.push("· " + p.name + " — " + A + "-" + B + " · " + A + "-" + a + " · " + a + "-" + b + " 를 넣으세요"); return; }
+    L.push(mk(p) + p.name + " " + A + "-" + a + " + " + a + "-" + b + " = " + p.sum.toFixed(1) + " V (인가 " + p.a.toFixed(1) + " · 허용 ±" + p.tol.toFixed(2) + ") → "
+      + (p.ok ? "감극성" : p.kind === "가극성" ? "가극성 — 스코트는 감극성이어야 함" : "두 식 다 안 맞음 — 측정 확인"));
+  });
+  const all = J.pa.concat(J.pol), got = all.filter(o => o.ok !== null);
+  const bad = got.some(o => !o.ok);
+  box.className = "pamsg" + (got.length ? (bad ? " no" : " ok") : "");
+  box.innerHTML = L.join("<br>");
+}
+
+/* 그림 — 위(①) 실측 벡터도, 아래(②) 좌별 극성 결선도 */
+function paGeomScott(v){
+  const J = judgeScott(v), d = J.d;
+  const any = v.some(x => !isNaN(x));
+  if (!any) return { err:"SCOTT — 위상각 8칸이나 극성 값을 넣으면 그립니다" };
+  const f1 = x => isNaN(x) ? "–" : (Math.round(x * 10) / 10).toFixed(1);
+  const t = (x, y, cls, s, anchor, extra) =>
+    '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (extra || '') + '>' + s + '</text>';
+  const RED = ' style="fill:#C8442B"';
+  let g = "";
+  /* ① 위상각 */
+  g += t(100, 10, "vto", "① SCOTT 위상각 · 3상 인가" + (isNaN(d["U-W"]) ? "" : " " + f1(d["U-W"]) + " V"), "middle");
+  const okGeo = ["U-W","U-M","V-M","u-ou","v-ov"].every(k => !isNaN(d[k]) && d[k] > 0);
+  let y = 0;
+  if (okGeo){
+    const k = 140 / d["U-W"], X0 = 34, Y0 = 150;
+    const xU = X0, xW = X0 + d["U-W"] * k, xM = X0 + Math.min(d["U-M"], d["U-W"]) * k, yV = Math.max(20, Y0 - d["V-M"] * k);
+    const xou = xU + d["u-ou"] * k, yov = yV + d["v-ov"] * k, o = 6;
+    g += '<path class="vhv" style="stroke-width:2.4" d="M' + xU + ' ' + Y0 + ' H' + xW.toFixed(1) + ' M' + xM.toFixed(1) + ' ' + Y0 + ' V' + yV.toFixed(1) + '"/>';
+    g += '<path class="vlv" style="stroke-width:2.2" d="M' + xU + ' ' + (Y0 + o) + ' H' + xou.toFixed(1) + ' M' + (xM + o).toFixed(1) + ' ' + yV.toFixed(1) + ' V' + yov.toFixed(1) + '"/>';
+    [[xU,Y0],[xW,Y0],[xM,Y0],[xM,yV]].forEach(p => g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.4" class="vp"/>');
+    g += '<circle cx="' + xou.toFixed(1) + '" cy="' + (Y0 + o) + '" r="2.2" class="vq"/><circle cx="' + (xM + o).toFixed(1) + '" cy="' + yov.toFixed(1) + '" r="2.2" class="vq"/>';
+    g += t(xU - 3, Y0 - 5, "vt2", "U", "end") + t(xW + 3, Y0 - 5, "vt2", "W") + t(xM - 4, Y0 - 5, "vt2", "M", "end") + t(xM - 4, yV + 4, "vt2", "V", "end");
+    g += t(xU - 3, Y0 + o + 9, "vt3", "u", "end") + t(xou, Y0 + o + 12, "vt3", "ou", "middle")
+       + t(xM + o + 4, yV + 7, "vt3", "v") + t(xM + o + 4, yov + 3, "vt3", "ov");
+    if (!isNaN(d["W-ou"])){
+      const yd = Y0 + 22;
+      g += '<path class="vm big" d="M' + xou.toFixed(1) + ' ' + yd + ' H' + xW.toFixed(1) + ' M' + xou.toFixed(1) + ' ' + (yd - 3) + ' V' + (yd + 3) + ' M' + xW.toFixed(1) + ' ' + (yd - 3) + ' V' + (yd + 3) + '"/>';
+      g += t((xou + xW) / 2, yd + 10, "vt", "W-ou " + f1(d["W-ou"]), "middle", RED);
+    }
+    if (!isNaN(d["M-ov"])){
+      const xd = xM - 16;
+      g += '<path class="vm big" d="M' + xd.toFixed(1) + ' ' + Y0 + ' V' + yov.toFixed(1) + ' M' + (xd - 3).toFixed(1) + ' ' + Y0 + ' H' + (xd + 3).toFixed(1) + ' M' + (xd - 3).toFixed(1) + ' ' + yov.toFixed(1) + ' H' + (xd + 3).toFixed(1) + '"/>';
+      g += t(xd - 3, (Y0 + yov) / 2, "vt", "M-ov", "end", RED) + t(xd - 3, (Y0 + yov) / 2 + 11, "vt", f1(d["M-ov"]), "end", RED);
+    }
+    g += t(100, Y0 + 44, "vto", "COMMON  U-u (W-ou 잴 때) · V-v (M-ov 잴 때)", "middle");
+    y = Y0 + 58;
+  } else {
+    g += t(100, 40, "vto", "U-W · U-M · V-M · u-ou · v-ov 를 넣으면 벡터도를 그립니다", "middle");
+    y = 58;
+  }
+  J.pa.forEach(o => {
+    g += t(10, y, "vt2", (o.ok === null ? "·" : o.ok ? "✓" : "✗") + " " + o.c.replace("<", "&lt;"), null, o.ok === false ? RED : "")
+       + t(192, y, "vto", o.m.replace("<", "&lt;"), "end");
+    y += 13;
+  });
+  const pg = J.pa.filter(o => o.ok !== null);
+  if (pg.length){
+    const bad = pg.some(o => !o.ok);
+    g += t(100, y + 3, "vt2", bad ? "FAIL · 위상관계 확인" : pg.length === 4 ? "PASS · 위상관계 정상" : "판정 중 · " + pg.length + "/4", "middle", bad ? RED : "");
+  }
+  y += 22;
+  g += '<path d="M8 ' + y + ' H192" stroke="#D5DCE3" stroke-width="0.8"/>';
+  y += 14;
+  /* ② 극성 */
+  g += t(100, y, "vto", "② SCOTT 극성 · 좌별 단상 인가 · 감극성 V1 = V2 + V3", "middle");
+  y += 8;
+  const mtr = (x, yy, lab, red) => '<ellipse cx="' + x + '" cy="' + yy + '" rx="10" ry="6" class="vzb"' + (red ? ' style="stroke:#C8442B"' : '') + '/>'
+    + t(x, yy + 2.5, "vto", lab, "middle", red ? RED : "");
+  J.pol.forEach(p => {
+    const [A, B, a, b] = p.T, y0 = y;
+    g += t(100, y0 + 8, "vt2", p.name, "middle");
+    const yt = y0 + 34, yb = y0 + 86;
+    g += '<rect x="52" y="' + (yt + 8) + '" width="96" height="' + (yb - yt - 16) + '" rx="2" class="vzc"/>';
+    g += '<path class="vhv" d="M62 ' + yt + ' V' + (yt - 12) + ' H90 M110 ' + (yt - 12) + ' H138 V' + yt + '"/>' + mtr(100, yt - 12, "V1");
+    g += '<path class="vlv" d="M62 ' + yb + ' V' + (yb + 12) + ' H90 M110 ' + (yb + 12) + ' H138 V' + yb + '"/>' + mtr(100, yb + 12, "V3");
+    const ym = (yt + yb) / 2;
+    g += '<path class="vm big" d="M62 ' + yt + ' H30 V' + (ym - 6) + ' M30 ' + (ym + 6) + ' V' + yb + ' H62"/>' + mtr(30, ym, "V2", 1);
+    g += '<path class="vm" d="M138 ' + yt + ' H160 V' + yb + ' H138"/>' + t(163, ym - 1, "vto", "COMMON") + t(163, ym + 8, "vto", B + "-" + b);
+    g += '<circle cx="62" cy="' + yt + '" r="2.6" class="vp"/><circle cx="138" cy="' + yt + '" r="2.6" class="vp"/>';
+    g += '<circle cx="62" cy="' + yb + '" r="2.6" class="vq"/><circle cx="138" cy="' + yb + '" r="2.6" class="vq"/>';
+    g += t(66, yt + 20, "vt2", A) + t(134, yt + 20, "vt2", B, "end") + t(66, yb - 13, "vt3", a) + t(134, yb - 13, "vt3", b, "end");
+    let yy = yb + 34;
+    g += t(8, yy, "vt2", "V1  " + A + "-" + B + " " + f1(p.a) + " V (인가)");
+    g += t(8, yy + 12, "vt", "V2  " + A + "-" + a + " " + f1(p.x) + " V (측정)", null, RED);
+    g += t(8, yy + 24, "vt3", "V3  " + a + "-" + b + " " + f1(p.s) + " V");
+    if (p.ok !== null){
+      g += t(100, yy + 37, "vto", A + "-" + a + " + " + a + "-" + b + " = " + f1(p.sum) + " V · 허용 ±" + p.tol.toFixed(2) + " V", "middle");
+      g += t(100, yy + 50, "vt2", p.ok ? "PASS · 감극성" : (p.kind === "가극성" ? "FAIL · 가극성" : "판정 보류 · 측정 확인"), "middle", p.ok ? "" : RED);
+    }
+    y = yy + 62;
+  });
+  return { g, vb:"0 0 200 " + Math.ceil(y) };
+}
+
+(function(){
+  const b = $("#scrows");
+  const head = s => { const tr = document.createElement("tr"); tr.className = "g sch"; tr.innerHTML = '<td colspan="2" class="lab2 schd">' + s + '</td>'; b.appendChild(tr); };
+  const row = (i, lab) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td class="lab2">' + lab + '</td><td><input type="number" inputmode="decimal" step="any" id="sc' + i + '" aria-label="SCOTT ' + lab + '"></td>';
+    b.appendChild(tr);
+    tr.querySelector("input").addEventListener("input", () => { checkPA(); drawVector(); });
+  };
+  head("위상각 · 3상 인가");
+  SC_PA.forEach((l, i) => row(i, l + (l === "M-ov" ? " <small>V-v 묶음</small>" : l === "W-ou" ? " <small>U-u 묶음</small>" : "")));
+  head("극성 · 주좌");
+  ["U-W 인가", "U-u", "u-ou"].forEach((l, i) => row(8 + i, l));
+  head("극성 · T좌");
+  ["V-M 인가", "V-v", "v-ov"].forEach((l, i) => row(11 + i, l));
+})();
+
+
 function drawVector(){
   const svg=$("#vsvg"), hint=$("#vhint");
+  if (isScott()){
+    const r2 = paGeomScott(scVals());
+    if (r2.err){ svg.innerHTML=""; svg.style.display="none"; hint.style.display="block"; hint.textContent=r2.err; paPngBtn(false); return; }
+    svg.setAttribute("viewBox", r2.vb); svg.innerHTML = r2.g;
+    svg.style.display="block"; hint.style.display="none"; paPngBtn(true);
+    return;
+  }
   if (pa1ph()){
     const g = i => parseFloat(String($("#pa"+i).value).replace(/,/g, ""));
     const r1 = paGeom1ph(g(0), g(1), g(2), parseFloat($("#in_t0").value), String($("#fVec").value || "").trim());
@@ -4106,7 +4343,7 @@ $("#paPng").addEventListener("click", async () => {
     const vh = parseFloat((svg.getAttribute("viewBox")||"").split(/\s+/)[3]) || PA_H;
     const blob = await paPng(svg && svg.innerHTML, PA_SCALE_FILE, "blob", vh);
     /* 회차 JSON 과 같은 이름에 꼬리만 다르게 — 나중에 짝을 찾기 쉽다 */
-    shareOrDownload(blob, recFileBase(collectRec()) + (pa1ph() ? "_polarity.png" : "_vector.png"));
+    shareOrDownload(blob, recFileBase(collectRec()) + (isScott() ? "_scott.png" : pa1ph() ? "_polarity.png" : "_vector.png"));
   } catch(e){
     toast(e && e.message ? e.message : "도면을 내보내지 못했습니다");
   }
@@ -5377,6 +5614,13 @@ function snapFields(){
   /* 위상각을 안 잰 회차는 빈 배열로 — tr-field 가 내는 모양과 같다.
      빈 글자 7개로 내보내면 성적서가 칸 수만 보고 «잰 회차» 로 받아, 빈 위상각 시트가
      끼고 목차에 「YNyn0+d1 / YNyn0+d1」 이 찍혔다(2026-12-02 LS 청주 왕복에서 드러남). */
+  /* SCOTT — pa 8개 · pol 6개 (build_scott 와 같은 차례) */
+  if (isScott(s.vec)){
+    s.pa = SC_PA.map((l, i) => $("#sc"+i).value);
+    s.pol = SC_POL.map((l, i) => $("#sc"+(8+i)).value);
+    s.t = s.t.slice(0, 2); s.e = s.e.slice(0, 2);
+    if (!s.pol.some(x => String(x == null ? "" : x).trim() !== "")) delete s.pol;
+  } else delete s.pol;
   if (!s.pa.some(x => String(x == null ? "" : x).trim() !== "")) s.pa = [];
   return s;
 }
@@ -5397,6 +5641,7 @@ function doClear(){
   irMem = {};
   checkIR();
   PA_ROWS.forEach((lab,i) => { $("#pa"+i).value = ""; delete $("#pa"+i).dataset.manual; });
+  scClear();
   ["zv0","zv1","zv2","zi0","zi1","zi2","zx0","zx1","zx2","zTapV"].forEach(id => { $("#"+id).value = ""; delete $("#"+id).dataset.manual; });
   $("#zTap").value = 9;
   $("#zPreV").value = 220;
@@ -5489,7 +5734,8 @@ function doUndo(){
     if (i >= 0) $("#ir"+i).value = o.v;
   });
   checkIR();
-  PA_ROWS.forEach((lab,i) => $("#pa"+i).value = s.pa[i]);
+  PA_ROWS.forEach((lab,i) => $("#pa"+i).value = s.pa[i] === undefined ? "" : s.pa[i]);
+  scFill(s);
   ["zv0","zv1","zv2","zi0","zi1","zi2","zx0","zx1","zx2","zTapV","zTap","zPreV"].forEach((id,i) => $("#"+id).value = s.z[i]);
   calcZ();
   Object.keys(s.info).forEach(id => $("#"+id).value = s.info[id]);
@@ -5569,6 +5815,7 @@ function doClearTab(i){
 
   } else if (pid === "p2"){
     PA_ROWS.forEach((lab,k) => { $("#pa"+k).value = ""; delete $("#pa"+k).dataset.manual; });
+    scClear();
     checkPA(); drawVector();
 
   } else if (pid === "p3"){
@@ -5698,7 +5945,12 @@ $("#copy").addEventListener("click", () => {
 
   /* 위상각 */
   let paBody = "";
-  PA_ROWS.forEach((lab,i) => {
+  if (isScott()){
+    SC_PA.concat(SC_POL.map((l, i) => (i < 3 ? "주좌 " : "T좌 ") + l)).forEach((lab, i) => {
+      const v = scNum(i);
+      if (!isNaN(v)) paBody += lab.padEnd(10," ") + v + " V\n";
+    });
+  } else PA_ROWS.forEach((lab,i) => {
     const v = parseFloat($("#pa"+i).value);
     if (!isNaN(v)) paBody += lab.padEnd(8," ") + v + " V\n";
   });
@@ -8008,6 +8260,7 @@ function applyRec(s){
     $("#pa"+i).value = (paIn && paIn[i] !== undefined) ? paIn[i] : "";
     delete $("#pa"+i).dataset.manual;
   });
+  scFill(s);
   ["zv0","zv1","zv2","zi0","zi1","zi2","zx0","zx1","zx2","zTapV","zTap","zPreV"].forEach((id,i) => {
     $("#"+id).value = (s.z && s.z[i] !== undefined) ? s.z[i] : "";
     delete $("#"+id).dataset.manual;
@@ -8469,7 +8722,7 @@ function rConv(rec, k, refT){
   return v * u * f;
 }
 function ttrDev(rec, k){
-  const t = numv((rec.t || [])[k]), n = numv(rec.tnom);
+  const t = numv((rec.t || [])[k]), n = numv(rec.tnom) * ((isScott(rec.vec) && k === 1) ? Math.sqrt(3) / 2 : 1);
   return (isNaN(t) || isNaN(n) || !n) ? NaN : (t - n) / n * 100;
 }
 function cmpRows(a, b){
@@ -8487,7 +8740,7 @@ function cmpRows(a, b){
      두 값 판(u-v 안 잼)은 pa 가 [U-V, V-v] 두 칸이라 이름으로 맞춰 나란히 놓는다. */
   const is1 = pa1ph(String(b.vec || "")) || pa1ph(String(a.vec || ""));
   const nT = is1 ? 1 : Math.max((a.t || []).length, (b.t || []).length);
-  const tLab = k => is1 ? "U-u" : (TROWS[k] || k);
+  const tLab = k => is1 ? "U-u" : (isScott(b.vec) && k < 2) ? SC_T_LAB[k] : (TROWS[k] || k);
   for (let k = 0; k < nT; k++){
     const da = ttrDev(a, k), db = ttrDev(b, k);
     add("전압비", tLab(k) + " 편차", da, db, "%", "pp",
@@ -8513,6 +8766,10 @@ function cmpRows(a, b){
     });
     if (a.vec && b.vec && a.vec !== b.vec)
       out.push({ sec, lab:"결선", A:NaN, B:NaN, unit:"", chg:NaN, kind:"pct", warn:"극성 결선이 직전(" + a.vec + ")과 다름 (" + b.vec + ")" });
+  } else if (isScott(b.vec) || isScott(a.vec)){
+    const sa = isScott(a.vec), sb = isScott(b.vec);
+    SC_PA.forEach((lab, k) => add("위상각 (SCOTT)", lab, sa ? numv((a.pa || [])[k]) : NaN, sb ? numv((b.pa || [])[k]) : NaN, "V", "pct"));
+    SC_POL.forEach((lab, k) => add("극성 (SCOTT)", (k < 3 ? "주좌 " : "T좌 ") + lab, sa ? numv((a.pol || [])[k]) : NaN, sb ? numv((b.pol || [])[k]) : NaN, "V", "pct"));
   } else {
     PA_ROWS.forEach((lab, k) => add("위상각", lab, numv((a.pa || [])[k]), numv((b.pa || [])[k]), "V", "pct"));
   }
