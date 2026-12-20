@@ -1250,6 +1250,8 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
           <option>YNyn0</option>
           <option>YNd1</option>
           <option>YNd11</option>
+          <option>Yd1</option>
+          <option>Yd11</option>
           <option>Dyn1</option>
           <option>Dyn11</option>
           <option>Dd0</option>
@@ -1417,7 +1419,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
         <select id="fVec2" aria-label="결선">
           <option value="">VECTOR GROUP</option>
           <option>YNyn0+d1</option><option>YNyn0</option><option>YNd1</option>
-          <option>YNd11</option><option>Dyn1</option><option>Dyn11</option><option>Dd0</option><option>Ii0</option><option>Ii6</option><option>SCOTT</option>
+          <option>YNd11</option><option>Yd1</option><option>Yd11</option><option>Dyn1</option><option>Dyn11</option><option>Dd0</option><option>Ii0</option><option>Ii6</option><option>SCOTT</option>
         </select>
       </span>
     </div>
@@ -3441,6 +3443,9 @@ const PA_PAT = {
   "YNyn0":    { phi:0,   big:["H2-X3","H3-X2"],  txt:"H2-X2 ≒ H3-X3 < H2-X3 ≒ H3-X2" },
   "YNd1":     { phi:-30, big:["H2-X3"],          txt:"H2-X2 ≒ H3-X2 ≒ H3-X3 < H2-X3" },
   "YNd11":    { phi:30,  big:["H3-X2"],          txt:"H2-X2 ≒ H2-X3 ≒ H3-X3 < H3-X2" },
+  /* Yd — 1차 중성점을 안 낸 성형. 위상각 패턴은 YNd 와 같다 (2026-12-21) */
+  "Yd1":      { phi:-30, big:["H2-X3"],          txt:"H2-X2 ≒ H3-X2 ≒ H3-X3 < H2-X3" },
+  "Yd11":     { phi:30,  big:["H3-X2"],          txt:"H2-X2 ≒ H2-X3 ≒ H3-X3 < H3-X2" },
   "Dyn1":     { phi:-30, big:["H2-X3"],          txt:"H2-X2 ≒ H3-X2 ≒ H3-X3 < H2-X3" },
   "Dyn11":    { phi:30,  big:["H3-X2"],          txt:"H2-X2 ≒ H2-X3 ≒ H3-X3 < H3-X2" },
   "Dd0":      { phi:0,   big:["H2-X3","H3-X2"],  txt:"H2-X2 ≒ H3-X3 < H2-X3 ≒ H3-X2" }
@@ -3797,7 +3802,7 @@ function paGeom(v, vg, tight){
 
   g+=D(h1,3,"vp")+D(h2,3,"vp")+D(h3,3,"vp");
   g+=D(x2,2.5,"vq")+D(x3,2.5,"vq");
-  if (hvY) g+=D(h0,2.5,"vp");
+  if (hvY && mm && mm[1] === "YN") g+=D(h0,2.5,"vp");   /* Y(중성점 없음)는 점을 찍지 않는다 */
   if (lvY) g+=D(x0,2.5,"vq");
 
   /* v3.3.4 — H1 은 오른쪽 맞춤이라 -4 가 곧 「점에서 왼쪽 4」다.
@@ -3861,7 +3866,7 @@ function paGeom(v, vg, tight){
     /* H1 은 X1 과 같은 점이라 원 안에 물린다 — 원 «왼쪽 아래» 로 물러나게 한다 */
     g+=(D2(h1,[cx0,cy0])<rc ? AT([cx0-rc-2, cy0+rc+5],"H1") : TXE(h1,"H1",-4,11));
     g+=TX(h2,"H2",-9,-8)+TX(h3,"H3",7,11);
-    if (hvY) g+=TX(h0,"H0",6,-5);
+    if (hvY && mm && mm[1] === "YN") g+=TX(h0,"H0",6,-5);
     /* 무리 이름은 「LV」 한 낱말. 세 점의 이름은 확대 박스가 맡는다 */
     g+=AT([cx0-rc*0.62, cy0-rc*0.62],"LV");
 
@@ -3928,7 +3933,7 @@ function paGeom(v, vg, tight){
     /* 접지 않을 때는 «글자 차례»를 v3.3.4 그대로 둔다 — 성적서 쪽과 글자
        하나까지 맞춰 놓은 대조가 차례까지 본다(스킬 build_pa.pa_geom). */
     g+=TX(x1,"X1",-18,-5)+TX(x2,"X2",-13,-9)+TX(x3,"X3",-13,12);
-    if (hvY) g+=TX(h0,"H0",6,-5);
+    if (hvY && mm && mm[1] === "YN") g+=TX(h0,"H0",6,-5);
     if (lvY) g+=TX(x0,"X0",6,-5);
   }
 
