@@ -3877,22 +3877,25 @@ function paGeom1ph(uv, lv, m, r, vec){
     '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (extra || '') + '>' + s + '</text>';
   const RED = ' style="fill:#C8442B"';
   let g = "";
-  g += t(100, 12, "vt2", "단상 극성 · 명판 " + vec + " " + P.kr, "middle");
+  g += t(100, 10, "vto", "단상 극성 · 명판 " + vec + " " + P.kr, "middle");
 
-  /* ① 결선 — U-u 묶고 U-V 인가, V-v 측정 */
-  const coil = x => { let d = "M" + x + " 34"; for (let i = 0; i < 4; i++) d += " a7 8 0 0 1 0 16"; return '<path class="' + (x < 100 ? "vhv" : "vlv") + '" d="' + d + ' V100 M' + x + ' 30 V34"/>'; };
-  g += coil(55) + coil(145);
-  g += '<path class="vm" d="M55 30 H145"/>' + t(100, 26, "vto", "U-u 묶음", "middle");
-  g += '<path class="vhv" d="M22 57 V30 H55 M22 73 V100 H55"/><circle cx="22" cy="65" r="8" class="vzb"/>' + t(22, 68.5, "vt2", "~", "middle");
-  g += '<path class="vm big" d="M55 100 H91 M109 100 H145"/><circle cx="100" cy="100" r="8" class="vzb" style="stroke:#C8442B"/>' + t(100, 103.5, "vt", "V", "middle", RED);
-  g += '<circle cx="55" cy="30" r="2.4" class="vp"/><circle cx="55" cy="100" r="2.4" class="vp"/>';
-  g += '<circle cx="145" cy="30" r="2.4" class="vq"/><circle cx="145" cy="100" r="2.4" class="vq"/>';
-  g += t(45, 25, "vt2", "U", "middle") + t(45, 113, "vt2", "V", "middle") + t(153, 33, "vt3", "u") + t(153, 104, "vt3", "v");
+  /* ① 결선 — LS 성적서 극성 그림 꼴: 단자 상자 + 전압계 V1(인가 U-V) · V2(측정 V-v) · V3(u-v),
+        U-u 는 COMMON 으로 묶는다 (LS 스코트 성적서 「위상각/극성 시험」 그림을 따름) */
+  const mtr = (x, y, lab, red) => '<ellipse cx="' + x + '" cy="' + y + '" rx="10" ry="6" class="vzb"' + (red ? ' style="stroke:#C8442B"' : '') + '/>'
+    + t(x, y + 2.5, "vto", lab, "middle", red ? RED : "");
+  g += '<rect x="52" y="50" width="96" height="48" rx="2" class="vzc"/>';
+  g += '<path class="vhv" d="M62 40 V24 H90 M110 24 H138 V40"/>' + mtr(100, 24, "V1");
+  g += '<path class="vm big" d="M138 40 H170 V64 M170 76 V108 H138"/>' + mtr(170, 70, "V2", 1);
+  g += '<path class="' + (two ? "vm" : "vlv") + '" d="M62 108 V122 H90 M110 122 H138 V108"/>' + mtr(100, 122, "V3") + (two ? t(116, 133, "vto", "안 잼") : "");
+  g += '<path class="vm" d="M62 40 H32 V108 H62"/>' + t(29, 77, "vto", "COMMON", "end");
+  g += '<circle cx="62" cy="40" r="2.6" class="vp"/><circle cx="138" cy="40" r="2.6" class="vp"/>';
+  g += '<circle cx="62" cy="108" r="2.6" class="vq"/><circle cx="138" cy="108" r="2.6" class="vq"/>';
+  g += t(66, 60, "vt2", "U") + t(134, 60, "vt2", "V", "end") + t(66, 96, "vt3", "u") + t(134, 96, "vt3", "v", "end");
 
   /* ② 잰 값 */
-  g += t(8, 126, "vt2", "U-V  " + f1(uv) + " V  (인가)");
-  g += t(8, 139, "vt3", two ? "u-v  안 잼 · U-V/r = " + f1(luv) + " V" : "u-v  " + f1(lv) + " V");
-  g += t(8, 152, "vt", "V-v  " + f1(m) + " V  (측정)", null, RED);
+  g += t(8, 144, "vt2", "V1  U-V " + f1(uv) + " V (인가)");
+  g += t(8, 157, "vt", "V2  V-v " + f1(m) + " V (측정)", null, RED);
+  g += t(8, 170, "vt3", two ? "V3  u-v 안 잼 · U-V/r " + f1(luv) + " V" : "V3  u-v " + f1(lv) + " V");
 
   /* ③ 실측 직선 도면 — U·u 가 한 점(묶음), v 는 감극성이면 U→V 쪽, 가극성이면 반대쪽 */
   const X0 = 14, X1 = 186, W = X1 - X0;
@@ -3902,7 +3905,7 @@ function paGeom1ph(uv, lv, m, r, vec){
   let l = luv * k; if (l < 9){ l = 9; small = true; }
   xv = sub ? xU + l : xU - l;
   if (!sub) xU = Math.max(xU, X0 + l), xv = xU - l;
-  const yA = 184, yB = 176, yD = 204;
+  const yA = 196, yB = 188, yD = 220;
   g += '<path class="vhv" d="M' + xU.toFixed(1) + ' ' + yA + ' H' + xV.toFixed(1) + '"/>';
   g += '<path class="vlv" d="M' + xU.toFixed(1) + ' ' + yB + ' H' + xv.toFixed(1) + '"/>';
   g += '<circle cx="' + xU.toFixed(1) + '" cy="' + yA + '" r="2.2" class="vp"/><circle cx="' + xV.toFixed(1) + '" cy="' + yA + '" r="2.2" class="vp"/>';
@@ -3912,13 +3915,13 @@ function paGeom1ph(uv, lv, m, r, vec){
   g += '<path class="vm big" d="M' + a.toFixed(1) + ' ' + yD + ' H' + b.toFixed(1) + ' M' + a.toFixed(1) + ' ' + (yD - 4) + ' V' + (yD + 4) + ' M' + b.toFixed(1) + ' ' + (yD - 4) + ' V' + (yD + 4) + '"/>';
   g += t((a + b) / 2, yD + 13, "vt", "V-v " + f1(m) + " V", "middle", RED);
   const exp = sub ? uv - luv : uv + luv;
-  g += t(100, 230, "vto", (sub ? "감극성 식 U-V − u-v = " : "가극성 식 U-V + u-v = ") + f1(exp) + " V · 허용 ±" + J.tol.toFixed(2) + " V" + (small ? " · u-v 확대" : ""), "middle");
+  g += t(100, 245, "vto", (sub ? "감극성 식 U-V − u-v = " : "가극성 식 U-V + u-v = ") + f1(exp) + " V · 허용 ±" + J.tol.toFixed(2) + " V" + (small ? " · u-v 확대" : ""), "middle");
 
   /* ④ 판정 */
-  if (!J.got) g += t(100, 248, "vt", "판정 보류 — 두 식이 함께 맞거나 함께 어긋남", "middle", RED);
+  if (!J.got) g += t(100, 257, "vt", "판정 보류 — 두 식이 함께 맞거나 함께 어긋남", "middle", RED);
   else {
     const ok = J.got === P.want, kr = J.got === "Subtractive" ? "감극성" : "가극성";
-    g += t(100, 248, "vt2", ok ? "PASS · 잰 극성 " + kr + " (" + J.got + ")" : "FAIL · 잰 " + kr + " ≠ 명판 " + P.kr, "middle", ok ? "" : RED);
+    g += t(100, 257, "vt2", ok ? "PASS · 잰 극성 " + kr + " (" + J.got + ")" : "FAIL · 잰 " + kr + " ≠ 명판 " + P.kr, "middle", ok ? "" : RED);
   }
   return { g, vb:"0 0 200 260" };
 }
