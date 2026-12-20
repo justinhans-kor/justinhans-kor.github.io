@@ -1553,9 +1553,9 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
       </div>
       <div class="curve"><svg id="tgSvg" viewBox="0 0 320 132" role="img" aria-label="탭별 전압비 곡선"></svg></div>
       <div class="rglg">
-        <span><i style="background:#C8442B"></i><b>A</b></span>
-        <span><i style="background:#C9922B"></i><b>B</b></span>
-        <span><i style="background:#2B62C8"></i><b>C</b></span>
+        <span><i style="background:#C8442B"></i><b id="tgL0">A</b></span>
+        <span><i style="background:#C9922B"></i><b id="tgL1">B</b></span>
+        <span><i style="background:#2B62C8"></i><b id="tgL2">C</b></span>
         <em id="tgNote"></em>
       </div>
     </div>
@@ -3004,6 +3004,10 @@ function zTapVAuto(){
 }
 
 function nomRatio(){
+  if (isScott()){                 /* M좌 = 1차 / 2차 (스코트는 탭이 2차에 있기도 해서 탭전압을 쓰지 않는다) */
+    const a = parseFloat($("#fV1").value), b = parseFloat($("#fV2").value);
+    return (isNaN(a) || isNaN(b) || b <= 0) ? null : a / b;
+  }
   const v1 = nomV1(), v2 = parseFloat($("#fV2").value);
   if (isNaN(v1) || isNaN(v2) || v2 <= 0) return null;
   const vec = ($("#fVec").value || "").trim();
@@ -3233,10 +3237,13 @@ function tgDraw(){
   const get = (tp,ph,k) => { const r = rows.find(x => x.tap===tp && x.ph===ph); return r ? r[k] : NaN; };
   const series = TROWS.map(ph => taps.map(tp => get(tp,ph,"ttr")));
   const excs   = TROWS.map(ph => taps.map(tp => get(tp,ph,"ip")));
+  const scT = isScott();
   const devs   = TROWS.map(ph => taps.map(tp => {
     const v = get(tp,ph,"ttr"), n = get(tp,ph,"nom");
+    if (scT && ph === "C") return NaN;              /* SCOTT 은 M좌·T좌 두 줄 */
     return (isNaN(v) || isNaN(n) || !n) ? 0 : (v-n)/n*100;
   }));
+  [0, 1, 2].forEach(i => { const e = $("#tgL"+i); if (e){ e.textContent = scT ? (["M좌","T좌",""][i]) : TROWS[i]; e.parentElement.hidden = scT && i === 2; } });
 
   const X0 = 8, X1 = 286, Y0 = 12, Y1 = 100;
   const tMin = taps[0], tMax = taps[taps.length-1];
@@ -3244,13 +3251,13 @@ function tgDraw(){
 
   let yLo, yHi, vals, fmt, ticks;
   if (tgMode === "dev"){
-    const mx = Math.max(...devs.flat().map(Math.abs), T_DEV_LIM);
+    const mx = Math.max(...devs.flat().filter(x => !isNaN(x)).map(Math.abs), T_DEV_LIM);
     const a = Math.max(T_DEV_LIM, Math.ceil(mx*10)/10);
     yLo = -a; yHi = a; vals = devs;
     fmt = v => (v>0?"+":"") + v.toFixed(2);
     ticks = [a, 0, -a];
     $("#tgNote").textContent = "판정선 ±" + T_DEV_LIM + "% · 최대 "
-      + Math.max(...devs.flat().map(Math.abs)).toFixed(3) + "%"
+      + Math.max(...devs.flat().filter(x => !isNaN(x)).map(Math.abs)).toFixed(3) + "%"
       + (CUR_CMP.tg ? "  ·  점선 " + CUR_CMP.tg.label : "");
   } else if (tgMode === "exc"){
     /* 여자전류는 절대 기준이 없다. 외측상(A·C)이 비슷하고 중앙상(B)이 낮은
@@ -3341,6 +3348,7 @@ function tgDraw(){
    권선저항과 같은 틀이다. 다만 전압비는 명판비가 있어 편차가 명판 대비이고,
    상간 편차가 아니다. 두 가지를 다 보여야 탭절환기 접촉 불량을 가려낸다.
    여자전류는 단위가 달라 아래 따로 묶는다. */
+function PH3(tag){ tag = tag || "th"; return (isScott() ? ["M좌","T좌","–"] : TROWS).map(x => "<" + tag + ">" + x + "</" + tag + ">").join(""); }
 function tAllRender(){
   const box = $("#tAllBox"), wrap = $("#tAll");
   const all = (pfData && pfData.ttr) ? pfData.ttr : [];
@@ -3360,7 +3368,9 @@ function tAllRender(){
   const line = tp => {
     const v = TROWS.map(ph => get(tp,ph,"ttr"));
     const n = get(tp,"A","nom");
-    const dv = v.map(x => (!isNum(x) || !isNum(n) || !n) ? NaN : (x-n)/n*100).filter(isNum);
+    /* 상(좌)마다 제 명판비로 — SCOTT T좌는 M좌 × √3/2 라 A 명판비로 재면 −13 % 가 된다 */
+    const dv = v.map((x, j) => { const nj = isNum(get(tp,TROWS[j],"nom")) ? get(tp,TROWS[j],"nom") : n;
+      return (!isNum(x) || !isNum(nj) || !nj) ? NaN : (x-nj)/nj*100; }).filter(isNum);
     const mx = dv.length ? Math.max(...dv.map(Math.abs)) : NaN;
     return "<tr class='pick" + (tp === cur ? " cur" : "") + "' data-t='" + tp + "'>"
       + "<td class='tp'>" + tp + "</td>"
@@ -3392,12 +3402,12 @@ function tAllRender(){
   wrap.innerHTML =
     "<table>" + CG + "<thead>"
     + cap("전압비 <em>명판 대비 편차</em>")
-    + "<tr><th>Tap</th><th>명판비</th><th>A</th><th>B</th><th>C</th><th>편차</th></tr>"
+    + "<tr><th>Tap</th><th>" + (isScott() ? "M좌 명판비" : "명판비") + "</th>" + PH3() + "<th>편차</th></tr>"
     + "</thead><tbody>"
     + taps.map(line).join("")
     + (eBody
         ? cap("여자전류 <em>mA · 상간 편차</em>")
-          + "<tr class='subhd'><td></td><td></td><td>A</td><td>B</td><td>C</td><td>편차</td></tr>"
+          + "<tr class='subhd'><td></td><td></td>" + PH3("td") + "<td>편차</td></tr>"
           + eBody
         : "")
     + "</tbody></table>";
