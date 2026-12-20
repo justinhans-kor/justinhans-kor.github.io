@@ -8348,17 +8348,40 @@ function cmpRows(a, b){
     }
     out.push({ sec, lab, A:va, B:vb, unit, chg, kind, warn: warn || "" });
   };
-  const nT = Math.max((a.t || []).length, (b.t || []).length);
+  /* 단상(Ii0·Ii6) — 위상각 칸은 «극성» 측정전압이고, 전압비·권선저항은 한 상(A·a)뿐이다.
+     두 값 판(u-v 안 잼)은 pa 가 [U-V, V-v] 두 칸이라 이름으로 맞춰 나란히 놓는다. */
+  const is1 = pa1ph(String(b.vec || "")) || pa1ph(String(a.vec || ""));
+  const nT = is1 ? 1 : Math.max((a.t || []).length, (b.t || []).length);
+  const tLab = k => is1 ? "U-u" : (TROWS[k] || k);
   for (let k = 0; k < nT; k++){
     const da = ttrDev(a, k), db = ttrDev(b, k);
-    add("전압비", (TROWS[k] || k) + " 편차", da, db, "%", "pp",
+    add("전압비", tLab(k) + " 편차", da, db, "%", "pp",
         (!isNaN(db) && Math.abs(db) > T_DEV_LIM) ? "편차 ±" + T_DEV_LIM + "% 초과" : "");
   }
   for (let k = 0; k < nT; k++){
-    add("전압비", (TROWS[k] || k) + " 여자전류", numv((a.e || [])[k]), numv((b.e || [])[k]), "", "pct");
+    add("전압비", tLab(k) + " 여자전류", numv((a.e || [])[k]), numv((b.e || [])[k]), "", "pct");
   }
-  PA_ROWS.forEach((lab, k) => add("위상각", lab, numv((a.pa || [])[k]), numv((b.pa || [])[k]), "V", "pct"));
-  [0, 1, 2].forEach(k => add("단락전류", "%Z " + (k + 1), numv((a.zp || [])[k]), numv((b.zp || [])[k]), "%", "pct"));
+  if (is1){
+    const pol = r => {
+      const v = (r.pa || []).map(numv), o = {};
+      if (!pa1ph(String(r.vec || ""))) return o;
+      if (v.length === 2){ o["U-V"] = v[0]; o["V-v"] = v[1]; }
+      else { o["U-V"] = v[0]; o["u-v"] = v[1]; o["V-v"] = v[2]; }
+      return o;
+    };
+    const pa = pol(a), pb = pol(b);
+    const kind = r => String(r.vec || "") === "Ii6" ? "가극성" : "감극성";
+    const sec = "극성 (V · " + kind(b) + (a.vec && a.vec !== b.vec ? " / 직전 " + kind(a) : "") + ")";
+    ["U-V", "u-v", "V-v"].forEach(l => {
+      const va = pa[l] === undefined ? NaN : pa[l], vb = pb[l] === undefined ? NaN : pb[l];
+      add(sec, l, va, vb, "V", "pct");
+    });
+    if (a.vec && b.vec && a.vec !== b.vec)
+      out.push({ sec, lab:"결선", A:NaN, B:NaN, unit:"", chg:NaN, kind:"pct", warn:"극성 결선이 직전(" + a.vec + ")과 다름 (" + b.vec + ")" });
+  } else {
+    PA_ROWS.forEach((lab, k) => add("위상각", lab, numv((a.pa || [])[k]), numv((b.pa || [])[k]), "V", "pct"));
+  }
+  (is1 ? [0] : [0, 1, 2]).forEach(k => add("단락전류", is1 ? "%Z" : "%Z " + (k + 1), numv((a.zp || [])[k]), numv((b.zp || [])[k]), "%", "pct"));
   const refT = b.baseT === 85 ? 85 : 75;
   const nR = Math.max((a.r || []).length, (b.r || []).length);
   const rLab = nR === 2 ? ["A", "a"] : RROWS;
@@ -8404,7 +8427,7 @@ function openCmp(a, b, title){
   if (recLabel(a) !== recLabel(b)) ln("비교 대상: " + recLabel(a) + (recCustOf(a) ? " · " + recCustOf(a) : ""));
   const warns = rows.filter(x => x.warn);
   warns.forEach(x => ln("주의 · " + x.sec.replace(/\s*\(.*\)/, "") + " " + x.lab + " — " + x.warn
-                        + " (" + fmtN(x.A) + " → " + fmtN(x.B) + ")", "w"));
+                        + (isNaN(x.A) && isNaN(x.B) ? "" : " (" + fmtN(x.A) + " → " + fmtN(x.B) + ")"), "w"));
   const big = rows.filter(x => !x.warn && !isNaN(x.chg) && x.kind === "pct" && Math.abs(x.chg) >= 0.5)
                   .sort((p, q) => Math.abs(q.chg) - Math.abs(p.chg)).slice(0, 3);
   if (big.length) ln("변화 큰 항목 · " + big.map(x => x.sec.replace(/\s*\(.*\)/, "") + " " + x.lab + " " + fmtChg(x.chg, x.kind)).join(" · "));
