@@ -2195,7 +2195,8 @@ function tabHas(i){
     case 0: return true;                                   /* 정보는 늘 쓴다 */
     case 1: return any(["in_t0","in_t1","in_t2","in_e0","in_e1","in_e2"])
                 || !!((pfData || {}).ttr || []).length;
-    case 2: return any(["pa0","pa1","pa2","pa3","pa4","pa5","pa6"]);
+    case 2: return any(["pa0","pa1","pa2","pa3","pa4","pa5","pa6"])
+                || any([...Array(14).keys()].map(k => "sc"+k));      /* SCOTT 위상각·극성 */
     case 3: return any(["zv0","zv1","zv2","zi0","zi1","zi2","zk0","zk1","zk2"])
                 || !!(((pfData || {}).sc3 || []).length || ((pfData || {}).sc1 || []).length);
     case 4: return any(RROWS.map((l,k) => "in_r"+k))
