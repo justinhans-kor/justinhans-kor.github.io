@@ -1133,6 +1133,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 .t1phI{flex:1;margin-left:0;height:34px;font-size:14px}
 #scrows td.schd{font-size:11px;color:#1E2761;padding:8px 2px 2px;text-align:left}
 #scrows small{font-size:9px;color:#8A97A4}
+#trows td.lab small.sctl{display:block;font-size:8.5px;color:#8A97A4;font-weight:600;line-height:1.1}
 </style>
 </head>
 <body>
@@ -1534,7 +1535,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
     </div>
     <table>
       <thead>
-        <tr><th class="l">상</th><th>실측비</th><th>편차</th><th>여자전류</th></tr>
+        <tr><th class="l" id="tHdL">상</th><th>실측비</th><th>편차</th><th>여자전류</th></tr>
       </thead>
       <tbody id="trows"></tbody>
     </table>
@@ -3027,6 +3028,7 @@ function tNomAuto(){
 function nomLabel(){
   const vec = ($("#fVec").value || "").trim();
   if (!vec) return null;
+  if (isScott(vec)) return "= 1차 / 2차";
   const m  = vec.match(/^([YDyd])/);
   const m2 = vec.replace(/^[A-Z]{1,2}N?/, "").match(/([yd])/);
   if (!m || !m2) return null;
@@ -3064,12 +3066,29 @@ function tNomCalcShow(){
   }
 }
 
+/* SCOTT — 전압비 두 줄: A 칸 = M좌 (U-W / u-ou), B 칸 = T좌 (V-M / v-ov). C 줄은 감춘다.
+   명판비 칸은 M좌 정격비(1차/2차). T좌 정격비 = M좌 × √3/2 (build_scott 와 같다) */
+const SC_T_LAB = ["M좌", "T좌"];
+function tRowMode(){
+  const sc = isScott();
+  document.querySelectorAll("#trows tr").forEach((tr, i) => {
+    if (i > 2) return;
+    const lab = tr.querySelector("td.lab");
+    if (lab) lab.textContent = sc ? (i < 2 ? SC_T_LAB[i] : "") : TROWS[i];
+    if (i === 2) tr.hidden = sc;
+  });
+  const h = $("#tHdL"); if (h) h.textContent = sc ? "좌" : "상";
+}
+function tNomOf(nom, i){ return (isScott() && i === 1) ? nom * Math.sqrt(3) / 2 : nom; }
 function calcTTR(){
   tNomAuto();
   tNomCalcShow();
+  tRowMode();
 
-  const nom = parseFloat($("#tNom").value);
+  const nom0 = parseFloat($("#tNom").value);
+  const sc = isScott();
   const vals = TROWS.map((l,i) => {
+    if (sc && i === 2) return null;
     const v = parseFloat($("#in_t"+i).value);
     return isNaN(v) ? null : v;
   });
@@ -3078,7 +3097,7 @@ function calcTTR(){
 
   let maxDev = 0, has = false;
   vals.forEach((v,i) => {
-    const cell = $("#dev_t"+i);
+    const cell = $("#dev_t"+i), nom = tNomOf(nom0, i);
     if (v === null || isNaN(nom) || nom <= 0){
       cell.textContent = "–"; cell.classList.add("empty"); return;
     }
@@ -3090,7 +3109,7 @@ function calcTTR(){
     has = true;
   });
 
-  $("#avg_t").textContent = avg !== null ? avg.toFixed(4) : "–";
+  $("#avg_t").textContent = (avg !== null && !sc) ? avg.toFixed(4) : "–";
   const mx = $("#max_t"), jd = $("#jd_t");
   mx.textContent = has ? "최대 " + maxDev.toFixed(3) + "%" : "–";
   jd.className = "";
@@ -3127,7 +3146,11 @@ function tMsg(){
         + "  (PTM 값을 씁니다)");
   }
 
-  if (e.every(x => !isNaN(x) && x > 0)){
+  if (isScott()){
+    if (!isNaN(nom) && nom > 0)
+      L.push("SCOTT 명판비 — M좌 (U-W/u-ou) " + nom.toFixed(4) + " · T좌 (V-M/v-ov) = M좌 × √3/2 = " + (nom * Math.sqrt(3) / 2).toFixed(4));
+    if (!isNaN(e[0]) && !isNaN(e[1])) L.push("여자전류 M좌 " + e[0] + " · T좌 " + e[1] + " mA");
+  } else if (e.every(x => !isNaN(x) && x > 0)){
     const out = (e[0]+e[2])/2, mid = e[1];
     const r = out/mid;
     L.push("여자전류 A " + e[0] + " · B " + e[1] + " · C " + e[2] + " mA");
@@ -5574,6 +5597,7 @@ function snapFields(){
   if (isScott(s.vec)){
     s.pa = SC_PA.map((l, i) => $("#sc"+i).value);
     s.pol = SC_POL.map((l, i) => $("#sc"+(8+i)).value);
+    s.t = s.t.slice(0, 2); s.e = s.e.slice(0, 2);
     if (!s.pol.some(x => String(x == null ? "" : x).trim() !== "")) delete s.pol;
   } else delete s.pol;
   if (!s.pa.some(x => String(x == null ? "" : x).trim() !== "")) s.pa = [];
@@ -8677,7 +8701,7 @@ function rConv(rec, k, refT){
   return v * u * f;
 }
 function ttrDev(rec, k){
-  const t = numv((rec.t || [])[k]), n = numv(rec.tnom);
+  const t = numv((rec.t || [])[k]), n = numv(rec.tnom) * ((isScott(rec.vec) && k === 1) ? Math.sqrt(3) / 2 : 1);
   return (isNaN(t) || isNaN(n) || !n) ? NaN : (t - n) / n * 100;
 }
 function cmpRows(a, b){
@@ -8695,7 +8719,7 @@ function cmpRows(a, b){
      두 값 판(u-v 안 잼)은 pa 가 [U-V, V-v] 두 칸이라 이름으로 맞춰 나란히 놓는다. */
   const is1 = pa1ph(String(b.vec || "")) || pa1ph(String(a.vec || ""));
   const nT = is1 ? 1 : Math.max((a.t || []).length, (b.t || []).length);
-  const tLab = k => is1 ? "U-u" : (TROWS[k] || k);
+  const tLab = k => is1 ? "U-u" : (isScott(b.vec) && k < 2) ? SC_T_LAB[k] : (TROWS[k] || k);
   for (let k = 0; k < nT; k++){
     const da = ttrDev(a, k), db = ttrDev(b, k);
     add("전압비", tLab(k) + " 편차", da, db, "%", "pp",
