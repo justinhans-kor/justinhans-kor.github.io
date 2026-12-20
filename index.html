@@ -940,13 +940,13 @@ function loop(now){
   if(t>=DUR){ render(DUR); raf=null; return; }
   render(t); raf=requestAnimationFrame(loop);
 }
-function play(){
+function play(from){
   if(raf) cancelAnimationFrame(raf);
-  t=0; last=performance.now(); raf=requestAnimationFrame(loop);
+  t=from||0; last=performance.now(); raf=requestAnimationFrame(loop);
 }
 fit();
 THEME_HOOKS.push(function(){ readTheme(); render(shownT); });
-document.getElementById("sfrareplay").addEventListener("click", play);
+document.getElementById("sfrareplay").addEventListener("click", function(){ play(0); });
 Array.prototype.forEach.call(document.querySelectorAll(".segs button"), function(btn){
   btn.addEventListener("click", function(){
     Array.prototype.forEach.call(document.querySelectorAll(".segs button"),
@@ -963,9 +963,20 @@ window.addEventListener("resize", function(){
      (원본은 여기서 0.9초 프레임으로 되돌아가 완성된 그래프가 풀렸다) */
   rt=setTimeout(function(){ fit(); render(raf? t : shownT); }, 150);
 });
-/* 처음부터 완성된 그래프를 그린다 — 느린 휴대폰에서 빈 격자만 보이면 「깨졌다」고 본다.
-   움직임은 「다시 보기」·권선 전환 때만 한 번 지나간다 */
-render(DUR);
+/* 첫 화면에서 저절로 한 번 그린다 (2026-12-21 대표 결정 — 예전 동작으로 되돌림).
+   빈 격자가 비어 보이는 처음 0.9초(격자 나타나기)는 건너뛰고, 격자 · 축이 다 있는 상태에서
+   곡선부터 그린다. 「동작 줄이기」 기기나 IntersectionObserver 가 없으면 완성본을 그린다. */
+var START=0.9, started=false;
+if(reduce || !("IntersectionObserver" in window)){ render(DUR); }
+else{
+  render(START);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !started){ started=true; play(START); io.disconnect(); }
+    });
+  },{threshold:0.3});
+  io.observe(document.getElementById("sfracv"));
+}
 }
 
 /* ─────────── 시험 종목 — 목적별 강조 (카드는 HTML 에 직접 적혀 있다) ─────────── */
