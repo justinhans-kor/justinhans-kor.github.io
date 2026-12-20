@@ -1130,6 +1130,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 #zirows tr.zsum td.lab2,
 #zxrows tr.zsum td.lab2{font-size:10px;font-weight:600;color:var(--mute)}
 .t1ph{height:30px;font-size:13px;padding:0 4px;border-radius:6px;margin-left:6px}
+.t1phI{flex:1;margin-left:0;height:34px;font-size:14px}
 </style>
 </head>
 <body>
@@ -1254,6 +1255,9 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
         </select>
         </span>
       </div>
+      <!-- 단상 단자 이름 — 명판을 보고 고른다. 극성 칸 위의 것과 같은 값(info.term1ph) -->
+      <div class="irow t1row" id="t1Row" hidden><span class="iname">단자</span>
+        <select id="t1phI" class="t1ph t1phI" aria-label="단상 단자 이름"></select></div>
       <!-- BCT 는 명판 항목이 아니라 «읽어 온 결과» 다. 명판 사이에 끼면 흐름이 끊긴다. -->
       <div class="irow bctrow"><span class="iname">BCT</span>
         <span class="ival" id="fBctN">–</span></div>
@@ -3452,23 +3456,31 @@ function paRowMode(){
   if (!sel && cap){
     sel = document.createElement("select"); sel.id = "t1ph"; sel.className = "t1ph";
     sel.title = "명판 단자 이름";
-    TERM_1PH_OPT.forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = "단자 " + l; sel.appendChild(o); });
-    sel.addEventListener("change", () => {
-      if (sel.value) recKeep.info.term1ph = sel.value; else delete recKeep.info.term1ph;
-      checkPA(); drawVector();
-    });
     cap.insertAdjacentElement("afterend", sel);
   }
-  if (sel){
-    sel.hidden = !one;
-    const cur = String((recKeep.info || {}).term1ph || "");
-    if (!TERM_1PH_OPT.some(o => o[0] === cur)){
-      /* 성적서 쪽에서 다른 이름을 달아 온 회차 — 그 이름을 덧붙인다 */
-      const o = document.createElement("option"); o.value = cur; o.textContent = "단자 " + cur.replace(/-/g, "·"); sel.appendChild(o);
-      TERM_1PH_OPT.push([cur, cur]);
+  syncT1(one);
+}
+/* 단자 고르기 두 곳(정보 탭 결선 아래 · 극성 칸 위) — 같은 값을 보이고 같이 바뀐다 */
+function syncT1(one){
+  const cur = String((recKeep.info || {}).term1ph || "");
+  if (cur && !TERM_1PH_OPT.some(o => o[0] === cur)) TERM_1PH_OPT.push([cur, cur.replace(/-/g, "·")]);
+  ["#t1ph", "#t1phI"].forEach(id => {
+    const sel = $(id); if (!sel) return;
+    if (sel.options.length !== TERM_1PH_OPT.length){
+      sel.innerHTML = "";
+      TERM_1PH_OPT.forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = (id === "#t1ph" ? "단자 " : "") + l; sel.appendChild(o); });
     }
+    if (!sel.dataset.on){
+      sel.dataset.on = "1";
+      sel.addEventListener("change", () => {
+        if (sel.value) recKeep.info.term1ph = sel.value; else delete recKeep.info.term1ph;
+        checkPA(); drawVector();
+      });
+    }
+    if (id === "#t1ph") sel.hidden = !one;
     sel.value = cur;
-  }
+  });
+  const row = $("#t1Row"); if (row) row.hidden = !one;
 }
 
 function check1ph(box){
