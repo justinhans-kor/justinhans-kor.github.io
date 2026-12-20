@@ -1417,7 +1417,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
       <div class="vcol">
         <p class="vcap">실측 도면<button class="vdl" id="paPng" type="button" hidden>PNG</button></p>
         <div class="vdia">
-          <svg id="vsvg" viewBox="0 0 200 260" role="img" aria-label="벡터 도면"></svg>
+          <svg id="vsvg" viewBox="0 0 200 260" role="img" aria-label="벡터 도면 · 단상은 극성 도면"></svg>
           <div class="vhint" id="vhint">7개 값 입력 시 표시</div>
         </div>
       </div>
@@ -3849,12 +3849,94 @@ function paGeom(v, vg, tight){
   return { g:g, vb:vb };
 }
 
+/* ── 단상 극성 실측 도면 (v3.3.9 덧붙임) ──
+   위상각 벡터도 자리에 극성 시험 결선과 «잰 값으로 그린» 직선 도면을 그린다.
+   판정 식은 check1ph 와 같다 (감극성 U-V = u-v + V-v · 가극성 V-v = U-V + u-v,
+   두 값 판은 전압비 실측 r 로 가림, 허용 인가전압의 2 %). 한쪽만 고치지 않는다.
+   같은 클래스(vhv·vlv·vm·vt…)를 써서 PNG 로 뽑아도 위상각 도면과 모양이 같다. */
+function judge1phVals(uv, lv, m, r){
+  const tol = Math.abs(uv) * PA_1PH_TOL;
+  let ds, da;
+  if (!isNaN(lv)){ ds = Math.abs(uv - (lv + m)); da = Math.abs(m - (uv + lv)); }
+  else if (!isNaN(r) && r > 0){ ds = Math.abs(m - uv * (1 - 1/r)); da = Math.abs(m - uv * (1 + 1/r)); }
+  else return { got:"", tol };
+  const got = (ds <= tol && da > tol) ? "Subtractive" : (da <= tol && ds > tol) ? "Additive" : "";
+  return { got, tol };
+}
+function paGeom1ph(uv, lv, m, r, vec){
+  const P = PA_1PH[vec];
+  if (!P) return { err:"단상 결선(Ii0·Ii6)이 아닙니다" };
+  if (isNaN(uv) || isNaN(m) || uv <= 0) return { err:"단상 — U-V 와 V-v 를 넣으면 극성 도면을 그립니다" };
+  const two = isNaN(lv);
+  if (two && !(r > 0)) return { err:"단상 두 값 — 전압비 탭 A 칸 실측비를 넣으면 극성 도면을 그립니다" };
+  const J = judge1phVals(uv, lv, m, r);
+  const luv = two ? uv / r : lv;                         /* u-v (안 잰 판은 U-V/r) */
+  const sub = J.got ? J.got === "Subtractive" : P.want === "Subtractive";
+  const f1 = x => (Math.round(x * 10) / 10).toFixed(1);
+  const t = (x, y, cls, s, anchor, extra) =>
+    '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (extra || '') + '>' + s + '</text>';
+  const RED = ' style="fill:#C8442B"';
+  let g = "";
+  g += t(100, 12, "vt2", "단상 극성 · 명판 " + vec + " " + P.kr, "middle");
+
+  /* ① 결선 — U-u 묶고 U-V 인가, V-v 측정 */
+  const coil = x => { let d = "M" + x + " 34"; for (let i = 0; i < 4; i++) d += " a7 8 0 0 1 0 16"; return '<path class="' + (x < 100 ? "vhv" : "vlv") + '" d="' + d + ' V100 M' + x + ' 30 V34"/>'; };
+  g += coil(55) + coil(145);
+  g += '<path class="vm" d="M55 30 H145"/>' + t(100, 26, "vto", "U-u 묶음", "middle");
+  g += '<path class="vhv" d="M22 57 V30 H55 M22 73 V100 H55"/><circle cx="22" cy="65" r="8" class="vzb"/>' + t(22, 68.5, "vt2", "~", "middle");
+  g += '<path class="vm big" d="M55 100 H91 M109 100 H145"/><circle cx="100" cy="100" r="8" class="vzb" style="stroke:#C8442B"/>' + t(100, 103.5, "vt", "V", "middle", RED);
+  g += '<circle cx="55" cy="30" r="2.4" class="vp"/><circle cx="55" cy="100" r="2.4" class="vp"/>';
+  g += '<circle cx="145" cy="30" r="2.4" class="vq"/><circle cx="145" cy="100" r="2.4" class="vq"/>';
+  g += t(45, 25, "vt2", "U", "middle") + t(45, 113, "vt2", "V", "middle") + t(153, 33, "vt3", "u") + t(153, 104, "vt3", "v");
+
+  /* ② 잰 값 */
+  g += t(8, 126, "vt2", "U-V  " + f1(uv) + " V  (인가)");
+  g += t(8, 139, "vt3", two ? "u-v  안 잼 · U-V/r = " + f1(luv) + " V" : "u-v  " + f1(lv) + " V");
+  g += t(8, 152, "vt", "V-v  " + f1(m) + " V  (측정)", null, RED);
+
+  /* ③ 실측 직선 도면 — U·u 가 한 점(묶음), v 는 감극성이면 U→V 쪽, 가극성이면 반대쪽 */
+  const X0 = 14, X1 = 186, W = X1 - X0;
+  let k, xU, xV, xv, small = false;
+  if (sub){ k = W / uv; xU = X0; xV = X0 + uv * k; }
+  else { k = W / (uv + luv); xU = X0 + luv * k; xV = X1; }
+  let l = luv * k; if (l < 9){ l = 9; small = true; }
+  xv = sub ? xU + l : xU - l;
+  if (!sub) xU = Math.max(xU, X0 + l), xv = xU - l;
+  const yA = 184, yB = 176, yD = 204;
+  g += '<path class="vhv" d="M' + xU.toFixed(1) + ' ' + yA + ' H' + xV.toFixed(1) + '"/>';
+  g += '<path class="vlv" d="M' + xU.toFixed(1) + ' ' + yB + ' H' + xv.toFixed(1) + '"/>';
+  g += '<circle cx="' + xU.toFixed(1) + '" cy="' + yA + '" r="2.2" class="vp"/><circle cx="' + xV.toFixed(1) + '" cy="' + yA + '" r="2.2" class="vp"/>';
+  g += '<circle cx="' + xv.toFixed(1) + '" cy="' + yB + '" r="2" class="vq"/>';
+  g += t(xU, yA + 11, "vt2", "U·u", "middle") + t(xV, yA + 11, "vt2", "V", "middle") + t(xv, yB - 5, "vt3", "v", "middle");
+  const a = Math.min(xv, xV), b = Math.max(xv, xV);
+  g += '<path class="vm big" d="M' + a.toFixed(1) + ' ' + yD + ' H' + b.toFixed(1) + ' M' + a.toFixed(1) + ' ' + (yD - 4) + ' V' + (yD + 4) + ' M' + b.toFixed(1) + ' ' + (yD - 4) + ' V' + (yD + 4) + '"/>';
+  g += t((a + b) / 2, yD + 13, "vt", "V-v " + f1(m) + " V", "middle", RED);
+  const exp = sub ? uv - luv : uv + luv;
+  g += t(100, 230, "vto", (sub ? "감극성 식 U-V − u-v = " : "가극성 식 U-V + u-v = ") + f1(exp) + " V · 허용 ±" + J.tol.toFixed(2) + " V" + (small ? " · u-v 확대" : ""), "middle");
+
+  /* ④ 판정 */
+  if (!J.got) g += t(100, 248, "vt", "판정 보류 — 두 식이 함께 맞거나 함께 어긋남", "middle", RED);
+  else {
+    const ok = J.got === P.want, kr = J.got === "Subtractive" ? "감극성" : "가극성";
+    g += t(100, 248, "vt2", ok ? "PASS · 잰 극성 " + kr + " (" + J.got + ")" : "FAIL · 잰 " + kr + " ≠ 명판 " + P.kr, "middle", ok ? "" : RED);
+  }
+  return { g, vb:"0 0 200 260" };
+}
+
 function drawVector(){
   const svg=$("#vsvg"), hint=$("#vhint");
   if (pa1ph()){
-    svg.innerHTML=""; svg.style.display="none";
-    hint.style.display="block"; hint.textContent="단상 — 극성 시험이라 벡터도는 없습니다";
-    paPngBtn(false);
+    const g = i => parseFloat(String($("#pa"+i).value).replace(/,/g, ""));
+    const r1 = paGeom1ph(g(0), g(1), g(2), parseFloat($("#in_t0").value), String($("#fVec").value || "").trim());
+    if (r1.err){
+      svg.innerHTML=""; svg.style.display="none";
+      hint.style.display="block"; hint.textContent=r1.err;
+      paPngBtn(false);
+      return;
+    }
+    svg.setAttribute("viewBox", r1.vb); svg.innerHTML = r1.g;
+    svg.style.display="block"; hint.style.display="none";
+    paPngBtn(true);
     return;
   }
   const v=PA_ROWS.map((lab,i)=>parseFloat($("#pa"+i).value));
@@ -3971,7 +4053,7 @@ $("#paPng").addEventListener("click", async () => {
     const vh = parseFloat((svg.getAttribute("viewBox")||"").split(/\s+/)[3]) || PA_H;
     const blob = await paPng(svg && svg.innerHTML, PA_SCALE_FILE, "blob", vh);
     /* 회차 JSON 과 같은 이름에 꼬리만 다르게 — 나중에 짝을 찾기 쉽다 */
-    shareOrDownload(blob, recFileBase(collectRec()) + "_vector.png");
+    shareOrDownload(blob, recFileBase(collectRec()) + (pa1ph() ? "_polarity.png" : "_vector.png"));
   } catch(e){
     toast(e && e.message ? e.message : "도면을 내보내지 못했습니다");
   }
@@ -5726,7 +5808,7 @@ function vecPaint(){
 }
 $("#fVec").addEventListener("change", () => { vecPaint(); checkPA(); drawVector(); calcTTR(); });
 /* 단상 두 값 판은 전압비 실측(A)으로 극성을 가린다 — 그 칸이 바뀌면 다시 판정한다 */
-$("#in_t0").addEventListener("input", () => { if (pa1ph()) checkPA(); });
+$("#in_t0").addEventListener("input", () => { if (pa1ph()){ checkPA(); drawVector(); } });
 function setInsp(v){
   $("#fInsp").value = (v === "per") ? "per" : "new";
   $("#inspNew").setAttribute("aria-pressed", $("#fInsp").value === "new");
