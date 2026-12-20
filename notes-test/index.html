@@ -3014,6 +3014,9 @@ function nomRatio(){
   const v1 = nomV1(), v2 = parseFloat($("#fV2").value);
   if (isNaN(v1) || isNaN(v2) || v2 <= 0) return null;
   const vec = ($("#fVec").value || "").trim();
+  /* Yd (1차 중성점 없음) — 현장 성적서 방식 «1차 × √3/2 ÷ 2차» (대표님 2026-12-21 확정).
+     한울 5·6호기 여자변압기 22000/660 Yd1 : 3탭 28.868 (공장 권수비 19.245 와 1.5 배 차이) */
+  if (/^Yd/.test(vec)) return (v1 * Math.sqrt(3) / 2) / v2;
   const m = vec.match(/^([YDyd])/);           /* 첫 글자 = 1차 결선 */
   const m2 = vec.replace(/^[A-Z]{1,2}N?/, "").match(/([yd])/);   /* 소문자 = 2차 결선 */
   const kH = (m  && /y/i.test(m[1]))  ? Math.sqrt(3) : 1;
@@ -3036,6 +3039,7 @@ function nomLabel(){
   const vec = ($("#fVec").value || "").trim();
   if (!vec) return null;
   if (isScott(vec)) return "= 1차 / 2차";
+  if (/^Yd/.test(vec)) return "= 1차×√3/2 / 2차";
   const m  = vec.match(/^([YDyd])/);
   const m2 = vec.replace(/^[A-Z]{1,2}N?/, "").match(/([yd])/);
   if (!m || !m2) return null;
