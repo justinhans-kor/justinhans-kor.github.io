@@ -417,6 +417,14 @@
   .purpose button[aria-pressed="true"]::before{content:"✓ ";}
   .purpose .go{margin-left:auto;color:var(--trace);font-weight:700;text-decoration:none;}
   .purpose .go[hidden]{display:none;}
+  /* 휴대폰 — 목적별 단추를 한 줄로 (2026-12-20 대표) */
+  @media (max-width:600px){
+    .purpose{gap:6px;}
+    .purpose .pl{font-size:12.5px;}
+    .purpose button{font-size:13px;padding:7px 10px;white-space:nowrap;}
+    .purpose button .sub{display:none;}
+    .purpose .go{flex-basis:100%;margin-left:0;}
+  }
   /* 한 장을 펼쳐도 같은 줄의 다른 카드가 짧아져 회색 구멍이 생기지 않게 — 줄 높이를 함께 채운다 */
   .items{align-items:stretch;}
   .items.filtered details:not(.hit){opacity:.38;}
@@ -587,10 +595,10 @@
 <section id="tests" class="wrap">
   <div class="shead"><h2>시험 종목</h2><p class="mono">9 ITEMS · 현장 수행</p></div>
   <div class="purpose" role="group" aria-label="목적별로 보기">
-    <span>목적별 :</span>
+    <span class="pl">목적별 :</span>
     <button type="button" aria-pressed="false" data-p="ttr,pa,exc,z,r,bct,knee,ir,pf" data-sfra="1">인수 · 준공</button>
     <button type="button" aria-pressed="false" data-p="ttr,r,ir,pf" data-sfra="0">정기점검</button>
-    <button type="button" aria-pressed="false" data-p="ttr,exc,z,r,ir" data-sfra="1">사고 후 (낙뢰 · 트립 · 이설)</button>
+    <button type="button" aria-pressed="false" data-p="ttr,exc,z,r,ir" data-sfra="1" title="사고 후 (낙뢰 · 트립 · 이설)">사고 후<span class="sub"> (낙뢰 · 트립 · 이설)</span></button>
     <a class="go" id="purposego" href="견적요청서.html" hidden>이 조합으로 견적 요청 →</a>
   </div>
   <div class="items" id="items">
