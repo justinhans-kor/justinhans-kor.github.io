@@ -181,6 +181,8 @@ label{
 }
 label .req{color:var(--bad); margin-left:3px}
 .oltc-hint.hide{display:none}
+.purpose-hint{font-size:12px; margin-top:5px}
+.purpose-hint.hide{display:none}
 .oltc-hint{font-size:12px; color:var(--muted); margin-top:5px; line-height:1.45}
 select.bad{border-color:var(--bad)}
 label .opt{
@@ -560,6 +562,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       <div class="f"><label>희망 시험일 <span class="req">*</span></label><input id="d1" type="date">
         <label class="tbdchk"><input type="checkbox" id="d1tbd"> 아직 미정 · 협의</label></div>
       <div class="f"><label>종료 예정일</label><input id="d2" type="date"></div>
+      <div class="f"><label>시험 목적</label>
+        <select id="purpose"><option value="">선택 (안 골라도 됩니다)</option><option>정기점검</option><option>설치 · 인수 · 준공</option><option>사고 후 (낙뢰 · 트립 · 이설)</option><option>기타</option></select>
+        <div class="hint purpose-hint hide" id="purposeHint">목적에 맞는 시험을 아래 「시험 항목」에 골라 두었습니다 — 더하거나 빼셔도 됩니다.</div>
+      </div>
       <div class="f"><label>작업 시간대</label>
         <select id="shift"><option>주간</option><option>야간</option><option>주말 · 공휴일</option><option>미정 · 협의</option></select>
       </div>
@@ -833,6 +839,30 @@ $$('#quick button').forEach(function(b){
   };
 });
 $$('#items .item input').forEach(function(cb){ cb.addEventListener('change', markQuick); });
+/* 요청서 안에서 목적을 고르면 그 목적의 시험을 미리 체크 — 홈페이지 목적별 단추와 같은 묶음.
+   고른 뒤 손으로 더하고 빼도 된다. 「기타」 · 비움은 아무것도 바꾸지 않는다 (2026-12-20 대표) */
+var PURPOSE_SET = {
+  '정기점검': ['ttr','wr','ir','pf'],
+  '설치 · 인수 · 준공': ['ttr','sc','wr','ir','pf','bpf','bpf2','bct','knee','sfra'],
+  '사고 후 (낙뢰 · 트립 · 이설)': ['ttr','sc','wr','ir','sfra']
+};
+if($('#purpose')) $('#purpose').addEventListener('change', function(){
+  var want = PURPOSE_SET[this.value], hint = $('#purposeHint');
+  if(!want){ if(hint) hint.classList.add('hide'); return; }
+  $$('#items .item').forEach(function(el){
+    var cb = $('input', el); if(!cb) return;
+    cb.checked = want.indexOf(el.dataset.k) >= 0; el.classList.toggle('on', cb.checked);
+  });
+  if(typeof markQuick === 'function') markQuick();
+  drawCalc();
+  if(hint) hint.classList.remove('hide');
+});
+/* 홈페이지 목적별 단추에서 넘어온 목적 — ?purpose=periodic|install|fault (2026-12-20) */
+(function(){
+  var m = /[?&]purpose=([a-z]+)/i.exec(location.search); if(!m) return;
+  var v = {periodic:'정기점검', install:'설치 · 인수 · 준공', fault:'사고 후 (낙뢰 · 트립 · 이설)'}[m[1].toLowerCase()];
+  if(v && $('#purpose')) $('#purpose').value = v;
+})();
 /* 메인에서 고른 시험을 미리 체크 — ?test=ttr,sfra (모르는 값은 무시, ?g= 와 함께 와도 된다) */
 (function(){
   var m = /[?&]test=([a-z0-9,]+)/i.exec(location.search); if(!m) return;
@@ -1009,7 +1039,7 @@ function collect(){
     g: GRADE,
     /* budget = 변압기 1대당 예산 (만원). 0 이면 미정 */
     site:{ name:val('site'), addr:val('addr'), d1:(($('#d1tbd')&&$('#d1tbd').checked)?'':val('d1')), d2:val('d2'),
-           shift:val('shift'), outage:val('outage'), budget:BUDGET },
+           shift:val('shift'), outage:val('outage'), purpose:val('purpose'), budget:BUDGET },
     trs: $$('#trs .tr').map(function(el){
       var o = {};
       $$('[data-k]', el).forEach(function(i){ o[i.dataset.k] = (i.value||'').trim(); });
@@ -1129,6 +1159,7 @@ function summary(d){
   L.push('  현장명 : ' + d.site.name);
   if(d.site.addr) L.push('  위치   : ' + d.site.addr);
   L.push('  희망일 : ' + (d.site.d1 || '미정 · 협의') + (d.site.d2 ? ' ~ ' + d.site.d2 : ''));
+  if(d.site.purpose) L.push('  목적   : ' + d.site.purpose);
   L.push('  시간대 : ' + d.site.shift + '   정전 : ' + d.site.outage);
   if(d.site.budget > 0){
     var trN = 0;
@@ -1191,7 +1222,7 @@ function shortText(d){
   if(d.etc) it.push('기타');
   return '■ 변압기 현장시험 견적 요청 ' + (d.no || qno()) +
     '\n' + d.co.name + ' / ' + d.co.per +
-    '\n' + d.site.name + ' · ' + (d.site.d1 || '일정 협의') +
+    '\n' + d.site.name + ' · ' + (d.site.d1 || '일정 협의') + (d.site.purpose ? ' · ' + d.site.purpose.split(' (')[0] : '') +
     '\n변압기 ' + n + '대 · ' + it.join(', ') +
     '\n(상세는 아래 줄)' +
     '\nQREQ1:' + pack(d);
@@ -1460,9 +1491,9 @@ function restore(d){
     $('#'+id).value = [d.co.name,d.co.per,d.co.tel,d.co.mail,d.co.date,d.co.reply][i] || '';
   });
   $('#coTel').value = fmtTel($('#coTel').value);   // 예전 요청은 하이픈이 없을 수 있다
-  ['site','addr','d1','d2','shift','outage'].forEach(function(id,i){
+  ['site','addr','d1','d2','shift','outage','purpose'].forEach(function(id,i){
     $('#'+id).value = [d.site.name,d.site.addr,d.site.d1,d.site.d2,
-                       d.site.shift,d.site.outage][i] || '';
+                       d.site.shift,d.site.outage,d.site.purpose][i] || '';
   });
   /* 예전 판은 예산을 글자로 담았으므로 숫자만 살려낸다 */
   BUDGET = typeof d.site.budget === 'number'
