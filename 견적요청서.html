@@ -843,7 +843,7 @@ $$('#items .item input').forEach(function(cb){ cb.addEventListener('change', mar
    고른 뒤 손으로 더하고 빼도 된다. 「기타」 · 비움은 아무것도 바꾸지 않는다 (2026-12-20 대표) */
 var PURPOSE_SET = {
   '정기점검': ['ttr','wr','ir','pf'],
-  '설치 · 인수 · 준공': ['ttr','sc','wr','ir','pf','bpf','bpf2','bct','knee','sfra'],
+  '설치 · 인수 · 준공': ['ttr','sc','wr','ir','pf','bpf','bct','sfra'],   /* 포화특성(Knee) · 부싱 C2 는 빼 둔다 — 대표 2026-12-20 */
   '사고 후 (낙뢰 · 트립 · 이설)': ['ttr','sc','wr','ir','sfra']
 };
 if($('#purpose')) $('#purpose').addEventListener('change', function(){
