@@ -34,7 +34,7 @@ button[disabled]{opacity:.6;cursor:progress}
 #pdfwrap h2{font-family:"Gothic A1",sans-serif;font-size:18px;margin:8px 0 12px;color:var(--ink)}
 #dl{display:none;max-width:900px;margin:0 auto;padding:0 16px 8px}
 #dl a{display:inline-block;font-weight:600;padding:10px 16px;border-radius:6px;background:var(--acc);color:#1B1B17;text-decoration:none}
-#dl a{margin:0 10px 10px 0 !important}   /* 2026-09-27 : 단추가 줄바꿈될 때 계단처럼 밀리고 서로 겹치던 것을 고침 */
+#dl a{margin:0 10px 10px 0 !important}   /* 단추가 줄바꿈될 때 계단처럼 밀리고 서로 겹치던 것을 고침 */
 #dl small{display:block;margin-top:6px;color:var(--ink-3);font-size:13px}
 #info{display:none;max-width:760px;margin:0 auto 14px;padding:16px 18px;border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:6px;background:var(--card)}
 #info .eyebrow{margin-bottom:8px}
@@ -42,6 +42,10 @@ button[disabled]{opacity:.6;cursor:progress}
 #info dt{color:var(--ink-3);font-size:13px;letter-spacing:.04em;padding-top:2px}
 #info dd{margin:0;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 #info dd.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.03em}
+#info .snbig{margin:4px 0 14px;padding:12px 14px;border-radius:6px;background:var(--acc-soft);border-left:4px solid var(--acc)}
+#info .snbig span{display:block;font-size:12px;letter-spacing:.08em;color:var(--acc-ink);font-weight:600}
+#info .snbig b{display:block;font-family:"IBM Plex Mono",monospace;font-size:28px;line-height:1.25;letter-spacing:.04em;color:var(--ink);overflow-wrap:anywhere}
+#info .snbig small{display:block;margin-top:6px;font-size:13px;line-height:1.55;color:var(--ink-2)}   /* S/N 강조 */
 #note{display:none;max-width:760px;margin:0 auto 22px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;background:var(--bg-2);font-size:14px;line-height:1.7;color:var(--ink-2)}
 #note b{color:var(--ink-1)}
 #note small{display:block;margin-top:6px;color:var(--ink-3);font-size:12.5px}
@@ -133,16 +137,19 @@ button[disabled]{opacity:.6;cursor:progress}
   });
   function showInfo(info, pw){
     // 배포대장에서 온 대상 정보 — 풀린 뒤에만 그린다 (소스에는 암호문뿐)
+    // S/N 을 맨 위에 크게 + 명판 대조 안내 (회의 [결정] ⑧ — 같은 날 여러 대는 열쇠가 같다)
     var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-    var rows = '', keys = Object.keys(info);
+    var rows = '', keys = Object.keys(info), sn = '';
     for (var i = 0; i < keys.length; i++) {
       var v = info[keys[i]]; if (v === null || v === undefined || String(v).trim() === '') continue;
-      var mono = /S\/N|번호/.test(keys[i]) ? ' class="mono"' : '';
+      if (/S\/N/.test(keys[i])) { sn = String(v); continue; }
+      var mono = /번호/.test(keys[i]) ? ' class="mono"' : '';
       rows += '<dt>' + esc(keys[i]) + '</dt><dd' + mono + '>' + esc(v) + '</dd>';
     }
     rows += '<dt>시험일</dt><dd class="mono">' + pw.slice(0,4) + '-' + pw.slice(4,6) + '-' + pw.slice(6,8) + '</dd>';
+    var top = sn ? '<div class="snbig"><span>변압기 S/N · Serial No.</span><b>' + esc(sn) + '</b><small>변압기 명판의 S/N 과 같은지 확인해 주세요. 다르면 다른 변압기의 기록입니다.<br>(기호 - · _ 와 띄어쓰기는 빼고 적었습니다)</small></div>' : '';
     var el = document.getElementById('info');
-    el.innerHTML = '<div class="eyebrow"><span>시험 대상 · Test Object</span><b>No. 0106</b></div><dl>' + rows + '</dl>';
+    el.innerHTML = '<div class="eyebrow"><span>시험 대상 · Test Object</span><b>No. 0106</b></div>' + top + '<dl>' + rows + '</dl>';
     el.style.display = 'block';
   }
   function show(html){
