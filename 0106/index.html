@@ -46,6 +46,8 @@ button[disabled]{opacity:.6;cursor:progress}
 #info .snbig span{display:block;font-size:12px;letter-spacing:.08em;color:var(--acc-ink);font-weight:600}
 #info .snbig b{display:block;font-family:"IBM Plex Mono",monospace;font-size:28px;line-height:1.25;letter-spacing:.04em;color:var(--ink);overflow-wrap:anywhere}
 #info .snbig small{display:block;margin-top:6px;font-size:13px;line-height:1.55;color:var(--ink-2)}   /* S/N 강조 */
+body #info,body #note{max-width:728px;margin-left:max(16px,calc((100% - 728px)/2));margin-right:max(16px,calc((100% - 728px)/2))}
+body #dl,body #pdfwrap,body #doc{max-width:760px}   /* 왼쪽 줄 하나로 : 카드 바깥선 = 단추·제목 왼쪽 (휴대폰 16px · PC 가운데 728px 기둥) */
 #note{display:none;max-width:760px;margin:0 auto 22px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;background:var(--bg-2);font-size:14px;line-height:1.7;color:var(--ink-2)}
 #note b{color:var(--ink-1)}
 #note small{display:block;margin-top:6px;color:var(--ink-3);font-size:12.5px}
