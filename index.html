@@ -551,12 +551,13 @@
   .vmodal .vnote{margin:0;padding:8px 16px 10px;font-size:12px;color:var(--muted);}
   body.vopen{overflow:hidden;}
   @media (max-width:600px){ .vmodal{padding:12px;} }
-  /* 카드 폭이 좁아(3열 · 2열 · 폰) 「(32초)」는 빼고 「▶ 시험 과정」만 — 제목이 꺾이지 않게. 32초는 재생 창 안내에 있음 (대표 결정 「모자라면 줄임」) */
+  /* 카드 폭이 좁아(3열 · 2열 · 폰) 「(34초)」는 빼고 「▶ 시험 과정」만 — 제목이 꺾이지 않게. 34초는 재생 창 안내에 있음 (대표 결정 「모자라면 줄임」) */
   .item .vbtn .vt{display:none;}
   details.item:has(.vbtn) .en{clear:right;}
   /* 12-25 21:22 대표 선택 — 절연역률 카드의 부싱 단추는 영문명 줄 오른쪽에 둔다(9장 윗줄 정렬) */
   .item .vbtn.vbtn-sub{clear:right;margin-top:2px;}
   details.item:has(.vbtn-sub) .en{clear:none;}
+  details.item[open]:has(.vbtn-sub) .en{margin-top:5px;}   /* 펼친 카드에서 영문명이 두 줄로 꺾이지 않게 (12-25 22:33 대표 결정) */
 </style>
 </head>
 <body>
@@ -632,64 +633,64 @@
   </div>
   <div class="items" id="items">
     <details class="item" data-key="ttr" data-q="ttr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ttr.mp4" data-poster="video/ttr.jpg" data-t="전압비 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ttr.mp4" data-poster="video/ttr.jpg" data-t="전압비 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>전압비</h3><p class="en mono">Turns ratio</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="17" x2="132" y2="17"/><polyline class="ln" points="4,16 20,18 36,15 52,17 68,16 84,18 100,17 116,16 128,17"/></svg><i>예시</i></div><p>전 탭에서 권선비를 확인합니다. 17탭 3상이면 51회를 측정합니다.</p><p class="std mono">IEC 60076-1</p></summary>
       <div class="panel"><p class="hl">최대 편차 +0.04 %<span class="vd ">적합</span></p><div class="pv"><b>A</b><span>3.8840&nbsp;&nbsp;+0.04 %</span></div><div class="pv"><b>B</b><span>3.8837&nbsp;&nbsp;+0.03 %</span></div><div class="pv"><b>C</b><span>3.8832&nbsp;&nbsp;+0.02 %</span></div>
         <p class="cr">성적서 기재 판정기준 · 비오차 ±0.5 % 이하 (Ratio error)</p></div>
       <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="pa" data-q="ttr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pa.mp4" data-poster="video/pa.jpg" data-t="위상각 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pa.mp4" data-poster="video/pa.jpg" data-t="위상각 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>위상각 (극성)</h3><p class="en mono">Phase relationship</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="20" y1="30" x2="20" y2="4"/><line class="ln" x1="20" y1="30" x2="20" y2="6"/><line class="ln" x1="20" y1="30" x2="44" y2="30"/><line class="ln" x1="20" y1="30" x2="40" y2="14"/><circle class="pt" cx="20" cy="30" r="2"/></svg><i>예시</i></div><p>측정 전압으로 위상 관계와 극성을 확인해 명판 사양과 대조합니다.</p><p class="std mono">승인 사양 대조</p></summary>
       <div class="panel"><p class="hl">YNd1 일치<span class="vd ">적합</span></p><div class="pv"><b>H1-H2</b><span>380.1 V</span></div><div class="pv"><b>H2-X2</b><span>332.4 V</span></div><div class="pv"><b>H2-H3</b><span>380.1 V</span></div><div class="pv"><b>H2-X3</b><span>384.2 V</span></div><div class="pv"><b>H3-H1</b><span>380.1 V</span></div><div class="pv"><b>H3-X2</b><span>332.4 V</span></div><div class="pv"><b>외 1건</b><span></span></div>
         <p class="cr">성적서 기재 판정기준 · 승인 사양(명판)과 일치할 것</p></div>
       <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="exc" data-q="ttr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/exc.mp4" data-poster="video/exc.jpg" data-t="여자전류 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/exc.mp4" data-poster="video/exc.jpg" data-t="여자전류 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>여자전류</h3><p class="en mono">Exciting current</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="8" width="16" height="24"/><rect class="pt" x="58" y="18" width="16" height="14"/><rect class="pt" x="94" y="4" width="16" height="28"/></svg><i>예시</i></div><p>상간 패턴과 이력으로 철심·권선의 이상을 봅니다. 절대 기준이 없는 참고 시험입니다.</p><p class="std mono">패턴 · 이력 대비</p></summary>
       <div class="panel"><p class="hl">고–저–고 패턴<span class="vd ref">참고값</span></p><div class="pv"><b>H1</b><span>0.731</span></div><div class="pv"><b>H2</b><span>0.409</span></div><div class="pv"><b>H3</b><span>0.864</span></div>
         <p class="cr">성적서 기재 판정기준 · 참고값 — 절대 기준 없음 (Reference value)</p></div>
       <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="z" data-q="sc">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/z.mp4" data-poster="video/z.jpg" data-t="단락임피던스 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/z.mp4" data-poster="video/z.jpg" data-t="단락임피던스 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>단락임피던스 (%Z)</h3><p class="en mono">Impedance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="12" x2="132" y2="12"/><rect class="pt" x="22" y="13" width="16" height="19"/><rect class="pt" x="58" y="12" width="16" height="20"/><rect class="pt" x="94" y="13" width="16" height="19"/></svg><i>예시</i></div><p>명판값 대비와 상간 편차를 확인해 권선 변형 여부를 봅니다.</p><p class="std mono">IEC 60076-1</p></summary>
       <div class="panel"><p class="hl">명판 11.0 % 대비 -0.36 %<span class="vd ">적합</span></p><div class="pv"><b>측정 %Z</b><span>10.96 %</span></div><div class="pv"><b>명판 %Z</b><span>11.0 %</span></div>
         <p class="cr">성적서 기재 판정기준 · 명판값 대비 편차 ±10 % 이내 (The deviation must be less than ±10 %)</p></div>
       <a class="q" href="견적요청서.html?test=sc">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="r" data-q="wr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/r.mp4" data-poster="video/r.jpg" data-t="권선저항 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/r.mp4" data-poster="video/r.jpg" data-t="권선저항 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>권선저항</h3><p class="en mono">Winding resistance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="10" width="16" height="22"/><rect class="pt" x="58" y="10" width="16" height="22"/><rect class="pt" x="94" y="11" width="16" height="21"/></svg><i>예시</i></div><p>기준온도로 환산해 상간 편차를 봅니다. 접속 불량과 단선을 잡아냅니다.</p><p class="std mono">IEEE C57.152</p></summary>
       <div class="panel"><p class="hl">상간 편차 H 0.46 % · 상간 편차 X 0.22 %<span class="vd ">적합</span></p><div class="pv"><b>H A</b><span>2.379 Ω</span></div><div class="pv"><b>H B</b><span>2.382 Ω</span></div><div class="pv"><b>H C</b><span>2.390 Ω</span></div><div class="pv"><b>X A</b><span>93.939 mΩ</span></div><div class="pv"><b>X B</b><span>94.144 mΩ</span></div><div class="pv"><b>X C</b><span>94.147 mΩ</span></div>
         <p class="cr">성적서 기재 판정기준 · 상간 편차 ±3.0 % 이하</p></div>
       <a class="q" href="견적요청서.html?test=wr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="bct" data-q="bct">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/bct.mp4" data-poster="video/bct.jpg" data-t="BCT 변류비 · 극성 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/bct.mp4" data-poster="video/bct.jpg" data-t="BCT 변류비 · 극성 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>BCT 변류비 · 극성</h3><p class="en mono">BCT ratio &amp; polarity</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="8" x2="132" y2="8"/><line class="lm" x1="0" y1="26" x2="132" y2="26"/><line class="ax" x1="0" y1="17" x2="132" y2="17"/><circle class="pt" cx="12" cy="18" r="2.2"/><circle class="pt" cx="28" cy="16" r="2.2"/><circle class="pt" cx="44" cy="19" r="2.2"/><circle class="pt" cx="60" cy="17" r="2.2"/><circle class="pt" cx="76" cy="15" r="2.2"/><circle class="pt" cx="92" cy="18" r="2.2"/><circle class="pt" cx="108" cy="20" r="2.2"/><circle class="pt" cx="124" cy="17" r="2.2"/></svg><i>예시</i></div><p>탭별 비오차와 극성을 확인합니다. 코어 등급에 따라 판정 한계가 다릅니다.</p><p class="std mono">IEC 61869-2</p></summary>
       <div class="panel"><p class="hl">최대 비오차 -0.44 % [BCT1]<span class="vd ">적합</span></p><div class="pv"><b>[BCT1]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT2]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT3]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT4]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT5]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT6]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>외 2건</b><span></span></div>
         <p class="cr">성적서 기재 판정기준 · 비오차 BCT1–3(C200) · BCT4–6(C800) ±0.5 % 이하, BCT7–8(1.2) ±1.2 % 이하 (Ratio dev.)</p></div>
       <a class="q" href="견적요청서.html?test=bct">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="knee" data-q="knee">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/knee.mp4" data-poster="video/knee.jpg" data-t="BCT 포화특성 (Knee point) 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/knee.mp4" data-poster="video/knee.jpg" data-t="BCT 포화특성 (Knee point) 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>BCT 포화특성 (Knee point)</h3><p class="en mono">BCT knee point</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><path class="ln" d="M4 31 C30 28 52 22 66 12 C78 6 100 4 128 3"/><circle class="pt" cx="66" cy="12" r="2.4"/></svg><i>예시</i></div><p>Knee point와 여자전류로 포화특성을 봅니다. 이력 대비로 판단합니다.</p><p class="std mono">참고 시험</p></summary>
       <div class="panel"><p class="hl">8기 측정<span class="vd ref">참고값</span></p><div class="pv"><b>[BCT1]</b><span>182.75 V&nbsp;&nbsp;410.659 mA</span></div><div class="pv"><b>[BCT2]</b><span>197.41 V&nbsp;&nbsp;447.501 mA</span></div><div class="pv"><b>[BCT3]</b><span>197.55 V&nbsp;&nbsp;468.730 mA</span></div><div class="pv"><b>[BCT4]</b><span>645.10 V&nbsp;&nbsp;40.733 mA</span></div><div class="pv"><b>[BCT5]</b><span>616.58 V&nbsp;&nbsp;40.178 mA</span></div><div class="pv"><b>[BCT6]</b><span>595.03 V&nbsp;&nbsp;40.110 mA</span></div><div class="pv"><b>외 2건</b><span></span></div>
         <p class="cr">성적서 기재 판정기준 · Knee point 는 참고값, 절연저항 5 MΩ 이상 (Reference value · Insulation Resistance)</p></div>
       <a class="q" href="견적요청서.html?test=knee">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="ir" data-q="ir">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ir.mp4" data-poster="video/ir.jpg" data-t="절연저항 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ir.mp4" data-poster="video/ir.jpg" data-t="절연저항 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
         <h3>절연저항</h3><p class="en mono">Insulation resistance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><path class="ln" d="M4 30 C20 16 40 10 70 7 C96 5 116 4 128 4"/></svg><i>예시</i></div><p>권선 구간과 철심·클램프를 나눠 측정하고, 성극지수까지 확인합니다.</p><p class="std mono">IEEE C57.152</p></summary>
       <div class="panel"><p class="hl">최저 36,800 MΩ<span class="vd ">적합</span></p><div class="pv"><b>HV-LV</b><span>81,900 MΩ</span></div><div class="pv"><b>HV-GND</b><span>44,000 MΩ</span></div><div class="pv"><b>LV-GND</b><span>36,800 MΩ</span></div>
         <p class="cr">성적서 기재 판정기준 · 권선 측 1,000 MΩ 이상 (Winding side)</p></div>
       <a class="q" href="견적요청서.html?test=ir">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="pf" data-q="pf">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pf.mp4" data-poster="video/pf.jpg" data-t="절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
-        <h3>절연역률 및 정전용량</h3><button type="button" class="vbtn vbtn-sub" data-v="video/bpf.mp4" data-poster="video/bpf.jpg" data-t="부싱 절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 부싱<span class="vt"> (32초)</span></button><p class="en mono">Insulation power factor</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="6" x2="132" y2="6"/><polyline class="ln" points="4,26 36,25 68,27 100,26 128,25"/></svg><i>예시</i></div><p>GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pf.mp4" data-poster="video/pf.jpg" data-t="절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (34초)</span></button>
+        <h3>절연역률 및 정전용량</h3><button type="button" class="vbtn vbtn-sub" data-v="video/bpf.mp4" data-poster="video/bpf.jpg" data-t="부싱 절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 부싱<span class="vt"> (34초)</span></button><p class="en mono">Insulation power factor</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="6" x2="132" y2="6"/><polyline class="ln" points="4,26 36,25 68,27 100,26 128,25"/></svg><i>예시</i></div><p>GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.</p><p class="std mono">IEEE C57.152</p></summary>
       <div class="panel"><p class="hl">최대 보정 %PF 0.3253 %<span class="vd ">적합</span></p><div class="pv"><b>ICH+ICHL  GST</b><span>0.2147 %&nbsp;&nbsp;6,673.9 pF</span></div><div class="pv"><b>ICH  GSTg-A</b><span>0.2358 %&nbsp;&nbsp;2,485.2 pF</span></div><div class="pv"><b>ICHL  UST-A</b><span>0.2019 %&nbsp;&nbsp;4,188.7 pF</span></div><div class="pv"><b>ICL+ICLH  GST</b><span>0.2755 %&nbsp;&nbsp;10,414.5 pF</span></div><div class="pv"><b>ICL  GSTg-A</b><span>0.3253 %&nbsp;&nbsp;6,225.5 pF</span></div><div class="pv"><b>ICLH  UST-A</b><span>0.2014 %&nbsp;&nbsp;4,188.7 pF</span></div>
         <p class="cr">성적서 기재 판정기준 · 사용품 보정역률 1.0 % 이하 (Corr. %PF)</p></div>
       <a class="q" href="견적요청서.html?test=pf">이 시험 견적 요청 →</a>
@@ -1079,7 +1080,7 @@ if(mq){
   <div class="vbox">
     <div class="vbar"><b id="vtitle">시험 과정</b><button type="button" class="vclose" id="vclose">닫기 ✕</button></div>
     <video id="vplayer" controls playsinline muted preload="none"></video>
-    <p class="vnote">32초 · 소리 없음 · 실측 사례(식별정보 제외)</p>
+    <p class="vnote">34초 · 소리 없음 · 실측 사례(식별정보 제외)</p>
   </div>
 </div>
 <script>
