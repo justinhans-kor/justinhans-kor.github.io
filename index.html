@@ -526,15 +526,17 @@
     body{font-size:11pt;}
     footer.wrap::after{content:"출력 · mrpower.kr";}
     footer.wrap{background:none;}
-    .flinks,.spark,.item .tick{display:none!important;}
+    .flinks,.spark,.item .tick,.item .vbtn{display:none!important;}
   }
 
   /* ── 시험 과정 영상 (2026-12-25) — 펼친 칸 안 단추 + 가운데 재생 창. 누를 때만 영상을 받는다 ── */
-  .item .vbtn{align-self:flex-start;margin:14px 22px 0;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;
-    color:var(--trace);background:transparent;border:1px solid var(--trace);border-radius:var(--r);cursor:pointer;}
-  .item .vbtn:hover{background:var(--surface-2);}
+  /* (12-25 19:31 대표 결정) 카드 앞면 「측정 예시 보기 ▾」 왼쪽 · 같은 줄 · 색 채운 단추. summary 안이라 눌러도 카드는 안 열림(클릭 preventDefault) */
+  .item .vbtn{float:right;margin:0 0 8px 10px;padding:2px 8px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;
+    color:var(--surface);background:var(--trace);border:var(--bw,1.5px) solid var(--trace);border-radius:0;cursor:pointer;line-height:inherit;}
+  .item .vbtn:hover{filter:brightness(1.08);}
   .item .vbtn:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
-  .item .vbtn .vt{font-weight:400;color:var(--muted);}
+  .item .vbtn .vp{font-size:10px;margin-right:2px;}
+  .item .vbtn .vt{font-weight:400;}
   .vmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
     padding:24px;background:rgba(6,10,12,.78);}
   .vmodal[hidden]{display:none;}
@@ -548,7 +550,10 @@
   .vmodal video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1a2b;}
   .vmodal .vnote{margin:0;padding:8px 16px 10px;font-size:12px;color:var(--muted);}
   body.vopen{overflow:hidden;}
-  @media (max-width:600px){ .vmodal{padding:12px;} .item .vbtn{margin:12px 18px 0;} }
+  @media (max-width:600px){ .vmodal{padding:12px;} }
+  /* 카드 폭이 좁아(3열 · 2열 · 폰) 「(32초)」는 빼고 「▶ 시험 과정」만 — 제목이 꺾이지 않게. 32초는 재생 창 안내에 있음 (대표 결정 「모자라면 줄임」) */
+  .item .vbtn .vt{display:none;}
+  details.item:has(.vbtn) .en{clear:right;}
 </style>
 </head>
 <body>
@@ -624,27 +629,24 @@
   </div>
   <div class="items" id="items">
     <details class="item" data-key="ttr" data-q="ttr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ttr.mp4" data-poster="video/ttr.jpg" data-t="전압비 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
         <h3>전압비</h3><p class="en mono">Turns ratio</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="17" x2="132" y2="17"/><polyline class="ln" points="4,16 20,18 36,15 52,17 68,16 84,18 100,17 116,16 128,17"/></svg><i>예시</i></div><p>전 탭에서 권선비를 확인합니다. 17탭 3상이면 51회를 측정합니다.</p><p class="std mono">IEC 60076-1</p></summary>
       <div class="panel"><p class="hl">최대 편차 +0.04 %<span class="vd ">적합</span></p><div class="pv"><b>A</b><span>3.8840&nbsp;&nbsp;+0.04 %</span></div><div class="pv"><b>B</b><span>3.8837&nbsp;&nbsp;+0.03 %</span></div><div class="pv"><b>C</b><span>3.8832&nbsp;&nbsp;+0.02 %</span></div>
         <p class="cr">성적서 기재 판정기준 · 비오차 ±0.5 % 이하 (Ratio error)</p></div>
-      <button type="button" class="vbtn" data-v="video/ttr.mp4" data-poster="video/ttr.jpg" data-t="전압비 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정 보기 <span class="vt">(32초)</span></button>
       <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="pa" data-q="ttr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pa.mp4" data-poster="video/pa.jpg" data-t="위상각 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
         <h3>위상각 (극성)</h3><p class="en mono">Phase relationship</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="20" y1="30" x2="20" y2="4"/><line class="ln" x1="20" y1="30" x2="20" y2="6"/><line class="ln" x1="20" y1="30" x2="44" y2="30"/><line class="ln" x1="20" y1="30" x2="40" y2="14"/><circle class="pt" cx="20" cy="30" r="2"/></svg><i>예시</i></div><p>측정 전압으로 위상 관계와 극성을 확인해 명판 사양과 대조합니다.</p><p class="std mono">승인 사양 대조</p></summary>
       <div class="panel"><p class="hl">YNd1 일치<span class="vd ">적합</span></p><div class="pv"><b>H1-H2</b><span>380.1 V</span></div><div class="pv"><b>H2-X2</b><span>332.4 V</span></div><div class="pv"><b>H2-H3</b><span>380.1 V</span></div><div class="pv"><b>H2-X3</b><span>384.2 V</span></div><div class="pv"><b>H3-H1</b><span>380.1 V</span></div><div class="pv"><b>H3-X2</b><span>332.4 V</span></div><div class="pv"><b>외 1건</b><span></span></div>
         <p class="cr">성적서 기재 판정기준 · 승인 사양(명판)과 일치할 것</p></div>
-      <button type="button" class="vbtn" data-v="video/pa.mp4" data-poster="video/pa.jpg" data-t="위상각 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정 보기 <span class="vt">(32초)</span></button>
       <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="exc" data-q="ttr">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/exc.mp4" data-poster="video/exc.jpg" data-t="여자전류 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
         <h3>여자전류</h3><p class="en mono">Exciting current</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="8" width="16" height="24"/><rect class="pt" x="58" y="18" width="16" height="14"/><rect class="pt" x="94" y="4" width="16" height="28"/></svg><i>예시</i></div><p>상간 패턴과 이력으로 철심·권선의 이상을 봅니다. 절대 기준이 없는 참고 시험입니다.</p><p class="std mono">패턴 · 이력 대비</p></summary>
       <div class="panel"><p class="hl">고–저–고 패턴<span class="vd ref">참고값</span></p><div class="pv"><b>H1</b><span>0.731</span></div><div class="pv"><b>H2</b><span>0.409</span></div><div class="pv"><b>H3</b><span>0.864</span></div>
         <p class="cr">성적서 기재 판정기준 · 참고값 — 절대 기준 없음 (Reference value)</p></div>
-      <button type="button" class="vbtn" data-v="video/exc.mp4" data-poster="video/exc.jpg" data-t="여자전류 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정 보기 <span class="vt">(32초)</span></button>
       <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="z" data-q="sc">
