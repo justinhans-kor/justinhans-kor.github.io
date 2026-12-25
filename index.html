@@ -547,7 +547,6 @@
   .vmodal .vclose{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:transparent;
     border:1px solid var(--rule);border-radius:var(--r);padding:6px 12px;cursor:pointer;}
   .vmodal .vclose:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
-  details.item:has(.vbtn ~ .vbtn) h3{clear:right;}   /* 단추 두 개(절연역률 · 부싱)면 제목을 단추 아래로 */
   .vmodal video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1a2b;}
   .vmodal .vnote{margin:0;padding:8px 16px 10px;font-size:12px;color:var(--muted);}
   body.vopen{overflow:hidden;}
@@ -555,6 +554,9 @@
   /* 카드 폭이 좁아(3열 · 2열 · 폰) 「(32초)」는 빼고 「▶ 시험 과정」만 — 제목이 꺾이지 않게. 32초는 재생 창 안내에 있음 (대표 결정 「모자라면 줄임」) */
   .item .vbtn .vt{display:none;}
   details.item:has(.vbtn) .en{clear:right;}
+  /* 12-25 21:22 대표 선택 — 절연역률 카드의 부싱 단추는 영문명 줄 오른쪽에 둔다(9장 윗줄 정렬) */
+  .item .vbtn.vbtn-sub{clear:right;margin-top:2px;}
+  details.item:has(.vbtn-sub) .en{clear:none;}
 </style>
 </head>
 <body>
@@ -686,8 +688,8 @@
       <a class="q" href="견적요청서.html?test=ir">이 시험 견적 요청 →</a>
     </details>
     <details class="item" data-key="pf" data-q="pf">
-      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/bpf.mp4" data-poster="video/bpf.jpg" data-t="부싱 절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 부싱<span class="vt"> (32초)</span></button><button type="button" class="vbtn" data-v="video/pf.mp4" data-poster="video/pf.jpg" data-t="절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
-        <h3>절연역률 및 정전용량</h3><p class="en mono">Insulation power factor</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="6" x2="132" y2="6"/><polyline class="ln" points="4,26 36,25 68,27 100,26 128,25"/></svg><i>예시</i></div><p>GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pf.mp4" data-poster="video/pf.jpg" data-t="절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (32초)</span></button>
+        <h3>절연역률 및 정전용량</h3><button type="button" class="vbtn vbtn-sub" data-v="video/bpf.mp4" data-poster="video/bpf.jpg" data-t="부싱 절연역률 시험 과정"><span class="vp" aria-hidden="true">▶</span> 부싱<span class="vt"> (32초)</span></button><p class="en mono">Insulation power factor</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="6" x2="132" y2="6"/><polyline class="ln" points="4,26 36,25 68,27 100,26 128,25"/></svg><i>예시</i></div><p>GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.</p><p class="std mono">IEEE C57.152</p></summary>
       <div class="panel"><p class="hl">최대 보정 %PF 0.3253 %<span class="vd ">적합</span></p><div class="pv"><b>ICH+ICHL  GST</b><span>0.2147 %&nbsp;&nbsp;6,673.9 pF</span></div><div class="pv"><b>ICH  GSTg-A</b><span>0.2358 %&nbsp;&nbsp;2,485.2 pF</span></div><div class="pv"><b>ICHL  UST-A</b><span>0.2019 %&nbsp;&nbsp;4,188.7 pF</span></div><div class="pv"><b>ICL+ICLH  GST</b><span>0.2755 %&nbsp;&nbsp;10,414.5 pF</span></div><div class="pv"><b>ICL  GSTg-A</b><span>0.3253 %&nbsp;&nbsp;6,225.5 pF</span></div><div class="pv"><b>ICLH  UST-A</b><span>0.2014 %&nbsp;&nbsp;4,188.7 pF</span></div>
         <p class="cr">성적서 기재 판정기준 · 사용품 보정역률 1.0 % 이하 (Corr. %PF)</p></div>
       <a class="q" href="견적요청서.html?test=pf">이 시험 견적 요청 →</a>
