@@ -405,6 +405,12 @@
   .cta3:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
   .cta3 .vp{font-size:11px;}
   .cta3 .mono{margin-left:0;}
+  /* 휴대폰 — 세 버튼 한 줄 (2026-12-26 15:02 대표 결정 · PC 는 그대로) */
+  @media (max-width:600px){
+    .ctas{gap:8px;}
+    .ctas .cta,.ctas .cta2{padding-left:11px;padding-right:11px;font-size:13px;white-space:nowrap;}
+    .ctas .cta2 .mono{display:none;}
+  }
   .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:14px 0 0;
     border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2);}
   .trust li{display:flex;align-items:center;gap:8px;}
