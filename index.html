@@ -400,15 +400,11 @@
     text-decoration:none;font-size:14.5px;}
   .cta2:hover{border-color:var(--trace);color:var(--trace);}
   .cta2 .mono{margin-left:6px;font-size:13px;color:var(--ink-2);}
-  /* 업무 소개 영상 — 견적 · 전화보다 한 단계 낮은 보조 버튼 (2026-12-26 대표 결정) */
-  .cta3{display:inline-flex;align-items:center;gap:8px;padding:13px 6px;font:inherit;font-size:14.5px;
-    color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;
-    text-decoration-color:var(--rule);}
-  .cta3:hover{color:var(--trace);text-decoration-color:var(--trace);}
+  /* 업무 소개 영상 — 「전화 상담」과 같은 테두리 박스 보조 버튼 (2026-12-26 14:27 대표 결정) */
+  .cta3{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14.5px;line-height:inherit;cursor:pointer;}
   .cta3:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
   .cta3 .vp{font-size:11px;}
-  .cta3 .mono{font-size:13px;color:var(--ink-2);}
-  @media (max-width:600px){ .ctas .cta3{flex-basis:100%;justify-content:flex-start;padding:4px 2px;} }
+  .cta3 .mono{margin-left:0;}
   .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:14px 0 0;
     border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2);}
   .trust li{display:flex;align-items:center;gap:8px;}
@@ -607,7 +603,7 @@
   <div class="ctas">
     <a class="cta" href="견적요청서.html">견적 요청</a>
     <a class="cta2" href="tel:01080010119">전화 상담<span class="mono">010-8001-0119</span></a>
-    <button type="button" class="cta3 vbtn" data-v="video/intro.mp4" data-poster="video/intro.jpg" data-t="미래전력연구소 업무 소개" data-note="46초 · 소리 없음 · 업무 소개"><span class="vp" aria-hidden="true">▶</span>업무 소개 <span class="mono">46초</span></button>
+    <button type="button" class="cta2 cta3 vbtn" data-v="video/intro.mp4" data-poster="video/intro.jpg" data-t="미래전력연구소 업무 소개" data-note="46초 · 소리 없음 · 업무 소개"><span class="vp" aria-hidden="true">▶</span>업무 소개 <span class="mono">46초</span></button>
   </div>
   <ul class="trust">
     <li>22 ~ 765 kV 변압기</li>
