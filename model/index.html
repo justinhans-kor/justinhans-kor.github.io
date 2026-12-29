@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>축소 변압기 모형 — 미래전력연구소</title>
+<link rel="canonical" href="https://mrpower.kr/model/">
+<meta name="description" content="시험 범위를 설명하기 위해 만든 축소 변압기 모형. 부싱 절연역률 C1·C2 측정 위치와 SFRA 결선을 손으로 짚어 보여줍니다. 시험 설명용 교보재.">
+<link rel="icon" href="/mpl-favicon.svg" type="image/svg+xml">
+<script>
+(function(){try{
+  var s=localStorage.getItem("mrt-theme");
+  var d=(s==="light"||s==="dark")?s
+        :(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",d);
+}catch(e){}})();
+</script>
+<style>
+  @font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("/assets/fonts/Pretendard-Regular.site.woff2") format("woff2");}
+  @font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("/assets/fonts/Pretendard-Bold.site.woff2") format("woff2");}
+  /* ══ 테마 토큰 ══
+     라이트가 기준값. 다크는 아래 두 블록에서만 덮어쓴다.
+     본문 규칙은 반드시 var()만 참조할 것 — 고정 헥사를 다시 넣으면
+     한쪽 테마만 어긋난다. */
+  :root{
+    color-scheme:light;
+    /* mrpower tokens v1 — 6쪽+404 공통 (2026-12-17 디자인 합의) */
+    --r:3px; --bw:1px; --lh-body:1.7;
+    --acc:#0F6E56; --acc-hover:#0B5844; --cu:#B4761B;
+    --paper:#F6F8F7;
+    --paper-2:#F1F4F2;
+    --ink:#14201E;        /* 거의 검은 녹 */
+    --ink-2:#3D544D;
+    --ink-3:#526B63;
+    --rule:#D5DDD9;
+    --trace:#0F6E56;      /* 기준 트레이스 */
+    --trace-2:#B4761B;    /* 대상 트레이스 · 주의 */
+    --mint:#7FD8C0;
+
+    /* 면 · 선 */
+    --header-bg:rgba(246,248,247,.92);
+    --surface:#FFFFFF;       /* 종목 카드 바탕 */
+    --surface-2:#F6F8F7;     /* 카드 hover */
+    --panel:#F1F4F2;         /* 펼친 패널 바탕 */
+    --grid:#D5DDD9;          /* 종목 격자선 */
+    --hair:#D5DDD9;          /* 패널 안쪽 실선 */
+    --muted:#526B63;
+    --panel-muted:#6C837B;
+    --thead-rule:#14201E;
+    --out-rule:#14201E;
+
+    /* 강조 버튼 · CTA */
+    --accent-bg:#0F6E56;
+    --accent-bg-hover:#0B5844;
+    --accent-fg:#FFFFFF;
+
+    /* 판정 배지 */
+    --vd-bg:rgba(15,110,86,.13);
+    --vd-check-bg:rgba(180,118,27,.15);
+    --vd-ref-bg:rgba(61,84,77,.12);
+
+    /* 로고 */
+    --logo-bg:#14201E;
+    --logo-trace:#7FD8C0;
+    --logo-outline:transparent;
+
+    /* 글자 굵기 · 자간 */
+    --hw:700;
+    --h1-ls:-.035em;
+    --h2-ls:-.03em;
+    --h3-ls:-.02em;
+    --h3-w:700;
+
+    /* 캔버스 대역 음영 */
+    --band-a1:.022;
+    --band-a2:.042;
+  }
+  /* JS 가 꺼져 있어도 OS 설정을 따르도록 */
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0E1519;      /* 계측기 화면 바탕 */
+    --paper-2:#141E23;
+    --ink:#E6EFEC;
+    --ink-2:#A9BDB6;
+    --ink-3:#75908A;
+    --rule:#24333A;
+    --trace:#5FD0AE;
+    --trace-2:#E8A33D;
+    --mint:#7FD8C0;
+
+    --header-bg:rgba(14,21,25,.92);
+    --surface:#182429;
+    --surface-2:#1E2C33;
+    --panel:#101A1F;
+    --grid:#354951;
+    --hair:#2C3D45;
+    --muted:#87A29B;
+    --panel-muted:#93AEA6;
+    --thead-rule:#75908A;
+    --out-rule:#5FD0AE;
+
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --cu:#E8A33D;
+    --accent-bg:#5FD0AE;
+    --accent-bg-hover:#7FE0C0;
+    --accent-fg:#0B1416;
+
+    --vd-bg:rgba(95,208,174,.14);
+    --vd-check-bg:rgba(232,163,61,.16);
+    --vd-ref-bg:rgba(169,189,182,.12);
+
+    --logo-bg:#0B1416;
+    --logo-trace:#5FD0AE;
+    --logo-outline:#24333A;
+
+    --hw:600;                /* 밝은 글자는 두꺼워 보여 한 단계 낮춤 */
+    --h1-ls:-.03em;
+    --h2-ls:-.025em;
+    --h3-ls:-.015em;
+    --h3-w:600;
+
+    --band-a1:.030;          /* 캔버스 대역 음영 */
+    --band-a2:.055;
+    }
+  }
+  /* 방문자가 직접 고른 값이 항상 이긴다 */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0E1519;      /* 계측기 화면 바탕 */
+    --paper-2:#141E23;
+    --ink:#E6EFEC;
+    --ink-2:#A9BDB6;
+    --ink-3:#75908A;
+    --rule:#24333A;
+    --trace:#5FD0AE;
+    --trace-2:#E8A33D;
+    --mint:#7FD8C0;
+
+    --header-bg:rgba(14,21,25,.92);
+    --surface:#182429;
+    --surface-2:#1E2C33;
+    --panel:#101A1F;
+    --grid:#354951;
+    --hair:#2C3D45;
+    --muted:#87A29B;
+    --panel-muted:#93AEA6;
+    --thead-rule:#75908A;
+    --out-rule:#5FD0AE;
+
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --cu:#E8A33D;
+    --accent-bg:#5FD0AE;
+    --accent-bg-hover:#7FE0C0;
+    --accent-fg:#0B1416;
+
+    --vd-bg:rgba(95,208,174,.14);
+    --vd-check-bg:rgba(232,163,61,.16);
+    --vd-ref-bg:rgba(169,189,182,.12);
+
+    --logo-bg:#0B1416;
+    --logo-trace:#5FD0AE;
+    --logo-outline:#24333A;
+
+    --hw:600;                /* 밝은 글자는 두꺼워 보여 한 단계 낮춤 */
+    --h1-ls:-.03em;
+    --h2-ls:-.025em;
+    --h3-ls:-.015em;
+    --h3-w:600;
+
+    --band-a1:.030;          /* 캔버스 대역 음영 */
+    --band-a2:.055;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  /* 머리글이 화면에 붙어 있으므로, 메뉴를 눌러 간 절은 그 높이만큼 띄워 세운다.
+     안 그러면 절 제목이 머리글 밑에 깔려 안 보인다. */
+  main[id],section[id]{scroll-margin-top:82px;}
+  @media (max-width:760px){main[id],section[id]{scroll-margin-top:112px;}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-size:16px;line-height:var(--lh-body);-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;   /* 한글은 어절 단위로만 줄바꿈 — 「드/립니다」 같은 낱말 쪼개짐 방지 */
+  }
+  .mono{font-family:Consolas,"D2Coding","SF Mono",Menlo,monospace;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
+
+  /* ── 머리 ── */
+  header{position:sticky;top:0;z-index:20;background:var(--header-bg);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px;}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+  .brand svg{width:34px;height:34px;display:block;
+    outline:1px solid var(--logo-outline);outline-offset:0;border-radius:50%;}
+  .brand svg .lb{fill:var(--logo-bg);}
+  .brand svg .lt{stroke:var(--logo-trace);}
+  .brand b{font-size:17px;font-weight:700;letter-spacing:-.4px;}
+  .navright{display:flex;align-items:center;gap:22px;}
+  .navlinks{display:flex;gap:26px;font-size:13.5px;}
+  /* 테마 토글 — 누르면 바뀌는 쪽 아이콘을 보여준다 */
+  .tgl{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;cursor:pointer;border:1px solid var(--rule);color:var(--ink-2);}
+  .tgl:hover{border-color:var(--trace);color:var(--trace);}
+  .tgl:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
+  .tgl svg{width:17px;height:17px;display:block;}
+  .tgl .sun{display:none;}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .tgl .sun{display:block;}
+    :root:not([data-theme="light"]) .tgl .moon{display:none;}
+  }
+  :root[data-theme="dark"] .tgl .sun{display:block;}
+  :root[data-theme="dark"] .tgl .moon{display:none;}
+  .navlinks a{text-decoration:none;color:var(--ink-2);padding:4px 0;border-bottom:1px solid transparent;}
+  .navlinks a:hover{color:var(--ink);border-bottom-color:var(--trace);}
+  /* 다섯 중 「시험 문의」만 «할 일» 이다. 나머지 넷은 읽을거리.
+     굵기와 색을 함께 주어 한눈에 갈라 보이게 한다.
+     이 줄이 :hover 보다 «뒤에» 있어야 손을 올려도 색이 안 풀린다
+     (밑줄은 위 규칙이 그대로 그어 준다). */
+  .navlinks a[href$="#contact"]{font-weight:700;color:var(--trace);}
+  @media (max-width:760px){
+    /* 휴대폰에서도 메뉴를 감추지 않는다. 감추면 절로 건너뛸 길이 없어
+       고객이 문의까지 내려가다 지친다. 머리글이 두 줄이 되고,
+       메뉴는 아랫줄을 가득 쓴다. 햄버거를 쓰지 않는 것은 —
+       항목이 다섯이라 한 줄에 들어가고, 한 번 더 누르게 할 이유가 없어서다. */
+    .nav{flex-wrap:wrap;height:auto;gap:0 14px;}
+    /* 메뉴는 .navright 안에 들어 있어 그대로는 아랫줄로 못 내려간다.
+       display:contents 로 껍데기를 지워 메뉴와 밝기 단추를 .nav 의 직접 자식으로 만든다.
+       그래야 윗줄에 회사 이름과 밝기 단추, 아랫줄에 메뉴가 놓인다. */
+    .navright{display:contents;}
+    .brand{padding:11px 0 5px;}
+    .brand svg{width:28px;height:28px;}
+    .brand b{font-size:15.5px;}
+    .tgl{order:2;}
+    .navlinks{
+      order:3;width:100%;gap:0;justify-content:space-between;
+      font-size:12.5px;letter-spacing:-.02em;
+      padding-bottom:7px;
+      overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .navlinks::-webkit-scrollbar{display:none;}
+    .navlinks a{white-space:nowrap;padding:5px 0;}
+    .cmpbar{font-size:11px;}
+    .eyebrow .lat{display:none;}
+    }
+
+  /* ── 히어로 ── */
+  .hero.wrap{padding:76px 28px 0;position:relative;overflow:hidden;}
+  .eyebrow{font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);}
+  .eyebrow .lat{letter-spacing:.28em;text-transform:uppercase;}
+  h1{margin:20px 0 0;font-size:clamp(34px,5.4vw,60px);line-height:1.16;
+    letter-spacing:var(--h1-ls);font-weight:var(--hw);}
+  h1 em{font-style:normal;color:var(--trace);}
+  .lede{margin:22px 0 0;max-width:47ch;font-size:clamp(16px,1.6vw,18.5px);color:var(--ink-2);text-wrap:pretty;}
+  .heroplot{margin:52px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:20px 0 16px;position:relative;}
+  .heroplot canvas{width:100%;height:auto;display:block;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  /* ── 구획 ── */
+  section.wrap{padding:88px 28px;border-bottom:1px solid var(--rule);}
+  .shead{display:flex;align-items:baseline;gap:18px;margin-bottom:38px;flex-wrap:wrap;}
+  .shead h2{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:var(--h2-ls);font-weight:var(--hw);}
+  .shead p{margin:0;color:var(--ink-3);font-size:13px;letter-spacing:.01em;}
+
+  /* 시험 종목 */
+  .items{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grid);
+    border:1px solid var(--grid);}
+  .item{background:var(--surface);display:flex;flex-direction:column;}
+  .item>button{all:unset;display:block;cursor:pointer;padding:24px 22px 20px;box-sizing:border-box;}
+  .item>button:focus-visible{outline:2px solid var(--trace);outline-offset:-3px;}
+  .item>button:hover{background:var(--surface-2);}
+  .item .tick{float:right;font-size:11px;color:var(--muted);letter-spacing:.08em;}
+  .item[data-open="1"] .tick{color:var(--trace);}
+  .panel{border-top:1px solid var(--grid);padding:16px 22px 20px;background:var(--panel);}
+  .panel .pv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;
+    font-family:Consolas,"D2Coding",monospace;padding:4px 0;}
+  .panel .pv b{font-weight:400;color:var(--panel-muted);}
+  .panel .hl{font-size:15px;font-weight:700;margin:0 0 10px;}
+  .panel .vd{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;margin-left:8px;
+    background:var(--vd-bg);color:var(--trace);vertical-align:2px;}
+  .panel .vd.check{background:var(--vd-check-bg);color:var(--trace-2);}
+  .panel .vd.ref{background:var(--vd-ref-bg);color:var(--ink-2);}
+  .panel .cr{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--hair);
+    font-size:11.5px;color:var(--muted);line-height:1.65;}
+  .item h3{margin:0;font-size:17.5px;letter-spacing:var(--h3-ls);font-weight:var(--h3-w);}
+  .item .en{margin:3px 0 12px;font-size:11px;color:var(--muted);letter-spacing:.2em;}
+  .item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7;}
+  .item .std{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);
+    font-size:11.5px;color:var(--muted);letter-spacing:.03em;}
+  @media (max-width:900px){.items{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.items{grid-template-columns:1fr;}}
+
+  /* SFRA 강조 */
+  .split{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:start;}
+  @media (max-width:900px){.split{grid-template-columns:1fr;gap:34px;}}
+  .split p{color:var(--ink-2);}
+  .bands{border:1px solid var(--rule);align-self:start;}
+  .bands div{display:flex;justify-content:space-between;padding:11px 16px;font-size:13px;
+    border-bottom:1px solid var(--rule);}
+  .bands div:last-child{border-bottom:0;}
+  .bands span:first-child{color:var(--ink-2);}
+  .bands span:last-child{color:var(--ink);}
+  .cmp{background:var(--paper-2);border:1px solid var(--rule);padding:22px;}
+  .cmp.wide{margin-top:40px;}
+  .cmp canvas{width:100%;height:auto;display:block;}
+  .cmpbar{display:flex;align-items:center;gap:12px;margin-top:10px;
+    flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap;}
+  .cmpbar button{background:none;border:1px solid var(--rule);color:var(--ink-2);
+    padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .cmpbar button:hover{border-color:var(--trace);color:var(--trace);}
+  .cmpbar .grow{margin-left:auto;text-align:right;}
+  .segs{display:flex;}
+  .segs button{border-right:0;}
+  .segs button:last-child{border-right:1px solid var(--rule);}
+  .segs button.on{background:var(--accent-bg);border-color:var(--accent-bg);color:var(--accent-fg);}
+  .segs button.on:hover{color:var(--accent-fg);border-color:var(--accent-bg);}
+  .cmp figcaption{margin:14px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.7;}
+  .note-card{border-left:2px solid var(--trace);padding:2px 0 2px 24px;}
+  .note-card h3{margin:0 0 10px;font-size:16px;letter-spacing:-.02em;}
+  .note-card p{margin:0 0 14px;font-size:14px;}
+  .note-card p:last-child{margin-bottom:0;}
+
+  /* 산출물 */
+  .outs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  @media (max-width:900px){.outs{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.outs{grid-template-columns:1fr;}}
+  .out{border-top:2px solid var(--out-rule);padding-top:16px;}
+  .out h3{margin:0 0 8px;font-size:16px;letter-spacing:-.02em;}
+  .out p{margin:0;font-size:13.5px;color:var(--ink-2);}
+
+  /* 시험 설명용 교보재 — 보유 장비 끝에 붙는 맛보기.
+     메인 메뉴에는 올리지 않는다. 자세한 것은 /model/ 이 받는다. */
+  .peek{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:28px;
+    align-items:center;margin-top:46px;padding-top:34px;border-top:1px solid var(--rule);}
+  @media (max-width:700px){.peek{grid-template-columns:1fr;gap:20px;}}
+  .peek figure{margin:0;border:1px solid var(--rule);background:var(--paper-2);}
+  .peek figure img{display:block;width:100%;height:auto;}
+  /* .peektxt p 가 요소 선택자를 끼고 있어 .eyebrow 만으로는 덮인다 — 두 클래스로 받는다 */
+  .peektxt .eyebrow{margin:0;font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);}
+  .peektxt h3{margin:6px 0 10px;font-size:19px;letter-spacing:-.02em;}
+  .peektxt p{margin:0;font-size:14px;color:var(--ink-2);max-width:54ch;text-wrap:pretty;}
+  .peeklink{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--trace);
+    text-decoration:none;border-bottom:1px solid transparent;}
+  .peeklink:hover{border-bottom-color:var(--trace);}
+  .peeklink:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
+
+  /* 장비 */
+  .rigs{width:100%;border-collapse:collapse;}
+  .rigs th,.rigs td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule);font-size:14px;}
+  .rigs th{font-size:11px;letter-spacing:.2em;color:var(--ink-3);font-weight:400;
+    border-bottom:1px solid var(--thead-rule);text-transform:uppercase;}
+  .rigs td:first-child{font-weight:700;}
+  .rigs td:last-child{text-align:right;color:var(--ink-2);}
+  @media (max-width:600px){.rigs th:nth-child(2),.rigs td:nth-child(2){display:none;}}
+
+  /* 문의 */
+  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;}
+  @media (max-width:900px){.contact{grid-template-columns:1fr;gap:32px;}}
+  .info{border-collapse:collapse;width:100%;}
+  .info th{text-align:left;padding:12px 0;width:34%;font-size:12.5px;color:var(--ink-3);
+    font-weight:400;vertical-align:top;border-bottom:1px solid var(--rule);}
+  .info td{padding:12px 0;font-size:14.5px;border-bottom:1px solid var(--rule);}
+  .todo{color:var(--trace-2);}
+  .cta{display:inline-block;margin-top:26px;padding:14px 26px;
+    background:var(--accent-bg);color:var(--accent-fg);
+    text-decoration:none;font-size:14.5px;letter-spacing:.02em;}
+  .cta:hover{background:var(--accent-bg-hover);}
+
+  /* 다른 페이지로 넘기는 링크 — .peeklink 보다 한 단 세게 둔다.
+     버튼(.cta)으로 만들면 아래 문의 버튼과 경쟁하므로 «글자 링크» 로 남긴다 */
+  .golink{display:inline-block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;
+    color:var(--trace);text-decoration:none;
+    border-bottom:2px solid var(--trace);padding-bottom:3px;}
+  .golink:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  .golink:focus-visible{outline:2px solid var(--trace);outline-offset:4px;}
+
+  footer.wrap{padding:38px 28px 56px;font-size:12.5px;color:var(--ink-3);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  section.wrap:last-of-type{border-bottom:0;}
+</style>
+
+<style>
+  /* ── /model/ 전용 ── 색·글꼴은 위 토큰을 그대로 쓴다 */
+  .mhero.wrap{padding:76px 28px 0;}
+  .mhero h1{margin:14px 0 0;font-size:clamp(30px,4.6vw,46px);letter-spacing:var(--h1-ls);
+    font-weight:var(--hw);line-height:1.08;}
+  .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:34px;}
+  @media (max-width:640px){.mgrid{grid-template-columns:1fr;}}
+  /* 한 장짜리 대표 그림 — 한 칸을 통째로 쓴다 */
+  .mgrid.lead{grid-template-columns:1fr;margin-bottom:22px;}
+  .mgrid figure{margin:0;border:1px solid var(--rule);background:var(--paper-2);}
+  .mgrid figure img{display:block;width:100%;height:auto;}
+  .mgrid figcaption{padding:9px 12px;font-size:12.5px;color:var(--ink-3);
+    border-top:1px solid var(--rule);}
+  .spec{width:100%;border-collapse:collapse;font-size:14px;}
+  .spec th,.spec td{padding:11px 10px;border-bottom:1px solid var(--rule);text-align:left;
+    vertical-align:top;}
+  .spec thead th{font-size:12.5px;color:var(--ink-3);font-weight:600;letter-spacing:.02em;}
+  .spec tbody th{width:28%;font-weight:600;color:var(--ink-2);}
+  .note{margin:26px 0 0;font-size:13px;color:var(--ink-3);max-width:62ch;text-wrap:pretty;}
+  .back{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--ink-3);
+    text-decoration:none;border-bottom:1px solid transparent;}
+  .back:hover{color:var(--trace);border-bottom-color:var(--trace);}
+  /* 1:30 외형 — 형식 셋을 차례로 */
+  .mpanel+.mpanel{margin-top:14px;}
+  .mgrid.m3{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:640px){.mgrid.m3{grid-template-columns:1fr;}}
+  .mpanel h3{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--ink-2);}
+
+  /* ══ 디자인 합의 반영 2026-12-17 (mrpower tokens v1) ══ */
+  .mhero.wrap{padding:48px 28px 0;}
+  @media (max-width:760px){.mhero.wrap{padding:22px 20px 0;} section.wrap{padding:56px 20px;}}
+  .shead p.mono{font-family:inherit;letter-spacing:0;}
+  .mgrid figure{border-radius:var(--r);overflow:hidden;}
+  /* (2026-12-21) 새 1:50 그림이 투명 배경이라 어두운 대표 칸(leadpanel)을 쓰지 않는다 — 규칙은 남겨 둠 */
+  .mgrid figure.leadpanel{background:#0E1519;border-color:#24333A;}
+  .mgrid figure.leadpanel figcaption{color:#A9BDB6;border-top-color:#24333A;}
+  .out{border-top:var(--bw) solid var(--rule);}
+  .cta{border-radius:var(--r);}
+  .golink{border-bottom-width:var(--bw);}
+  /* 이 모형으로 설명하는 시험 — 메인 카드와 같은 면 */
+  .tcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;}
+  @media (max-width:640px){.tcards{grid-template-columns:1fr;}}
+  .tcard{display:block;background:var(--surface);border:var(--bw) solid var(--rule);border-radius:var(--r);
+    padding:20px 22px;text-decoration:none;color:var(--ink);}
+  .tcard:hover{border-color:var(--acc);}
+  .tcard h3{margin:0 0 6px;font-size:17px;letter-spacing:var(--h3-ls);}
+  .tcard p{margin:0 0 12px;font-size:14px;color:var(--ink-2);}
+  .tcard span{font-size:13.5px;font-weight:700;color:var(--acc);}
+  footer.wrap{background:var(--panel);max-width:none;border-top:var(--bw) solid var(--rule);
+    padding-left:max(28px,calc((100% - 1140px)/2 + 28px));padding-right:max(28px,calc((100% - 1140px)/2 + 28px));}
+  .flinks{display:flex;flex-wrap:wrap;gap:6px 20px;width:100%;margin-bottom:6px;}
+  .flinks a{color:var(--ink-2);text-decoration:none;font-size:13.5px;}
+  .flinks a:hover{color:var(--acc);text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><svg viewBox="-19.4 -19.4 38.8 38.8" aria-hidden="true" focusable="false"><circle class="lb" r="19.17"/><path fill="#FFFFFF" d="M5.30 -4.48 6.40 -10.61 8.41 -10.61 7.55 -5.79 10.67 -5.79 10.43 -4.48ZM-1.58 -4.48 -0.48 -10.61 2.78 -10.61 3.03 -10.60 3.40 -10.57 3.84 -10.48 4.04 -10.41 4.31 -10.30 4.48 -10.20 4.63 -10.10 4.82 -9.93 4.94 -9.80 5.07 -9.59 5.15 -9.44 5.20 -9.28 5.24 -9.11 5.26 -8.93 5.26 -8.75 5.24 -8.56 5.20 -8.36 5.15 -8.17 5.08 -7.98 5.00 -7.80 4.90 -7.64 4.78 -7.48 4.66 -7.33 4.36 -7.05 4.11 -6.88 3.72 -6.67 3.30 -6.52 2.96 -6.43 2.59 -6.37 2.21 -6.34 0.76 -6.33 0.43 -4.48ZM0.98 -7.58 1.82 -7.58 2.10 -7.61 2.25 -7.63 2.43 -7.69 2.56 -7.74 2.71 -7.83 2.84 -7.93 2.97 -8.09 3.05 -8.23 3.10 -8.38 3.13 -8.54 3.13 -8.69 3.10 -8.83 3.03 -8.98 2.91 -9.10 2.78 -9.19 2.63 -9.25 2.45 -9.29 2.14 -9.32 1.30 -9.32ZM-11.37 -4.48 -10.26 -10.61 -7.76 -10.61 -6.58 -7.05 -6.48 -7.05 -4.02 -10.61 -1.52 -10.61 -2.62 -4.48 -4.59 -4.48 -3.94 -8.09 -4.00 -8.09 -6.39 -4.53 -7.59 -4.53 -8.68 -8.11 -8.74 -8.11 -9.40 -4.48Z"/><path fill="#FFFFFF" d="M-12.14 3.19 -12.13 3.00 -12.05 2.83 -11.93 2.68 -11.78 2.57 -11.60 2.52 -10.87 2.46 -10.57 2.41 -10.37 2.36 -10.18 2.30 -9.99 2.22 -9.80 2.12 -9.61 2.00 -9.30 1.77 -8.99 1.47 -8.05 0.45 -7.78 0.18 -7.49 -0.07 -7.18 -0.29 -7.01 -0.38 -6.82 -0.46 -6.51 -0.54 -6.23 -0.56 -5.91 -0.51 -5.65 -0.43 -5.48 -0.35 -5.32 -0.26 -5.04 -0.06 -4.74 0.21 -4.36 0.63 -3.18 2.01 -1.74 3.56 -1.37 3.99 -0.55 5.02 -0.33 5.27 -0.12 5.48 0.14 5.70 0.32 5.78 0.42 5.79 0.50 5.77 0.63 5.70 0.80 5.57 0.99 5.39 1.32 5.02 2.03 4.17 2.40 3.75 2.78 3.36 3.17 3.01 3.79 2.50 4.65 1.86 5.16 1.52 5.60 1.29 5.88 1.19 6.04 1.14 6.24 1.10 6.41 1.08 6.75 1.08 6.92 1.10 7.20 1.16 7.50 1.27 7.81 1.41 8.88 2.01 9.20 2.16 9.60 2.32 9.81 2.37 10.09 2.43 12.39 0.82 11.71 -0.14 14.96 -0.19 13.80 2.84 13.13 1.88 10.60 3.64 10.49 3.70 10.41 3.73 10.22 3.75 9.90 3.71 9.51 3.63 9.10 3.51 8.82 3.41 8.29 3.15 7.33 2.61 6.94 2.43 6.78 2.39 6.64 2.37 6.43 2.38 6.28 2.41 6.11 2.48 5.92 2.57 5.72 2.69 5.39 2.91 4.47 3.61 3.91 4.08 3.57 4.40 3.35 4.63 3.01 5.01 2.17 6.01 1.90 6.30 1.62 6.56 1.35 6.77 1.13 6.90 0.83 7.02 0.55 7.07 0.34 7.08 0.13 7.06 -0.06 7.02 -0.25 6.95 -0.42 6.86 -0.59 6.76 -0.74 6.65 -1.00 6.43 -1.28 6.15 -1.53 5.85 -2.37 4.81 -2.72 4.41 -4.26 2.74 -5.44 1.35 -5.65 1.13 -5.85 0.95 -6.02 0.83 -6.20 0.74 -6.31 0.74 -6.46 0.79 -6.61 0.88 -6.79 1.03 -7.11 1.34 -8.07 2.38 -8.34 2.64 -8.61 2.87 -8.89 3.07 -9.15 3.24 -9.60 3.46 -10.03 3.60 -10.56 3.72 -11.10 3.78 -11.47 3.80 -11.59 3.80 -11.78 3.74 -11.88 3.68 -11.98 3.59 -12.05 3.49 -12.11 3.37Z"/><path fill="#E0302A" d="M9.60 3.11 9.63 2.92 9.68 2.80 9.75 2.70 9.84 2.61 12.39 0.82 11.71 -0.14 14.96 -0.19 13.80 2.84 13.13 1.88 10.62 3.63 10.43 3.72 10.31 3.75 10.18 3.75 10.00 3.70 9.89 3.64 9.75 3.52 9.68 3.41 9.61 3.23Z"/></svg><b>미래전력연구소</b></a>
+    <div class="navright">
+      <nav class="navlinks">
+        <a href="/#tests">시험 종목</a>
+        <a href="/find/">성적서 찾기</a>
+        <a href="/cal/">교정성적서</a>
+        <a href="/견적요청서.html" style="font-weight:700;color:var(--trace)">견적 요청</a>
+      </nav>
+      <button id="themetoggle" class="tgl" type="button" aria-pressed="false"
+              aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"/>
+          <path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="wrap mhero">
+  <p class="eyebrow">시험 설명용 교보재</p>
+  <h1>축소 변압기 모형</h1>
+  <p class="lede">시험 범위를 말로 설명하려면 결국 도면을 펴게 됩니다.
+     손에 쥐는 모형이 있으면 「이 부싱의 C1 을 재고, 여기서 SFRA 결선을 땁니다」가
+     한 번에 전달됩니다. 그 용도로 만든 축소 모형입니다.</p>
+  <!-- 출력물 사진으로 바꾸는 날 이 줄을 지운다 -->
+  <p class="note">아래 그림은 3D 모델을 그린 것입니다. 출력물 사진은 준비되는 대로 바꿉니다.</p>
+</section>
+
+<section class="wrap">
+  <div class="shead"><h2>1:50 — 설명용</h2>
+    <p class="mono">상담 자리와 현장에 들고 다니는 크기</p></div>
+
+  <div class="mpanel" id="p50a">
+    <h3>형식 A · GIS 접속 — 커버 위</h3>
+    <div class="mgrid">
+    <figure>
+      <img src="50-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:50 축소 변압기 모형 형식 A 전경 — 고압·저압 부싱과 라디에이터">
+      <figcaption>고압 · 저압 부싱과 라디에이터<br>콘서베이터 원판의 선은 SFRA 응답 — 변압기의 지문</figcaption>
+    </figure>
+    <figure>
+      <img src="50-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:50 모형 형식 A 를 위에서 본 모습 — 부싱 배치와 측정 위치">
+      <figcaption>위에서 본 부싱 배치</figcaption>
+    </figure>
+    </div>
+  </div>
+  <div class="mpanel" id="p50b">
+    <h3>형식 B · GIS 접속 — 탱크 측면</h3>
+    <div class="mgrid">
+    <figure>
+      <img src="50b-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:50 모형 형식 B 전경 — 탱크 측면 GIS 접속부와 라디에이터">
+      <figcaption>전경 — 탱크 측면 접속부 · 방열기</figcaption>
+    </figure>
+    <figure>
+      <img src="50b-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:50 모형 형식 B 를 위에서 본 모습 — 부싱 배치">
+      <figcaption>위에서 본 부싱 배치</figcaption>
+    </figure>
+    </div>
+  </div>
+  <div class="mpanel" id="p50c">
+    <h3>형식 C · 가공선 인입 · 폴리머 부싱</h3>
+    <div class="mgrid">
+    <figure>
+      <img src="50c-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:50 모형 형식 C 전경 — 가공선 인입 폴리머 부싱">
+      <figcaption>전경 — 폴리머 부싱 · 방열기</figcaption>
+    </figure>
+    <figure>
+      <img src="50c-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:50 모형 형식 C 를 위에서 본 모습 — 부싱 배치">
+      <figcaption>위에서 본 부싱 배치</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <div class="outs">
+    <div class="out"><h3>부싱</h3>
+      <p>부싱 절연역률 C1 · C2 의 측정 위치와 탭 단자가 어디인지 손으로 짚어 보여줍니다.</p></div>
+    <div class="out"><h3>SFRA 결선</h3>
+      <p>기준 측정과 같은 결선을 다시 잡아야 하는 이유를, 단자 위치를 보며 설명합니다.</p></div>
+    <div class="out"><h3>권선과 철심</h3>
+      <p>주파수 응답이 왜 구조의 지문이 되는지, 탱크 안의 배치를 보며 이야기합니다.</p></div>
+    <div class="out"><h3>라디에이터</h3>
+      <p>유온과 보정계수를 설명할 때 쓰는 부분입니다.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="shead"><h2>1:10 — 부싱 단품</h2>
+    <p class="mono">154 kV급 주변압기의 선로측 · 중성점 부싱</p></div>
+
+  <div class="mgrid">
+    <figure>
+      <img src="10-1.webp" width="1100" height="1375" loading="lazy" decoding="async"
+           alt="1:10 부싱 모형 두 개 — 왼쪽은 셰드가 없는 선로측 부싱, 오른쪽은 셰드가 있는 중성점 부싱">
+      <figcaption>같은 변압기의 두 부싱 — 선로측(왼쪽)과 중성점(오른쪽)</figcaption>
+    </figure>
+    <figure>
+      <img src="10-2.webp" width="1100" height="1375" loading="lazy" decoding="async"
+           alt="선로측 부싱 플랜지 옆면의 탭 단자 근접">
+      <figcaption>플랜지 옆면의 탭 단자 — 이 돌기 안이 아래와 같습니다</figcaption>
+    </figure>
+  </div>
+
+  <p class="lede" style="margin-top:0">1:50 모형 위의 부싱은 3 cm 남짓이고
+     탭 단자는 1 mm가 안 됩니다. 부싱만 1:10으로 따로 키운 이유입니다.</p>
+
+  <p class="lede">선로측 부싱에는 주름(셰드)이 없습니다. 위쪽이 GIS 안으로 들어가기 때문입니다.
+     중성점 부싱은 대기 중으로 나오므로 셰드가 있고, 상부 하우징에 유면계가 달립니다.
+     같은 변압기에 붙어 있어도 모양이 다른 이유입니다.</p>
+
+  <div class="mgrid">
+    <figure>
+      <img src="10-3.webp" width="1100" height="760" loading="lazy" decoding="async"
+           alt="탭 단자 단면 — 캡을 닫은 평소 상태. 스프링 접촉자가 핀을 플랜지에 접지한다">
+      <figcaption>평소 — 캡을 닫으면 스프링 접촉자가 핀을 플랜지에 붙입니다.
+                  오른쪽 점선은 콘덴서 최외곽 접지층으로 이어집니다</figcaption>
+    </figure>
+    <figure>
+      <img src="10-4.webp" width="1100" height="760" loading="lazy" decoding="async"
+           alt="탭 단자 단면 — 캡을 푼 측정 상태. 핀이 드러난다">
+      <figcaption>측정할 때 — 캡을 풀면 핀이 드러납니다. 여기에 측정선을 뭅니다</figcaption>
+    </figure>
+  </div>
+
+  <table class="spec" style="max-width:620px">
+    <tbody>
+      <tr><td style="width:40px">①</td><td>실링 캡 — 평소에는 닫아 둡니다</td></tr>
+      <tr><td>②</td><td>다중 스프링 접촉자 — 캡을 닫으면 핀을 플랜지에 접지합니다</td></tr>
+      <tr><td>③</td><td>탭 핀 — 속 빈 관이며 측정 단자입니다. 뒤쪽은 콘덴서 최외곽 접지층에 이어집니다</td></tr>
+      <tr><td>④</td><td>에폭시 절연 부싱</td></tr>
+      <tr><td>⑤</td><td>O링</td></tr>
+      <tr><td>⑥</td><td>설치 플랜지 — 알루미늄 주물이며 곧 접지입니다</td></tr>
+    </tbody>
+  </table>
+
+  <div class="outs" style="margin-top:34px">
+    <div class="out"><h3>C1과 C2</h3>
+      <p>중심도체와 탭 핀 사이가 C1, 탭 핀과 플랜지 사이가 C2입니다.
+         콘덴서가 왜 둘인지 손으로 짚어 보여줍니다.</p></div>
+    <div class="out"><h3>캡을 여는 이유</h3>
+      <p>운전 중에는 탭이 자동으로 접지되어 C2가 단락돼 있습니다.
+         캡을 풀어야 C1과 C2를 나눠 측정할 수 있습니다.</p></div>
+    <div class="out"><h3>탭에 고전압을 걸지 않는 이유</h3>
+      <p>탭은 낮은 전압만 견딥니다. 고전압은 중심도체에 걸고,
+         시험탭에는 0.5 ~ 1.0 kV만 겁니다. UST 결선이 그렇게 잡히는 까닭입니다.</p></div>
+    <div class="out"><h3>부싱 안의 절연유</h3>
+      <p>중성점 부싱 상부에는 유면계가 있습니다. 부싱도 절연유를 따로 갖고 있어
+         유면과 누유를 함께 봅니다.</p></div>
+  </div>
+
+  <p style="margin-top:34px"><a class="golink" href="/model/bushing/">부싱 형식 구분 보기 →</a></p>
+
+  <p class="note">제작사와 등급에 따라 「시험탭」 또는 「전압탭」이 붙습니다.
+     어느 쪽이든 C1 · C2를 재는 방법은 같습니다.
+     <strong>측정이 끝나면 반드시 캡을 닫습니다. 연 채로 가압하지 않습니다.</strong>
+     위 모형은 특정 제작사 제품이 아니라 일반 형상으로 만든 것입니다.</p>
+</section>
+
+<section class="wrap">
+  <div class="shead"><h2>1:30 — 내부 구조 설명용</h2>
+    <p class="mono">한쪽 면에 창을 내어 속을 들여다보게 만든 판</p></div>
+
+  <div class="mgrid lead">
+    <figure>
+      <img src="30w-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축소 변압기 모형 — 탱크 한쪽 면의 투명창으로 3상 권선이 보이는 모습">
+      <figcaption>탱크 한쪽에 투명창을 내어 권선과 철심을 보이게 했습니다</figcaption>
+    </figure>
+  </div>
+
+  <div class="mgrid">
+    <figure>
+      <img src="30w-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 모형 정면 — 창 안의 3상 권선과 받침의 사양 명판">
+      <figcaption>정면 — 창 안의 권선과 받침의 사양 명판</figcaption>
+    </figure>
+    <figure>
+      <img src="30w-3.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 모형을 위에서 본 모습 — 부싱 배치와 라디에이터">
+      <figcaption>위에서 본 부싱 배치</figcaption>
+    </figure>
+  </div>
+
+  <p class="lede" style="margin-top:0">창 너머로 3상 권선과 철심 배치가 그대로 보입니다.
+     축척이 커지는 만큼 부싱 애자의 셰드 간격과 라디에이터 핀 간격까지 살아납니다.
+     받침에는 설비 사양을 적은 명판을 넣었습니다.
+     권선 · 철심 배치를 보며 시험 결선을 설명하는 데 씁니다.</p>
+</section>
+
+<section class="wrap">
+  <div class="shead"><h2>1:30 — 외형</h2>
+    <p class="mono">같은 축척으로 그린 외형 세 가지</p></div>
+
+  <div class="mpanel" id="p30a">
+    <h3>형식 A · GIS 접속 — 커버 위</h3>
+    <div class="mgrid m3">
+    <figure>
+      <img src="30a-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 A — 앞에서 비스듬히 본 전경">
+      <figcaption>전경 — 탱크 · 방열기 · 부싱</figcaption>
+    </figure>
+    <figure>
+      <img src="30a-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 A — 위에서 본 부싱 배치와 배관">
+      <figcaption>위에서 — 부싱 배치와 배관</figcaption>
+    </figure>
+    <figure>
+      <img src="30a-3.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 A — 커버 위 부싱과 배관 근접">
+      <figcaption>커버 위 부싱 근접</figcaption>
+    </figure>
+    </div>
+  </div>
+  <div class="mpanel" id="p30b">
+    <h3>형식 B · GIS 접속 — 탱크 측면</h3>
+    <div class="mgrid m3">
+    <figure>
+      <img src="30b-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 B — 앞에서 비스듬히 본 전경">
+      <figcaption>전경 — 탱크 · 방열기 · 부싱</figcaption>
+    </figure>
+    <figure>
+      <img src="30b-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 B — 위에서 본 부싱 배치와 배관">
+      <figcaption>위에서 — 부싱 배치와 배관</figcaption>
+    </figure>
+    <figure>
+      <img src="30b-3.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 B — 커버 위 부싱과 배관 근접">
+      <figcaption>커버 위 부싱 근접</figcaption>
+    </figure>
+    </div>
+  </div>
+  <div class="mpanel" id="p30c">
+    <h3>형식 C · 가공선 인입 · 폴리머 부싱</h3>
+    <div class="mgrid m3">
+    <figure>
+      <img src="30c-1.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 C — 앞에서 비스듬히 본 전경">
+      <figcaption>전경 — 탱크 · 방열기 · 부싱</figcaption>
+    </figure>
+    <figure>
+      <img src="30c-2.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 C — 위에서 본 부싱 배치와 배관">
+      <figcaption>위에서 — 부싱 배치와 배관</figcaption>
+    </figure>
+    <figure>
+      <img src="30c-3.webp" width="1100" height="825" loading="lazy" decoding="async"
+           alt="1:30 축척 이미지 형식 C — 커버 위 부싱과 배관 근접">
+      <figcaption>커버 위 부싱 근접</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <p class="lede" style="margin-top:0">고압 쪽을 어떻게 끌어들이느냐에 따라 커버 위 모습이 달라집니다.
+     세 가지 모두 같은 1:30 축척 이미지입니다.</p>
+</section>
+
+<section class="wrap">
+  <div class="shead"><h2>제원</h2><p class="mono">154 / 11 kV · 70/80 MVA 주변압기 기준</p></div>
+  <table class="spec">
+    <thead><tr><th>　</th><th>1:50</th><th>1:30</th></tr></thead>
+    <tbody>
+      <tr><th>용도</th><td>시험 설명 · 교육</td><td>내부 구조 설명</td></tr>
+      <tr><th>본체 크기</th><td class="mono">약 150 × 100 × 140 mm</td>
+                            <td class="mono">약 260 × 210 × 190 mm</td></tr>
+      <tr><th>형상</th><td>부싱 · 라디에이터 · 탱크</td>
+                        <td>부싱 · 라디에이터 · 탱크 · 투명창 · 받침 명판</td></tr>
+    </tbody>
+  </table>
+  <!-- 재질 · 무게 · 납기 줄은 확정되면 여기에 한 줄씩 더한다.
+       확인되지 않은 값을 공개 화면에 올리지 않는다. -->
+  <p class="note">위 치수는 <strong>본체 기준</strong>입니다.
+     1:30 은 받침이 따로 있어 두는 자리는 이보다 넓습니다.
+     크기는 대상 설비에 따라 달라집니다.
+     <strong>고객사 설비 도면을 고객 동의 없이 그대로 뜬 모형은 만들지 않습니다</strong> —
+     실제 설비를 본뜬 모형은 동의를 받아 만들고, 고객사 이름 · 설비 번호는 넣지 않습니다.</p>
+</section>
+
+<section class="wrap" id="ask">
+  <div class="shead"><h2>이 모형으로 설명하는 시험</h2><p class="mono">시험 설명용 교보재</p></div>
+  <p class="lede" style="margin-top:0">현장 설명 때 모형으로 측정 위치를 짚어 드립니다.</p>
+  <div class="tcards">
+    <a class="tcard" href="/#sfra"><h3>SFRA 결선</h3><p>권선마다 측정선을 어디에 무는지 모형 위에서 짚어 드립니다.</p><span>SFRA 설명 보기 →</span></a>
+    <a class="tcard" href="/model/bushing/"><h3>부싱 · 절연역률 측정 위치</h3><p>부싱 탭 단자에서 C1 · C2 를 재는 자리를 보여 드립니다.</p><span>부싱 형식 구분 보기 →</span></a>
+  </div>
+  <table class="spec" style="margin-top:34px;max-width:520px">
+    <tbody>
+      <tr><th>상호</th><td>미래전력연구소</td></tr>
+      <tr><th>전화</th><td class="mono"><a href="tel:01080010119">010-8001-0119</a></td></tr>
+      <tr><th>이메일</th><td class="mono"><a href="mailto:info@mrpower.kr">info@mrpower.kr</a></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:30px"><a class="back" href="/">← 미래전력연구소 홈으로</a></p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <nav class="flinks" aria-label="바로가기">
+    <a href="/find/">성적서 찾기</a><a href="/cal/">교정성적서</a><a href="/model/">시험 설명용 모형</a><a href="/견적요청서.html">견적 요청</a>
+  </nav>
+  <span>미래전력연구소 · 사업자등록번호 401-15-83004</span>
+  <span class="mono">MIRAE POWER LAB</span>
+</footer>
+
+
+<script>
+(function(){
+"use strict";
+var HOOKS=(window.THEME_HOOKS=window.THEME_HOOKS||[]);
+var KEY="mrt-theme", root=document.documentElement, btn=document.getElementById("themetoggle");
+var mq=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null;
+function stored(){ try{ var s=localStorage.getItem(KEY); return (s==="light"||s==="dark")?s:null; }catch(e){ return null; } }
+function apply(mode,initial){
+  root.setAttribute("data-theme",mode);
+  var dark=mode==="dark";
+  if(btn){
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    var lab=dark?"밝은 화면으로 전환":"어두운 화면으로 전환";
+    btn.setAttribute("aria-label",lab); btn.setAttribute("title",lab);
+  }
+  /* 첫 호출은 이미 제 색으로 그려진 뒤라 다시 그릴 것이 없다 */
+  if(initial) return;
+  for(var i=0;i<HOOKS.length;i++){ try{ HOOKS[i](); }catch(e){} }
+}
+apply(root.getAttribute("data-theme")||"light", true);
+if(btn) btn.addEventListener("click", function(){
+  var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  try{ localStorage.setItem(KEY,next); }catch(e){}
+  apply(next);
+});
+/* 직접 고른 적이 없으면 OS 설정 변화를 그대로 따라간다 */
+if(mq){
+  var onSys=function(e){ if(!stored()) apply(e.matches?"dark":"light"); };
+  if(mq.addEventListener) mq.addEventListener("change",onSys);
+  else if(mq.addListener) mq.addListener(onSys);
+}
+})();
+</script>
+</body>
+</html>

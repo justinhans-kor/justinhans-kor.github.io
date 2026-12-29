@@ -1,0 +1,1648 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F8F7">
+<title>변압기 현장시험 견적 요청</title>
+<link rel="canonical" href="https://mrpower.kr/%EA%B2%AC%EC%A0%81%EC%9A%94%EC%B2%AD%EC%84%9C.html">
+</head>
+<body>
+<title>변압기 현장시험 견적 요청</title>
+
+<script>
+/* ── 화면 색조 ──────────────────────────────────────────────
+   기본은 보는 사람의 기기 설정을 따르고, 오른쪽 위 단추로 바꿀 수 있습니다.
+   고른 값은 홈페이지와 «같은 열쇠(mrt-theme)» 에 적어 두므로,
+   홈페이지에서 고른 밝기가 이 화면까지 그대로 따라옵니다.
+   스타일보다 먼저 실행되어 깜빡임이 없습니다. */
+(function () {
+  var d = 'light';
+  try {
+    var s = localStorage.getItem('mrt-theme');
+    d = (s === 'light' || s === 'dark') ? s
+      : (window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', d);
+  /* 폰 브라우저 주소창 색 */
+  var mt = document.querySelector('meta[name="theme-color"]');
+  if (!mt) {
+    mt = document.createElement('meta');
+    mt.name = 'theme-color';
+    (document.head || document.documentElement).appendChild(mt);
+  }
+  mt.content = (d === 'dark') ? '#14161a' : '#eff0f2';
+})();
+</script>
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("/assets/fonts/Pretendard-Regular.site.woff2") format("woff2");}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("/assets/fonts/Pretendard-Bold.site.woff2") format("woff2");}
+/* ── 색: 흑연 바탕 + 구리 권선 강조 ─────────────────────────── */
+:root{
+  --bg:#eff0f2; --panel:#fff; --field:#f7f8f9; --sunk:#e8eaed;
+  --ink:#1a1d21; --ink-2:#42474e; --muted:#6a7078; --line:#dcdee2; --rule:#c4c8ce;
+  --cu:#9e4a16; --cu-ink:#9e4a16; --cu-soft:#f7ece4; --cu-line:#e0c4ae;
+  --ok:#14713f; --bad:#a3271f;
+  --go-fg:#fff;         /* 주 단추 글자 */
+  --ph:#949aa2;         /* 입력 전 안내 글자 */
+  --shadow:0 1px 1px rgba(20,24,30,.04), 0 3px 10px rgba(20,24,30,.05);
+  --mono:"Cascadia Mono",Consolas,"D2Coding","Courier New",monospace;
+  --sans:"Pretendard","Malgun Gothic","맑은 고딕",-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;   /* 날짜 선택창·드롭다운·스크롤바 같은 브라우저 기본 위젯까지 밝게 */
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161a; --panel:#1c1f24; --field:#16181c; --sunk:#101216;
+    --ink:#e9eaec; --ink-2:#c3c7cd; --muted:#969ca5; --line:#2c3037; --rule:#3a3f48;
+    --cu:#e08a4c; --cu-ink:#eb9a5f; --cu-soft:#2a2018; --cu-line:#4a3a2b;
+    --ok:#4cc38a; --bad:#e5645a;
+    --go-fg:#1b1206;
+    --ph:#6b737d;
+    --shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161a; --panel:#1c1f24; --field:#16181c; --sunk:#101216;
+  --ink:#e9eaec; --ink-2:#c3c7cd; --muted:#969ca5; --line:#2c3037; --rule:#3a3f48;
+  --cu:#e08a4c; --cu-ink:#eb9a5f; --cu-soft:#2a2018; --cu-line:#4a3a2b;
+  --ok:#4cc38a; --bad:#e5645a;
+  --go-fg:#1b1206;
+  --ph:#6b737d;
+  --shadow:none;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  word-break:keep-all;      /* 한글은 낱말 단위로 줄바꿈 */
+  overflow-wrap:break-word; /* 단, 긴 영문·암호문은 넘치지 않게 */
+}
+.wrap{max-width:880px; margin:0 auto; padding:26px 16px 64px; display:flex; flex-direction:column; gap:14px}
+
+/* ── 명판(rating plate) 머리글 ────────────────────────────── */
+.plate{
+  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
+  box-shadow:var(--shadow); padding:0; overflow:hidden;
+}
+.plate .top{padding:22px 62px 18px 24px; border-bottom:1px solid var(--rule); position:relative}
+/* ── 밝기 단추 ────────────────────────────────────────────── */
+.tgl{
+  all:unset; box-sizing:border-box; position:absolute; top:18px; right:18px;
+  display:flex; align-items:center; justify-content:center;
+  width:32px; height:32px; cursor:pointer;
+  border:1px solid var(--line); border-radius:var(--r); color:var(--muted);
+}
+.tgl:hover{border-color:var(--cu); color:var(--cu-ink)}
+.tgl:focus-visible{outline:2px solid var(--cu); outline-offset:2px}
+.tgl svg{width:16px; height:16px; display:block}
+.tgl .sun{display:none}
+:root[data-theme="dark"] .tgl .sun{display:block}
+:root[data-theme="dark"] .tgl .moon{display:none}
+@media (max-width:640px){ .tgl{top:13px; right:13px; width:30px; height:30px} }
+
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--cu-ink); margin:0 0 9px;
+}
+.plate h1{
+  margin:0; font-size:25px; line-height:1.25; letter-spacing:-.022em; font-weight:700;
+  text-wrap:balance; word-break:keep-all;   /* 한글 낱말 중간에서 안 끊기게 */
+}
+.plate .lede{margin:9px 0 0; color:var(--muted); font-size:13.5px; max-width:60ch}
+.plate .lede b{color:var(--ink-2)}
+.stamp{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(154px,1fr));
+  background:var(--sunk); border-collapse:collapse;
+}
+.stamp div{padding:11px 24px; border-right:1px solid var(--line); border-top:1px solid var(--line)}
+.stamp dt{
+  font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 3px;
+}
+.stamp dd{margin:0; font-size:13px; font-weight:600; color:var(--ink-2)}
+
+/* ── 규격표 절(section) ───────────────────────────────────── */
+.sec{
+  background:var(--panel); border:1px solid var(--line); border-radius:3px;
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.sec>h2, .sec>summary{
+  margin:0; padding:12px 20px; border-bottom:1px solid var(--rule);
+  font-size:13.5px; font-weight:700; letter-spacing:-.01em;
+  display:flex; align-items:baseline; gap:11px; background:var(--sunk);
+}
+.sec>h2 .n, .sec>summary .n{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--cu-ink);
+  font-weight:700;
+}
+.sec>h2 .note, .sec>summary .note{
+  margin-left:auto; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); font-weight:400;
+}
+.pad{padding:18px 20px}
+
+/* 접히는 절 — 모바일에서 화면이 짧아진다 */
+details.sec>summary{cursor:pointer; list-style:none; padding-right:44px; position:relative}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:hover{background:var(--cu-soft)}
+details.sec>summary::after{
+  content:'+'; position:absolute; right:17px; top:50%; transform:translateY(-50%);
+  font-family:var(--mono); font-size:17px; font-weight:400; color:var(--cu-ink); line-height:1;
+}
+details.sec[open]>summary::after{content:'−'}
+details.sec:not([open])>summary{border-bottom:0}
+/* 다 채운 절에 표시 */
+.sec>summary .ok{
+  margin-left:auto; font-family:var(--mono); font-size:10px; letter-spacing:.08em;
+  color:var(--ok); font-weight:700;
+}
+.sec>summary .ok+.note{margin-left:9px}
+
+/* 변압기 부수 항목 접기 */
+.more-tr{
+  width:100%; margin:0; border:0; border-top:1px solid var(--line); background:transparent;
+  color:var(--cu-ink); font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; padding:10px; cursor:pointer; text-align:center;
+}
+.more-tr:hover{background:var(--cu-soft)}
+.tr .grid.extra{display:none}
+.tr.open .grid.extra{display:grid; border-top:1px solid var(--line)}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(196px,1fr)); gap:15px}
+.f{display:flex; flex-direction:column; gap:6px; min-width:0}
+.f.wide{grid-column:1/-1}
+label{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted);
+}
+label .req{color:var(--bad); margin-left:3px}
+.oltc-hint.hide{display:none}
+.purpose-hint{font-size:12px; margin-top:5px}
+.purpose-hint.hide{display:none}
+.oltc-hint{font-size:12px; color:var(--muted); margin-top:5px; line-height:1.45}
+select.bad{border-color:var(--bad)}
+label .opt{
+  margin-left:5px; padding:1px 6px; border-radius:var(--r); background:var(--sunk);
+  border:1px solid var(--line); color:var(--muted); font-size:9px;
+}
+input,select,textarea{
+  font:inherit; font-size:14.5px; padding:9px 11px; width:100%;
+  border:1px solid var(--line); border-radius:var(--r);
+  background:var(--field); color:var(--ink);
+}
+/* 입력 전 안내 글자. 규칙이 없으면 브라우저 기본값(크롬 #757575)이 쓰이는데,
+   기기마다 진하기가 달라 휴대폰에서 실제 입력값처럼 보인다. 색을 못박는다.
+   opacity:1 은 파이어폭스가 제 투명도를 덧씌우는 것을 막는다. */
+input::placeholder, textarea::placeholder{ color:var(--ph); opacity:1; }
+textarea{resize:vertical; min-height:78px; line-height:1.6}
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+button:focus-visible,.item:focus-within{
+  outline:2px solid var(--cu); outline-offset:1px; border-color:var(--cu);
+}
+input.bad{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 8%,var(--field))}
+.hint{font-size:12px; color:var(--muted); line-height:1.55}
+.hint.bad{color:var(--bad)}
+label .per{
+  margin-left:5px; padding:1px 6px; border-radius:var(--r); background:var(--cu-soft);
+  border:1px solid var(--cu-line); color:var(--cu-ink); font-size:9px;
+}
+
+/* 예산 토글 — 필수 칸 */
+.stepper{display:flex; align-items:stretch; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; max-width:340px}
+.stepper.bad{border-color:var(--bad); background:color-mix(in srgb,var(--bad) 8%,var(--field))}
+.stepper button{
+  flex:0 0 46px; border:0; background:var(--sunk); color:var(--cu-ink); cursor:pointer;
+  font-size:19px; font-weight:600; line-height:1;
+}
+.stepper button:hover{background:var(--cu-soft)}
+.stepper button:disabled{opacity:.35; cursor:not-allowed; background:var(--sunk)}
+.stepper output{
+  flex:1; display:grid; place-items:center; padding:10px 8px; background:var(--field);
+  border-left:1px solid var(--line); border-right:1px solid var(--line);
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:15px; font-weight:700; letter-spacing:-.01em; color:var(--ink);
+}
+.stepper output.none{font-weight:500; color:var(--muted); font-family:var(--sans)}
+
+/* ── 변압기 사양 카드 ─────────────────────────────────────── */
+.tr{border:1px solid var(--line); border-radius:var(--r); background:var(--field); margin-bottom:12px}
+.tr .hd{
+  display:flex; align-items:center; gap:10px; padding:9px 15px;
+  border-bottom:1px solid var(--line); background:var(--sunk);
+}
+.tr .hd .nm{
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cu-ink); font-weight:700;
+}
+.tr .hd button{
+  margin-left:auto; border:1px solid var(--line); background:var(--panel); color:var(--muted);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:4px 10px; border-radius:var(--r); cursor:pointer;
+}
+.tr .hd button:hover{border-color:var(--bad); color:var(--bad)}
+.tr .grid{padding:15px}
+.add{
+  width:100%; border:1px dashed var(--rule); background:transparent; color:var(--cu-ink);
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+  padding:12px; border-radius:var(--r); cursor:pointer;
+}
+.add:hover{border-color:var(--cu); background:var(--cu-soft)}
+
+/* ── 시험 항목 ────────────────────────────────────────────── */
+.quick{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:0 0 8px}
+.qbasis{margin:0 0 4px}
+.glos{margin:0 0 12px}
+.quick .ql{font-size:12px; color:var(--muted); margin-right:2px}
+.quick button{font:inherit; font-size:13px; padding:6px 12px; border:1px solid var(--line); border-radius:999px;
+  background:transparent; color:inherit; cursor:pointer}
+.quick button em{font-style:normal; opacity:.7; font-size:12px}
+.quick button.on{border-color:var(--cu); box-shadow:inset 0 0 0 1px var(--cu)}
+.items{display:grid; grid-template-columns:repeat(auto-fit,minmax(252px,1fr)); gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:var(--r)}
+.item{
+  display:flex; align-items:flex-start; gap:11px; padding:11px 13px;
+  background:var(--panel); cursor:pointer; font-size:14px;
+}
+.item:hover{background:var(--cu-soft)}
+.item.on{background:var(--cu-soft)}
+.item input{width:16px; height:16px; margin:3px 0 0; flex:0 0 auto; accent-color:var(--cu)}
+.item .tx{min-width:0}
+.item .tx b{display:block; font-weight:500; letter-spacing:-.005em}
+.item.on .tx b{color:var(--cu-ink); font-weight:600}
+.item .tx span{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted)}
+
+/* 고를 수 없는 항목 — 별도 문의 */
+.item.off{cursor:default; background:var(--sunk)}
+.item.off:hover{background:var(--sunk)}
+.item.off .box{
+  width:16px; height:16px; margin:3px 0 0; flex:0 0 auto; border-radius:var(--r);
+  border:1px solid var(--line); background:var(--field);
+}
+.item.off .tx b{color:var(--muted); font-weight:500}
+.item.off .tx b em{
+  font-style:normal; margin-left:5px; padding:1px 6px; border-radius:var(--r);
+  background:var(--cu-soft); border:1px solid var(--cu-line); color:var(--cu-ink);
+  font-family:var(--mono); font-size:9px; letter-spacing:.09em;
+}
+.item.off .tx span{opacity:.6}
+
+/* ── 산출 요약 (계기판 판독창) ─────────────────────────────── */
+.calc>h2{border-bottom-color:var(--cu-line)}
+.calc>h2 .n{color:var(--muted)}
+.readout{
+  display:grid; grid-template-columns:repeat(6,1fr);   /* 칸이 6개 — 나누어떨어지게 고정해 빈 자리가 안 생긴다 */
+  gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r);
+}
+/* 좁아지면 3칸 → 2칸으로. 6은 3으로도 2로도 나누어떨어져 빈 자리가 안 생긴다 */
+@media (max-width:820px){ .readout{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:430px){ .readout{grid-template-columns:repeat(2,1fr)} }
+.readout div{background:var(--panel); padding:12px 14px}
+.readout dt{
+  font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 4px;
+}
+.readout dd{
+  margin:0; font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--ink); line-height:1.15;
+}
+.readout dd u{
+  text-decoration:none; font-size:11.5px; font-weight:500; color:var(--muted);
+  margin-left:3px; letter-spacing:0;
+}
+.money{
+  margin-top:12px; padding:15px 16px; border:1px solid var(--cu-line); border-left-width:3px;
+  border-radius:var(--r); background:var(--cu-soft);
+}
+.money dt{
+  font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cu-ink); margin:0 0 5px;
+}
+.money dd{
+  margin:0; font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:23px; font-weight:700; letter-spacing:-.02em; color:var(--cu-ink);
+}
+.money dd.none{font-size:14px; font-weight:500; color:var(--muted); font-family:var(--sans)}
+.money .ask{
+  margin:9px 0 0; padding:8px 11px; border-radius:var(--r); background:var(--panel);
+  font-size:12.5px; color:var(--ink-2); font-family:var(--sans); line-height:1.5;
+}
+.money .ask b{
+  color:var(--cu-ink); font-family:var(--mono); font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; margin-right:5px;
+}
+.money .cond{margin:7px 0 0; font-size:12px; color:var(--ink-2); font-family:var(--sans)}
+.money.hide{display:none}
+.money dt s{
+  text-decoration:none; margin-left:7px; padding:2px 7px; border-radius:var(--r);
+  background:var(--bad); color:#fff; letter-spacing:.08em; font-size:9.5px;
+}
+.money.draft{border-style:dashed; border-left-style:solid; border-color:var(--bad)}
+
+/* ── 보내기 ───────────────────────────────────────────────── */
+/* 보내기는 «권하는 길 하나» 를 크게 두고 나머지를 아래에 작게 놓는다.
+   넷을 나란히 두면 무엇이 확실한지 알 수 없어 고객이 거기서 멈춘다. */
+.send .pad{display:block}
+.send .go{width:100%}
+.s2{
+  margin:18px 0 9px; padding-top:15px; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.s2row{display:flex; gap:9px; flex-wrap:wrap}
+.s2row .go{flex:1 1 168px; width:auto; font-size:13.5px; padding:11px 13px}
+.go{
+  flex:1 1 188px; border:1px solid var(--cu); border-radius:var(--r); cursor:pointer;
+  font-family:inherit; font-size:14.5px; font-weight:600; padding:13px 16px;
+  background:var(--cu); color:var(--go-fg);
+  display:grid; place-items:center; text-align:center; text-decoration:none;
+}
+.go.alt{background:var(--panel); color:var(--cu-ink); font-weight:500}
+.go.kko{background:#fae100; border-color:#e5cf00; color:#191600}
+.go.sms{background:var(--panel); color:var(--cu-ink)}
+/* 붙여넣기가 필요한지 아닌지 버튼에 적어둔다 */
+.go em{
+  display:block; font-style:normal; font-family:var(--mono); font-size:9.5px;
+  letter-spacing:.1em; text-transform:uppercase; opacity:.72; margin-top:3px; font-weight:500;
+}
+.go:hover{filter:brightness(1.08)}
+.go.hide{display:none}
+.msg{
+  margin-top:13px; padding:11px 14px; border-radius:var(--r); font-size:13px;
+  background:var(--panel); border:1px solid var(--ok); border-left-width:3px; color:var(--ink);
+}
+.msg.err{border-color:var(--bad)}
+/* 아직 안 보내졌다는 안내 — 잘못이 아니라 «할 일이 남았다» 는 뜻이라 구리색으로 */
+.msg.todo{border-color:var(--cu)}
+.msg .warn{
+  display:block; color:var(--cu-ink); font-weight:700; font-size:13.5px;
+  margin:0 0 8px; padding-bottom:8px; border-bottom:1px solid var(--line);
+}
+/* «보내졌는지» 를 고객이 스스로 확인하는 줄. 밑줄로 눈에 띄게 하되
+   글자색은 본문색으로 둔다 — 구리색으로 하면 링크로 읽힌다. */
+.msg .qno{display:block; font-size:14px; margin:0 0 6px}
+.msg .qno b{font-family:var(--mono); letter-spacing:.02em}
+.msg ol.steps{margin:0; padding-left:20px; line-height:1.65}
+.msg ol.steps li{margin:3px 0}
+.outbar{display:flex; justify-content:flex-end; margin-top:12px}
+.outbar.hide{display:none}
+.outbar button{font:inherit; font-size:12.5px; padding:6px 12px; border-radius:var(--r);
+  border:var(--bw, 1px) solid var(--rule, var(--line)); background:var(--surface, var(--panel)); color:var(--ink); cursor:pointer}
+.outbar button:hover{border-color:var(--acc)}
+#out{margin-top:6px !important}
+.msg .done{
+  display:inline-block; margin-top:2px; font-weight:700; color:var(--ink);
+  text-decoration:underline; text-decoration-color:var(--cu);
+  text-decoration-thickness:2px; text-underline-offset:5px;
+}
+.msg .cond2{
+  display:block; margin-top:10px; padding-top:9px; border-top:1px solid var(--line);
+  font-size:12px; color:var(--muted); line-height:1.6;
+}
+.msg.hide{display:none}
+.msg a{color:var(--cu-ink); text-underline-offset:3px}
+.msg a:hover{text-decoration-thickness:2px}
+#out{
+  margin-top:12px; width:100%; min-height:148px; font-family:var(--mono);
+  font-size:12px; white-space:pre; background:var(--sunk);
+}
+#out.hide{display:none}
+.foot{
+  color:var(--muted); font-size:11.5px; text-align:center; margin-top:8px;
+  font-family:var(--mono); letter-spacing:.06em; line-height:1.9;
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
+
+/* ── 좁은 화면: 군더더기를 덜어 길이를 줄인다 ──────────────── */
+@media (max-width:640px){
+  .wrap{padding:14px 12px 44px; gap:10px}
+  .plate .top{padding:17px 52px 15px 16px}
+  .plate h1{font-size:21px}
+  .plate .lede{font-size:12.5px}
+  .stamp{display:none}                      /* 공급자 정보는 맨 아래 푸터에 있다 */
+  .sec>h2, .sec>summary{padding:11px 15px}
+  .pad{padding:14px 15px}
+  .grid{gap:11px}
+  .item{padding:9px 11px}
+  .item .tx span{display:none}              /* 영문 부제는 접는다 */
+  .tr .grid{padding:12px}
+  .readout div{padding:10px 11px}
+  .readout dd{font-size:17px}
+  .go{flex:1 1 100%; padding:12px 14px; font-size:14px}
+  .foot{font-size:10.5px}
+}
+.eyebrow .home{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;}
+.urgent{margin:10px 0 0;font-size:14px;}
+.urgent a{font-weight:700;color:inherit;}
+.tbdchk{display:flex !important;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;}
+.tbdchk input{width:auto !important;}
+input,select,textarea{font-size:16px;}   /* 아이폰 — 16px 미만이면 누를 때 확대된다 */
+@media print{.urgent,.eyebrow .home{display:none;}}
+
+/* ══ mrpower tokens v1 — 홈페이지 6쪽+404 공통 (2026-12-17 디자인 합의) ══
+   색 역할: 청록 = 행동(버튼·링크) · 구리 = 선택·대상(고른 시험) */
+:root{
+  --r:3px; --bw:1px; --lh-body:1.7;
+  --acc:#0F6E56; --acc-hover:#0B5844; --acc-fg:#FFFFFF;
+  --bg:#F6F8F7; --panel:#FFFFFF; --field:#FFFFFF; --sunk:#F1F4F2;
+  --ink:#14201E; --ink-2:#3D544D; --muted:#526B63; --line:#D5DDD9; --rule:#D5DDD9;
+  --ph:#7D918A; --shadow:none;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --acc-fg:#0B1416;
+    --bg:#0E1519; --panel:#182429; --field:#101A1F; --sunk:#141E23;
+    --ink:#E6EFEC; --ink-2:#A9BDB6; --muted:#87A29B; --line:#2C3D45; --rule:#354951; --ph:#5E7A72;
+  }
+}
+:root[data-theme="dark"]{
+  --acc:#5FD0AE; --acc-hover:#7FE0C0; --acc-fg:#0B1416;
+  --bg:#0E1519; --panel:#182429; --field:#101A1F; --sunk:#141E23;
+  --ink:#E6EFEC; --ink-2:#A9BDB6; --muted:#87A29B; --line:#2C3D45; --rule:#354951; --ph:#5E7A72;
+}
+.wrap{padding-bottom:var(--sp-section,80px)}
+@media (max-width:760px){.wrap{padding-bottom:56px}}
+/* 한글 칸 이름 — 고정폭 글꼴·넓은 자간을 쓰지 않는다 */
+label,.sec>h2 .note,.sec>summary .note,.s2,.stamp dt,.go em,.more-tr{
+  font-family:var(--sans); letter-spacing:0; text-transform:none;
+}
+label{font-size:12.5px; font-weight:600; color:var(--ink-2)}
+.sec>h2 .note,.sec>summary .note{font-size:12px}
+.s2{font-size:12.5px}
+.stamp dt{font-size:11.5px}
+.go em{font-size:11px; opacity:.8}
+.more-tr{font-size:12.5px; color:var(--acc)}
+/* 행동은 청록 */
+.go{background:var(--acc); border-color:var(--acc); color:var(--acc-fg)}
+.go:hover{filter:none; background:var(--acc-hover); border-color:var(--acc-hover)}
+.go.alt,.go.sms{background:var(--panel); color:var(--acc); border-color:var(--rule)}
+.go.alt:hover,.go.sms:hover{background:var(--panel); border-color:var(--acc)}
+.go.kko{background:#fae100; border-color:#e5cf00; color:#191600}
+.go.kko:hover{background:#f2d900}
+.tgl:hover{border-color:var(--acc); color:var(--acc)}
+.tgl:focus-visible{outline-color:var(--acc)}
+.eyebrow .home{color:var(--acc); font-family:var(--sans); letter-spacing:0; text-transform:none; font-size:12.5px}
+.readout dt,.foot{font-family:var(--sans); letter-spacing:0; text-transform:none}
+.readout dt{font-size:11.5px}
+.foot{font-size:12px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{
+  outline:2px solid var(--acc); outline-offset:1px; border-color:var(--acc);
+}
+/* 고른 시험은 구리 — 바탕 + 1px 테두리 + ✓ */
+.item.on{box-shadow:inset 0 0 0 var(--bw) var(--cu)}
+.item:focus-within{outline:2px solid var(--acc); outline-offset:-2px}
+/* 필수 절은 흰 면, 선택 절(03 변압기 · 06 참고사항)은 한 단계 낮은 면 */
+#s3 .pad,#s5 .pad{background:var(--sunk)}
+/* 참고사항 — 예시 글이 잘리지 않게 4줄 */
+#memo{min-height:calc(4 * 1.6em + 20px)}
+/* 휴대폰에서는 영문 머리글을 줄여 두 줄로 꺾이지 않게 */
+@media (max-width:600px){.eyebrow .eyelat{display:none}}
+/* 인쇄는 화면 밝기와 관계없이 밝게 */
+@media print{
+  html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{
+    --bg:#FFFFFF; --panel:#FFFFFF; --field:#FFFFFF; --sunk:#F4F6F5;
+    --ink:#111111; --ink-2:#333333; --muted:#555555; --line:#CCCCCC; --rule:#BBBBBB;
+    --acc:#0F6E56; --acc-fg:#FFFFFF; --ph:#888888; color-scheme:light;
+  }
+}
+</style>
+
+<div class="wrap">
+
+<header class="plate">
+  <div class="top">
+    <button id="themetoggle" class="tgl" type="button" aria-pressed="false"
+            aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4.1"/>
+        <path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+      </svg>
+    </button>
+    <p class="eyebrow"><a class="home" href="/">← 미래전력연구소 홈</a><span class="eyelat"> &nbsp;·&nbsp; Field Test · Quotation Request</span></p>
+    <h1>변압기 현장시험 견적 요청</h1>
+    <p class="lede">아래를 채워 보내주시면 검토 후 영업일 기준 24시간 이내에 견적서를 회신드립니다. <b>*</b> 표시는 꼭 필요한 항목입니다.</p>
+    <p class="urgent">사고 후 진단이 급하시면 양식 대신 <b>전화로 먼저</b> 연락 주세요 · <a href="tel:01080010119">010-8001-0119</a> · 영업일 기준 2일(48시간) 이내 출동</p>
+  </div>
+  <dl class="stamp">
+    <div><dt>공급자</dt><dd>미래전력연구소</dd></div>
+    <div><dt>담당</dt><dd>한승훈</dd></div>
+    <div><dt>등록번호</dt><dd>401-15-83004</dd></div>
+    <div><dt>사업장</dt><dd>대전광역시 유성구</dd></div>
+  </dl>
+</header>
+
+<details class="sec" id="s1" open>
+  <summary><span class="n">01</span> 요청자</summary>
+  <div class="pad">
+    <div class="grid">
+      <div class="f"><label>회사 · 기관명 <span class="req">*</span></label><input id="coName" placeholder="㈜○○전기"></div>
+      <div class="f"><label>요청자 성함 <span class="req">*</span></label><input id="coPer" placeholder="홍길동"></div>
+      <div class="f"><label>연락처 <span class="req">*</span></label><input id="coTel" type="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      <div class="f"><label>이메일</label><input id="coMail" type="email" placeholder="name@company.co.kr"></div>
+      <div class="f"><label>요청일</label><input id="reqDate" type="date"></div>
+      <div class="f"><label>회신 희망 방법</label>
+        <select id="reply"><option>이메일</option><option>전화</option><option>문자 · 카카오톡</option></select>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="s2">
+  <summary><span class="n">02</span> 시험 현장</summary>
+  <div class="pad">
+    <div class="grid">
+      <div class="f wide"><label>현장명 <span class="req">*</span></label><input id="site" placeholder="○○발전본부"></div>
+      <div class="f wide"><label>주소 · 위치</label><input id="addr" placeholder="○○시 ○○로 12"></div>
+      <div class="f"><label>희망 시험일 <span class="req">*</span></label><input id="d1" type="date">
+        <label class="tbdchk"><input type="checkbox" id="d1tbd"> 아직 미정 · 협의</label></div>
+      <div class="f"><label>종료 예정일</label><input id="d2" type="date"></div>
+      <div class="f"><label>시험 목적</label>
+        <select id="purpose"><option value="">선택사항</option><option>정기점검</option><option>설치 · 인수 · 준공</option><option>사고 후 (낙뢰 · 트립 · 이설)</option><option>기타</option></select>
+        <div class="hint purpose-hint hide" id="purposeHint">목적에 맞는 시험을 아래 「시험 항목」에 골라 두었습니다 — 더하거나 빼셔도 됩니다.</div>
+      </div>
+      <div class="f"><label>작업 시간대</label>
+        <select id="shift"><option>주간</option><option>야간</option><option>주말 · 공휴일</option><option>미정 · 협의</option></select>
+      </div>
+      <div class="f"><label>정전 가능 여부</label>
+        <select id="outage"><option>정전 가능 (완전 정전)</option><option>부분 정전</option><option>정전 불가 (활선)</option><option>미정 · 협의</option></select>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="s4">
+  <summary><span class="n">03</span> 시험 항목 <span class="note">해당되는 것을 모두</span></summary>
+  <div class="pad">
+    <div class="quick" id="quick" role="group" aria-label="자주 고르는 묶음">
+      <span class="ql">자주 고르는 묶음</span>
+      <button type="button" data-set="ttr,wr,ir,pf">기본 <em>4종</em></button>
+      <button type="button" data-set="ttr,wr,ir,pf,sc,bct">표준 <em>6종</em></button>
+      <button type="button" data-set="ttr,wr,ir,pf,sc,bct,bpf,bpf2">정밀 <em>8종</em></button>
+    </div>
+    <p class="hint qbasis">목적별로는 — 정기점검 → 기본 4종 · 설치 · 인수 · 준공 → 정밀(C2 빼고) + SFRA · 사고 후 → 전압비 · %Z · 권선저항 · 절연저항 + SFRA</p>
+    <p class="hint glos">전압비(권선비 · 감은 수) · 권선저항(코일 · 접점 상태) · 절연저항 · 절연역률(절연 건전성) · %Z(권선 변위) · SFRA(권선 변형)</p>
+    <div class="items" id="items"></div>
+    <p class="hint" style="margin:11px 0 0">
+      <b>부싱 절연역률 C2</b> 와 <b>BCT 포화특성(Knee point)</b> 은 현장 여건에 따라 진행 여부와 범위를 <b>별도 협의</b>합니다.
+      목록에 없는 시험은 아래 칸이나 「참고사항」에 적어주세요.
+    </p>
+    <div class="f wide" style="margin-top:15px">
+      <label>그 밖에 필요한 시험</label>
+      <input id="etcItem" placeholder="예) 유입식 부싱 tan δ 추가 측정">
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="s3">
+  <summary><span class="n">04</span> 변압기 <span class="note" id="trCnt"></span></summary>
+  <div class="pad">
+    <p class="hint" style="margin:0 0 12px">사양을 모르시면 비워 두셔도 됩니다 — 메일에 <b>명판 사진</b>만 첨부해 주셔도 충분합니다.</p>
+    <div id="trs"></div>
+    <button class="add" id="addTr" type="button">+ 변압기 추가</button>
+  </div>
+</details>
+
+<section class="sec calc" id="calcSec">
+  <h2><span class="n">—</span> 산출 요약 <span class="note">고르신 내용으로 바로 계산됩니다</span></h2>
+  <div class="pad">
+    <div class="readout" id="readout"></div>
+    <div class="money hide" id="money"></div>
+    <p class="hint" id="calcNote"></p>
+  </div>
+</section>
+
+<details class="sec" id="s5b" open>
+  <summary><span class="n">05</span> 생각하신 예산 <span class="note">선택</span></summary>
+  <div class="pad">
+    <div class="f wide">
+      <label>예산 <span class="per">변압기 1대당 · 비워 두시면 「미정 · 견적 후 협의」</span></label>
+      <div class="stepper">
+        <button type="button" id="bMinus" aria-label="예산 50만원 내리기">−</button>
+        <output id="budgetOut" for="bMinus bPlus" class="none">＋ 를 눌러 450만원부터</output>
+        <button type="button" id="bPlus" aria-label="예산 50만원 올리기">+</button>
+      </div>
+      <p class="hint" id="budgetHint">정해 두신 예산이 없으면 비워 두셔도 됩니다 — 「미정 · 견적 후 협의」로 보내집니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="s5">
+  <summary><span class="n">06</span> 참고사항 <span class="note">선택</span></summary>
+  <div class="pad">
+    <div class="f">
+      <label>요청사항 · 현장 여건</label>
+      <textarea id="memo" placeholder="예) 정기점검 기간에 2회 나눠 시험 예정입니다. 명판 사진과 결선도는 회신 메일에 첨부하겠습니다."></textarea>
+      <p class="hint">도면 · 명판 사진 같은 첨부파일은 이 화면으로는 보낼 수 없습니다. 메일로 보내실 때 함께 첨부해 주세요. 보내 주신 명판 · 도면 자료는 해당 시험에만 쓰고 외부에 공개하지 않습니다.</p>
+    </div>
+  </div>
+</details>
+
+<section class="sec send">
+  <h2><span class="n">07</span> 보내기 <span class="note">메일을 권합니다</span></h2>
+  <div class="pad">
+    <button class="go" id="bMail" type="button">메일로 보내기 <em id="mailWhy">내용이 채워진 메일 창이 열립니다 — 전송만 누르세요</em></button>
+    <p class="s2">다른 방법으로 보내시려면</p>
+    <div class="s2row">
+      <a class="go sms hide" id="bSms">문자 열기 <em id="smsWhy">본문까지 채워져 열립니다</em></a>
+      <a class="go kko hide" id="bKko" target="_blank" rel="noopener">카카오톡 열기 <em>붙여넣고 전송</em></a>
+      <button class="go alt" id="bCopy" type="button">내용만 복사 <em>붙여넣을 곳은 직접</em></button>
+    </div>
+    <div class="msg hide" id="msg"></div>
+    <div class="outbar hide" id="outbar"><button type="button" id="bOutCopy">전체 복사</button></div>
+    <textarea id="out" class="hide" readonly></textarea>
+  </div>
+</section>
+
+<p class="foot">
+  미래전력연구소 · 대전광역시 유성구 · 사업자등록번호 401-15-83004<br>
+  문의 메일 info@mrpower.kr · 보내주신 내용은 견적 회신 목적으로만 사용합니다.
+</p>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var $  = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+var MAIL_TO = 'info@mrpower.kr';
+
+/* 카카오톡 채널 채팅방 주소.
+   채널을 만들면 여기에 넣으세요 — 예: 'https://pf.kakao.com/_abcdxb/chat'
+   비워두면 [카카오톡으로 보내기] 버튼이 아예 안 나오고, [내용 복사] 만 씁니다.
+
+   ※ 고객 화면에서 사장님 카톡으로 «자동 발송» 되는 것은 아닙니다.
+     내용이 복사된 채로 채팅방이 열리므로, 고객이 붙여넣고 보내야 합니다. */
+var KAKAO_CHAT = 'https://pf.kakao.com/_YNQiX/chat';
+
+/* 문자로 받을 번호. 넣으면 [문자로 보내기] 버튼이 생깁니다.
+   문자는 «본문이 미리 채워진 채로» 열려서, 고객이 붙여넣지 않고 전송만 누르면 됩니다.
+   예: '01012345678'  (하이픈 없이)
+   비워두면 버튼이 안 나옵니다. */
+var SMS_TO = '01080010119';
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   산출 기준  ―  여기 숫자만 고치면 화면 계산이 전부 따라갑니다.
+
+   ※ 단가·할인율은 «이 파일에 두지 않습니다».
+     이 화면은 브라우저에서 도는 자바스크립트라, 파일을 받은 사람이면
+     누구나 소스를 열어 볼 수 있습니다. 금액은 「견적 접수함」에서
+     담당자가 넣고, 고객에게는 정식 견적서로만 알립니다.
+   ══════════════════════════════════════════════════════════════ */
+var RATES = {
+  /* 변압기 1대당 시험 소요 (분). 실제 작업 기준. */
+  minPerItem: {
+    ttr:50,      // 전압비 + 위상각 + 여자전류
+    sc:30,       // 단락임피던스 (%Z)
+    wr:45, ir:30, pf:60,
+    bpf:30, bpf2:30,   // 부싱 절연역률 — 개수와 무관한 고정값
+    bct:5, knee:10,    // 이 둘은 부싱 CT 개수만큼 곱해집니다
+    sfra:60
+  },
+  oltcExtra:  { ttr:45, wr:50 },   // OLTC 있으면 탭 전수 시험이라 더 걸리는 분
+  setupMin:   90,            // 현장 준비 + 철수 (1일당)
+  moveMin:    45,            // 변압기 사이 결선 옮기는 시간 (2대째부터, 대당)
+  hoursPerDay: 8,            // 하루 실작업 시간
+  menBase:    2,             // 기본 투입 인원
+  menBigTr:    3,            // 이 대수 이상이면 인원 +1
+  menBigHours: 24            // 총 소요가 이 시간을 넘으면 인원 +1
+};
+
+/* 어느 링크로 들어왔는지만 «글자 그대로» 넘긴다.
+   그 글자가 몇 % 인지는 이 화면이 알 필요가 없다 — 접수함이 안다.
+     단골 협력사 : ...견적요청서.html?g=A
+     신규 문의   : 그냥 주소 (D)                                    */
+var GRADE = (function(){
+  var m = /[?#&]g=([A-Za-z])/.exec(location.search + location.hash);
+  return m ? m[1].toUpperCase() : 'D';
+})();
+
+/* 화면에 보이는 차례 그대로입니다. 순서를 바꾸려면 줄을 옮기세요. */
+var ITEMS = [
+  { k:'ttr',  t:'전압비 / 극성 / 위상각 / 여자전류', d:'TTR · Polarity · Phase angle · Excitation' },
+  { k:'sc',   t:'단락임피던스 (%Z)',             d:'Short circuit impedance' },
+  { k:'wr',   t:'권선저항 측정',                d:'Winding resistance' },
+  { k:'ir',   t:'절연저항 측정',                d:'Insulation resistance' },
+  { k:'pf',   t:'절연역률(Power Factor) 시험',  d:'권선 PF & CAP' },
+  { k:'bpf',  t:'부싱 절연역률 C1',             d:'Bushing PF & CAP — C1' },
+  { k:'bpf2', t:'부싱 절연역률 C2',             d:'Bushing PF & CAP — C2 · 별도 협의' },
+  { k:'bct',  t:'BCT 변류비 및 극성 시험',       d:'Ratio · Polarity · IR' },
+  /* off:true → 고를 수 없고 «별도 문의» 로만 표시됩니다 */
+  { k:'knee', t:'BCT 포화특성 (Knee point)',    d:'여자전류 곡선 · 별도 협의' },
+  { k:'sfra', t:'SFRA(주파수응답분석) 시험',     d:'권선 변형 진단' }
+];
+
+var trSeq = 0;
+function trRow(){
+  trSeq++;
+  var d = document.createElement('div');
+  d.className = 'tr';
+  d.innerHTML =
+    '<div class="hd"><span class="nm">변압기</span>' +
+    '<button type="button" class="del">삭제</button></div>' +
+    /* 꼭 필요한 넷만 먼저 보이고, 나머지는 [자세히] 안에 둔다 */
+    '<div class="grid">' +
+      '<div class="f"><label>호기 · 설비명</label><input data-k="name" placeholder="#1 주변압기, GT TR"></div>' +
+      '<div class="f"><label>대수</label><input data-k="qty" type="number" min="1" step="1" value="1"></div>' +
+      '<div class="f"><label>용량</label><input data-k="cap" placeholder="70 MVA, 4000 kVA"></div>' +
+      '<div class="f"><label>전압 (권선별)</label><input data-k="volt" placeholder="154 / 22.9 kV · 3권선이면 345 / 154 / 22.9"></div>' +
+      '<div class="f"><label>OLTC 부하시 탭절환 <span class="req">*</span></label><select data-k="oltc">' +
+        '<option value="">선택해 주세요</option><option>있음</option><option>없음</option>' +
+        '<option value="모름">모름 (명판 사진으로 확인)</option></select>' +
+        '<div class="hint" style="margin-top:6px">운전 중 전압을 맞추는 탭 장치입니다. 명판에 <b>OLTC</b> · <b>On-load</b> · 탭 번호(1~17 등)가 있으면 「있음」</div>' +
+        '<div class="oltc-hint hide">명판 사진을 함께 보내 주세요 — OLTC 가 있으면 대당 약 1.6시간이 더 걸려, 일정은 «있음» 기준으로 넉넉히 잡았습니다.</div></div>' +
+    '</div>' +
+    '<div class="grid extra">' +
+      '<div class="f"><label>부싱 CT 수량</label><input data-k="bct" placeholder="6 · 없으면 0"></div>' +
+      '<div class="f"><label>부싱 개수 (C1 대상)</label><input data-k="bush" placeholder="6"></div>' +
+      '<div class="f"><label>제조사</label><input data-k="maker" placeholder="LS, 효성"></div>' +
+      '<div class="f"><label>제조번호 S/N</label><input data-k="sn" placeholder="예) 1234567-01"></div>' +
+      '<div class="f"><label>절연 방식</label><select data-k="ins">' +
+        '<option>유입식</option><option>몰드식</option><option>건식</option><option>모름</option></select></div>' +
+      '<div class="f"><label>상(相)</label><select data-k="ph">' +
+        '<option>3상</option><option>단상</option></select></div>' +
+    '</div>' +
+    '<button type="button" class="more-tr">+ 자세히 (부싱 · 제조사 · S/N)</button>';
+  $('.del', d).onclick = function(){
+    if($$('#trs .tr').length <= 1){ flash('변압기는 최소 한 대가 필요합니다.', true); return; }
+    d.remove(); renumber(); drawCalc(); drawBudget();
+  };
+  $('.more-tr', d).onclick = function(){
+    var open = d.classList.toggle('open');
+    this.textContent = open ? '− 자세히 접기' : '+ 자세히 (부싱 · 제조사 · S/N)';
+  };
+  return d;
+}
+function renumber(){
+  $$('#trs .tr').forEach(function(el,i){ $('.nm', el).textContent = 'TR ' + String(i+1).padStart(2,'0'); });
+  $('#trCnt').textContent = $$('#trs .tr').length + ' 대';
+}
+/* 「미정 · 협의」와 날짜는 둘 중 하나만 — 켠 채 날짜를 넣으면 날짜가 버려지던 것 */
+(function(){
+  var d1 = $('#d1'), tb = $('#d1tbd');
+  if(!d1 || !tb) return;
+  d1.addEventListener('input', function(){ if(d1.value) tb.checked = false; });
+  tb.addEventListener('change', function(){ if(tb.checked){ d1.value = ''; d1.classList.remove('bad'); } });
+})();
+/* OLTC «모름» 을 고르면 안내 한 줄 */
+document.addEventListener('change', function(e){
+  var sel = e.target;
+  if(!sel.matches || !sel.matches('select[data-k="oltc"]')) return;
+  sel.classList.remove('bad');
+  var h = sel.parentNode.querySelector('.oltc-hint');
+  if(h) h.classList.toggle('hide', sel.value !== '모름');
+});
+$('#addTr').onclick = function(){
+  $('#trs').appendChild(trRow()); renumber(); drawCalc(); drawBudget();
+};
+
+$('#items').innerHTML = ITEMS.map(function(it){
+  if(it.off){
+    return '<div class="item off" data-k="' + it.k + '" title="별도 문의 항목입니다">' +
+      '<span class="box"></span>' +
+      '<span class="tx"><b>' + it.t + ' <em>별도 문의</em></b>' +
+      (it.d ? '<span>' + it.d + '</span>' : '') + '</span></div>';
+  }
+  return '<label class="item" data-k="' + it.k + '"><input type="checkbox">' +
+    '<span class="tx"><b>' + it.t + '</b>' + (it.d ? '<span>' + it.d + '</span>' : '') + '</span></label>';
+}).join('');
+$$('#items .item').forEach(function(el){
+  var cb = $('input', el);
+  if(!cb) return;
+  cb.onchange = function(){ el.classList.toggle('on', cb.checked); drawCalc(); };
+});
+/* 자주 고르는 묶음 — 기본 · 표준 · 정밀 (2026-12-19 토론). 금액은 없다.
+   본체 8종만 바꾸고 SFRA · Knee 는 손대지 않는다. 누른 뒤 손으로 더하고 빼도 된다. */
+var CORE8 = ['ttr','sc','wr','ir','pf','bpf','bpf2','bct'];
+function markQuick(){
+  var on = CORE8.filter(function(k){ var c = $('#items .item[data-k="'+k+'"] input'); return c && c.checked; }).sort().join(',');
+  $$('#quick button').forEach(function(b){ b.classList.toggle('on', b.dataset.set.split(',').sort().join(',') === on); });
+}
+$$('#quick button').forEach(function(b){
+  b.onclick = function(){
+    var want = b.dataset.set.split(',');
+    CORE8.forEach(function(k){
+      var el = $('#items .item[data-k="'+k+'"]'), cb = el && $('input', el);
+      if(!cb) return;
+      cb.checked = want.indexOf(k) >= 0; el.classList.toggle('on', cb.checked);
+    });
+    markQuick(); drawCalc();
+  };
+});
+$$('#items .item input').forEach(function(cb){ cb.addEventListener('change', markQuick); });
+/* 요청서 안에서 목적을 고르면 그 목적의 시험을 미리 체크 — 홈페이지 목적별 단추와 같은 묶음.
+   고른 뒤 손으로 더하고 빼도 된다. 「기타」 · 비움은 아무것도 바꾸지 않는다 (2026-12-20 대표) */
+var PURPOSE_SET = {
+  '정기점검': ['ttr','wr','ir','pf'],
+  '설치 · 인수 · 준공': ['ttr','sc','wr','ir','pf','bpf','bct','sfra'],   /* 포화특성(Knee) · 부싱 C2 는 빼 둔다 — 대표 2026-12-20 */
+  '사고 후 (낙뢰 · 트립 · 이설)': ['ttr','sc','wr','ir','sfra']
+};
+if($('#purpose')) $('#purpose').addEventListener('change', function(){
+  var want = PURPOSE_SET[this.value], hint = $('#purposeHint');
+  if(!want){ if(hint) hint.classList.add('hide'); return; }
+  $$('#items .item').forEach(function(el){
+    var cb = $('input', el); if(!cb) return;
+    cb.checked = want.indexOf(el.dataset.k) >= 0; el.classList.toggle('on', cb.checked);
+  });
+  if(typeof markQuick === 'function') markQuick();
+  drawCalc();
+  if(hint) hint.classList.remove('hide');
+});
+/* 홈페이지 목적별 단추에서 넘어온 목적 — ?purpose=periodic|install|fault (2026-12-20) */
+(function(){
+  var m = /[?&]purpose=([a-z]+)/i.exec(location.search); if(!m) return;
+  var v = {periodic:'정기점검', install:'설치 · 인수 · 준공', fault:'사고 후 (낙뢰 · 트립 · 이설)'}[m[1].toLowerCase()];
+  if(v && $('#purpose')) $('#purpose').value = v;
+})();
+/* 메인에서 고른 시험을 미리 체크 — ?test=ttr,sfra (모르는 값은 무시, ?g= 와 함께 와도 된다) */
+(function(){
+  var m = /[?&]test=([a-z0-9,]+)/i.exec(location.search); if(!m) return;
+  var extra = [];
+  m[1].toLowerCase().split(',').forEach(function(k){
+    var el = $('#items .item[data-k="' + k + '"]');
+    if(!el) return;
+    var cb = $('input', el);
+    if(cb){ cb.checked = true; el.classList.add('on'); }
+    else extra.push($('b', el).firstChild.textContent.trim());   /* 별도 문의 항목은 아래 칸에 적어 둔다 */
+  });
+  if(extra.length && !$('#etcItem').value) $('#etcItem').value = extra.join(', ');
+  var s4 = $('#s4'); if(s4) s4.open = true;
+})();
+
+/* 어느 칸이 바뀌든 산출을 다시 한다 (변압기 칸은 나중에 생기므로 위임) */
+['input','change'].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(!e.target.closest) return;
+    if(e.target.closest('#trs, #items, #etcItem, .wrap')){ drawCalc(); markSections(); }
+    /* 대수가 바뀌면 예산 합계 안내도 다시 쓴다 */
+    if(e.target.matches('[data-k="qty"]')) drawBudget();
+  });
+});
+
+/* ── 예산 토글 (변압기 1대당, 만원 단위) ─────────────────── */
+var BUD_STEP = 50, BUD_MAX = 5000;
+var BUD_START = 450;                  // 첫 [+] 를 눌렀을 때 앉는 값 (만원)
+var BUDGET = 0;                       // 0 = 아직 안 고름. 필수라 이대로는 못 보낸다.
+var BUD_MISS = false;                 // [보내기] 를 눌렀는데 비어 있었다
+
+function drawBudget(){
+  var out = $('#budgetOut'), empty = (BUDGET === 0), miss = empty && BUD_MISS;
+  out.classList.toggle('none', empty);
+  out.textContent = empty
+    ? '＋ 를 눌러 ' + BUD_START.toLocaleString('ko-KR') + '만원부터'
+    : '1대당 ' + BUDGET.toLocaleString('ko-KR') + ' 만원';
+  $('#bMinus').disabled = empty;               // 비어 있으면 내릴 것이 없다
+  $('#bPlus').disabled  = BUDGET >= BUD_MAX;
+  $('.stepper').classList.toggle('bad', miss);
+  $('#budgetHint').classList.toggle('bad', miss);
+
+  var hint;
+  if(miss){
+    /* 못 채웠다는 안내는 저 아래 「보내기」 절에 뜬다. 그런데 화면이 이 칸으로
+       옮겨오면 그 글이 화면 밖으로 나가서, 빨간 테두리만 보이고 이유는 안 보였다.
+       그래서 이유를 칸 바로 아래에도 적는다. */
+    hint = '＊ 예산을 정해 주세요. ＋ 를 누르면 ' + BUD_START.toLocaleString('ko-KR') +
+           '만원에서 시작해 ' + BUD_STEP + '만원씩 오릅니다.';
+  } else if(empty){
+    /* 이 칸이 산출 요약 «아래» 로 옮겨왔다 — 무엇을 보고 적으라는 것인지 먼저 말한다 */
+    hint = '정해 두신 예산이 없으면 비워 두셔도 됩니다 — 「미정 · 견적 후 협의」로 보내집니다. ' +
+           '예산이 있으시면 ＋ 를 눌러 적어 주세요(' + BUD_START.toLocaleString('ko-KR') + '만원에서 시작해 ' + BUD_STEP +
+           '만원씩). 예산에 맞춰 시험 항목을 조정해 다시 잡아드릴 수 있습니다.';
+  } else {
+    var n = 0;
+    $$('#trs .tr').forEach(function(el){
+      n += Math.max(1, parseInt($('[data-k="qty"]', el).value, 10) || 1);
+    });
+    hint = BUD_STEP + '만원씩 조절됩니다. 변압기 ' + n + '대 → 합계 ' +
+           (BUDGET * n).toLocaleString('ko-KR') + ' 만원 기준으로 봅니다.';
+    if(BUDGET <= BUD_START) hint += ' [−] 를 한 번 더 누르면 처음으로 돌아갑니다.';
+  }
+  $('#budgetHint').textContent = hint;
+}
+/* 비어 있을 때 [+] 는 50이 아니라 450 에 앉고,
+   450 에서 [−] 는 400 이 아니라 «처음(비어 있음)» 으로 돌아간다. */
+function bumpBudget(step){
+  BUD_MISS = false;               // 손을 대는 순간 경고는 내린다
+  if(BUDGET === 0){
+    if(step > 0) BUDGET = BUD_START;
+  } else {
+    var v = BUDGET + step;
+    BUDGET = (v < BUD_START) ? 0 : Math.min(BUD_MAX, v);
+  }
+  drawBudget();
+}
+
+/* ── 산출 ────────────────────────────────────────────────── */
+function estimate(d){
+  var items = d.items || [];
+  var trTotal = 0, minutes = 0, unitCount = 0, needCt = false;
+
+  d.trs.forEach(function(t, idx){
+    var qty = Math.max(1, parseInt(t.qty, 10) || 1);
+    trTotal += qty;
+    var per = 0;
+    items.forEach(function(k){
+      var m = RATES.minPerItem[k] || 0;
+      if((t.oltc === '있음' || t.oltc === '모름') && RATES.oltcExtra[k]) m += RATES.oltcExtra[k];
+      /* BCT 관련 시험은 부싱 CT 개수만큼 되풀이한다.
+         수량을 안 적었으면 시간을 셀 수 없다 — 0분으로 삼키지 말고 알린다. */
+      if(k === 'bct' || k === 'knee'){
+        var n = parseInt(String(t.bct).replace(/[^0-9]/g,''), 10);
+        if(n > 0){ m = m * n; } else { m = 0; needCt = true; }
+      }
+      per += m;
+    });
+    minutes += per * qty;
+    if(idx > 0 || qty > 1) minutes += RATES.moveMin * (qty - (idx === 0 ? 1 : 0));
+    unitCount += qty * items.length;
+  });
+
+  /* 준비·철수 90분은 «날마다» 든다. 그래서 하루에 실제로 시험할 수 있는 시간은
+     8시간이 아니라 6시간 30분(390분)이다. 이 값으로 일수를 먼저 정해야
+     일수와 총 소요가 어긋나지 않는다.
+     (예전 식은 준비시간을 하루치만 넣고 일수를 정한 뒤 일수만큼 다시 더해서,
+      5대가 넘어가면 표시된 일수 안에 총 소요가 들어가지 않았다.) */
+  var netPerDay = Math.max(60, RATES.hoursPerDay * 60 - RATES.setupMin);
+  var days = Math.max(1, Math.ceil(minutes / netPerDay));
+  minutes += RATES.setupMin * days;
+  var hours = minutes / 60;
+  /* 일수가 늘면 하루 환산은 늘 8시간 근처라, 인원은 일감 크기로 판단한다 */
+  var men = RATES.menBase +
+    ((trTotal >= RATES.menBigTr || hours >= RATES.menBigHours) ? 1 : 0);
+
+  return {
+    trTotal: trTotal, itemCount: items.length + (d.etc ? 1 : 0),
+    hours: hours, perTr: trTotal ? hours / trTotal : 0,
+    days: days, men: men, unitCount: unitCount,
+    hasEtc: !!d.etc, needCt: needCt
+  };
+}
+
+function drawCalc(){
+  var d = collect(), e = estimate(d);
+  var cells = [
+    ['변압기', e.trTotal, '대'],
+    ['시험 항목', e.itemCount, '종'],
+    ['대당 소요', e.perTr ? e.perTr.toFixed(1) : '–', 'H'],
+    ['정전 필요', e.hours ? e.hours.toFixed(1) : '–', 'H'],
+    ['작업 일수', e.days, '일'],
+    ['투입 인원', e.men, '인']
+  ];
+  $('#readout').innerHTML = cells.map(function(c){
+    return '<div><dt>' + c[0] + '</dt><dd>' + c[1] + '<u>' + c[2] + '</u></dd></div>';
+  }).join('');
+
+  /* 보낸 뒤 안내는 여기 띄우지 않는다.
+     이 칸은 화면 «가운데» 인데 보내기 버튼은 맨 아래다. 여기에 띄우면
+     정작 누른 사람 눈에는 안 보인다 — 실제로 그래서 못 봤다.
+     「아직 안 보내졌다」는 버튼 바로 아래 안내 상자(#msg)가 맡는다.
+     금액도 여기 띄우지 않는다 — 정식 견적서로만 알린다. */
+  $('#money').classList.add('hide');
+  var noItems = e.itemCount === 0;
+
+  var note = [];
+  if(noItems) note.push('시험 항목을 고르시면 소요시간이 계산됩니다.');
+  else note.push('정전 필요 시간은 결선 · 철수를 포함한 약값입니다. 현장 여건에 따라 달라집니다.' + (e.days>1 ? ' (' + e.days + '일 · 하루 약 ' + (e.hours/e.days).toFixed(1) + '시간)' : ''));
+  if(e.hasEtc) note.push('직접 적으신 항목은 소요시간에 반영되지 않았습니다.');
+  if(e.needCt) note.push('BCT 시험은 「부싱 CT 수량」을 적어야 소요시간에 들어갑니다. 지금은 빠져 있습니다.');
+  note.push('현장 도착 이후 기준이며, 이동시간은 빠져 있습니다. 실제 일정은 협의 후 확정됩니다.');
+  $('#calcNote').textContent = note.join(' ');
+  drawSendLabels();
+}
+
+function val(id){ return ($('#'+id).value || '').trim(); }
+/* 접수번호 — 처음 보내기를 누를 때 한 번 정하고, 같은 화면에서 다시 눌러도 바뀌지 않는다.
+   같은 번호로 여러 통 오면 접수 쪽에서 «한 건» 으로 묶는다. 날짜는 기기의 달력(toISOString 은 UTC). */
+var QNO = '', QSEQ = 1;            // QSEQ — 「다른 현장 하나 더」 로 같은 분에 두 건을 내도 번호가 겹치지 않게
+function qno(){
+  if(QNO) return QNO;
+  var t = new Date(), p = function(n){ return (n<10?'0':'') + n; };
+  QNO = 'Q-' + String(t.getFullYear()).slice(2) + p(t.getMonth()+1) + p(t.getDate()) +
+        '-' + p(t.getHours()) + p(t.getMinutes()) + (QSEQ > 1 ? '-' + QSEQ : '');
+  return QNO;
+}
+function collect(){
+  return {
+    v: 1,
+    no: qno(),
+    co: { name:val('coName'), per:val('coPer'), tel:val('coTel'), mail:val('coMail'),
+          date:val('reqDate'), reply:val('reply') },
+    g: GRADE,
+    /* budget = 변압기 1대당 예산 (만원). 0 이면 미정 */
+    site:{ name:val('site'), addr:val('addr'), d1:(($('#d1tbd')&&$('#d1tbd').checked)?'':val('d1')), d2:val('d2'),
+           shift:val('shift'), outage:val('outage'), purpose:val('purpose'), budget:BUDGET },
+    trs: $$('#trs .tr').map(function(el){
+      var o = {};
+      $$('[data-k]', el).forEach(function(i){ o[i.dataset.k] = (i.value||'').trim(); });
+      return o;
+    }),
+    /* 별도 문의 항목(.off)은 체크박스가 없으므로 걸러진다 */
+    items: $$('#items .item').filter(function(el){
+             var cb = $('input', el); return cb && cb.checked;
+           }).map(function(el){ return el.dataset.k; }),
+    etc: val('etcItem'),
+    memo: val('memo')
+  };
+}
+
+/* ── 연락처 하이픈 ────────────────────────────────────────
+   01080010119 → 010-8001-0119 처럼 적는 대로 끼워 넣는다.
+   서울(02)·대표번호(1588)·시외국번 자릿수를 갈라 본다.
+   +82 나 「내선」 같은 글자가 섞이면 사람이 뜻이 있어 적은 것이므로 손대지 않는다. */
+function fmtTel(v){
+  if(/[^0-9\-\s()]/.test(v)) return v;
+  var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+  if(!d) return '';
+  if(/^1[5-9]/.test(d) && d.length <= 8)          // 1588-1234 형태
+    return d.length > 4 ? d.slice(0,4) + '-' + d.slice(4) : d;
+  var a = /^02/.test(d) ? 2 : 3;                  // 지역번호 자릿수
+  /* 010 은 국번이 늘 4자리다. 이걸 못 박아야 «010-8001-0119» 에서 한 칸 지울 때
+     «010-800-1011» 로 흩어지지 않고 «010-8001-011» 로 얌전히 줄어든다. */
+  var b = /^010/.test(d) ? 4
+        : (d.length > (a === 2 ? 9 : 10)) ? 4 : 3;
+  if(d.length <= a)     return d;
+  if(d.length <= a + b) return d.slice(0,a) + '-' + d.slice(a);
+  return d.slice(0,a) + '-' + d.slice(a, a+b) + '-' + d.slice(a+b);
+}
+function bindTel(el){
+  el.addEventListener('input', function(){
+    /* 커서 앞의 «숫자 개수» 를 세어 두었다가, 다시 그 자리로 돌려놓는다.
+       그래야 가운데를 고쳐도 커서가 끝으로 튀지 않는다. */
+    var before = el.value.slice(0, el.selectionStart || 0).replace(/[^0-9]/g,'').length;
+    var out = fmtTel(el.value);
+    if(out === el.value) return;
+    el.value = out;
+    var i = 0, n = 0;
+    while(i < out.length && n < before){ if(/[0-9]/.test(out.charAt(i))) n++; i++; }
+    try{ el.setSelectionRange(i, i); }catch(e){}
+  });
+}
+bindTel($('#coTel'));
+
+var REQUIRED = [
+  ['coName','회사 · 기관명'], ['coPer','요청자 성함'], ['coTel','연락처'],
+  ['site','현장명'], ['d1','희망 시험일']
+];
+/* 보내기를 누른 뒤 — «다음 할 일» 이 적힌 안내로 데려간다.
+   안내는 버튼 바로 아래에 있다. 위쪽 산출 요약으로 끌고 가면
+   정작 읽어야 할 「붙여넣고 전송」이 화면 밖으로 나간다. */
+function markSent(){
+  var m = $('#msg');
+  if(m && !m.classList.contains('hide')) m.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function validate(){
+  var miss = [];
+  REQUIRED.forEach(function(p){
+    var el = $('#'+p[0]), ok = !!el.value.trim();
+    if(p[0]==='d1' && $('#d1tbd') && $('#d1tbd').checked) ok = true;   /* 미정 · 협의 */
+    el.classList.toggle('bad', !ok);
+    if(!ok) miss.push(p[1]);
+  });
+  var d = collect();
+  /* 예산은 <output> 이라 REQUIRED 의 value 검사에 못 태운다. 따로 본다. */
+  BUD_MISS = (BUDGET <= 0);
+  drawBudget();                   // 테두리와 이유 문구를 함께 세운다
+  /* 예산은 선택 — 비워 두면 «미정 · 견적 후 협의» 로 나간다 (2026-12-18 토론) */
+  BUD_MISS = false; drawBudget();
+  if(!d.items.length && !d.etc) miss.push('시험 항목');
+  /* OLTC 는 꼭 고르게 한다 — 처음 값 «없음» 으로 넘어와 시간이 틀어지던 것 (2026-12-19 대표 · 피대리 · 클대리) */
+  var oltcMiss = 0;
+  $$('#trs .tr select[data-k="oltc"]').forEach(function(sel){
+    var bad = !sel.value; sel.classList.toggle('bad', bad); if(bad) oltcMiss++;
+  });
+  if(oltcMiss) miss.push('OLTC 유무' + (d.trs.length > 1 ? ' (' + oltcMiss + '종)' : '') + ' — 모르시면 «모름»');
+  /* 회신을 «이메일» 로 골랐으면 이메일 주소가 있어야 한다 (2026-12-19 피대리2) */
+  var cm = $('#coMail'), needMail = (d.co.reply === '이메일') && !d.co.mail;
+  if(cm) cm.classList.toggle('bad', needMail);
+  if(needMail) miss.push('이메일 (회신 방법이 이메일)');
+  if(miss.length){
+    flash('아직 안 채워진 곳이 있습니다 — ' + miss.join(', ') +
+          (needMail ? ' (전화로 회신받으시려면 「회신 방법」을 전화로 바꾸셔도 됩니다)' : ''), true);
+    /* 덜 채운 칸이 접힌 절 안에 있으면 그 절을 펼쳐야 보인다 */
+    /* 화면 위에서부터 첫 번째 빈칸으로 — 시험 항목이 변압기보다 위에 있다 (2026-12-21 순서 바꿈) */
+    var cand = $$('input.bad, select.bad, .stepper.bad');
+    if(!d.items.length && !d.etc) cand.push($('#items'));
+    cand.sort(function(a,b){ return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    var f = cand[0];
+    if(f){
+      var sec = f.closest('details.sec');
+      if(sec) sec.open = true;
+      f.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return null;
+  }
+  return d;
+}
+
+function itemName(k){
+  for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i].k === k) return ITEMS[i].t; }
+  return k;
+}
+function summary(d){
+  var L = [];
+  L.push('■ 변압기 현장시험 견적 요청   접수번호 ' + (d.no || qno()));
+  L.push('');
+  L.push('[요청자]');
+  L.push('  회사   : ' + d.co.name);
+  L.push('  성함   : ' + d.co.per);
+  L.push('  연락처 : ' + d.co.tel + (d.co.mail ? '  /  ' + d.co.mail : ''));
+  L.push('  요청일 : ' + (d.co.date || '-') + '   회신 : ' + d.co.reply);
+  L.push('');
+  L.push('[현장]');
+  L.push('  현장명 : ' + d.site.name);
+  if(d.site.addr) L.push('  위치   : ' + d.site.addr);
+  L.push('  희망일 : ' + (d.site.d1 || '미정 · 협의') + (d.site.d2 ? ' ~ ' + d.site.d2 : ''));
+  if(d.site.purpose) L.push('  목적   : ' + d.site.purpose);
+  L.push('  시간대 : ' + d.site.shift + '   정전 : ' + d.site.outage);
+  if(d.site.budget > 0){
+    var trN = 0;
+    d.trs.forEach(function(t){ trN += Math.max(1, parseInt(t.qty,10) || 1); });
+    L.push('  예산   : 1대당 ' + d.site.budget.toLocaleString('ko-KR') + '만원' +
+           ' (' + trN + '대 → 합계 ' + (d.site.budget * trN).toLocaleString('ko-KR') + '만원)');
+  } else {
+    L.push('  예산   : 미정 · 견적 후 협의');
+  }
+  L.push('');
+  L.push('[시험 항목]');
+  d.items.forEach(function(k){ L.push('  - ' + itemName(k)); });
+  if(d.etc) L.push('  - ' + d.etc + ' (직접 입력)');
+  L.push('');
+  L.push('[변압기 ' + d.trs.length + ' 종]');
+  d.trs.forEach(function(t,i){
+    L.push('  ' + (i+1) + ') ' + (t.name || '(이름 없음)') + '   ' + (t.qty || 1) + ' 대');
+    L.push('     용량 ' + (t.cap || '-') + '   전압 ' + (t.volt || '-') + '   ' + t.ph + ' · ' + t.ins);
+    var x = [];
+    if(t.maker) x.push('제조사 ' + t.maker);
+    if(t.sn)    x.push('S/N ' + t.sn);
+    x.push('OLTC ' + t.oltc);
+    if(t.bct)   x.push('BCT ' + t.bct);
+    L.push('     ' + x.join('   '));
+  });
+  if(d.memo){
+    L.push('');
+    L.push('[참고사항]');
+    d.memo.split('\n').forEach(function(x){ L.push('  ' + x); });
+  }
+  var e = estimate(d);
+  L.push('');
+  L.push('[화면 산출값 — 참고]');
+  L.push('  변압기 ' + e.trTotal + '대 · 항목 ' + e.itemCount + '종');
+  L.push('  대당 ' + e.perTr.toFixed(1) + 'H · 총 ' + e.hours.toFixed(1) + 'H · ' +
+         e.days + '일 · ' + e.men + '인');
+  return L.join('\n');
+}
+
+/* 보내는 글 전문 — 사람이 읽는 요약 + 담당자용 암호줄.
+   암호줄이 지워지면 접수함이 내용을 못 읽으므로 반드시 안내를 붙인다. */
+function fullText(d){
+  return summary(d) +
+    '\n\n──────────' +
+    '\n※ 아래 긴 줄은 견적 담당자가 내용을 읽어들이는 데 씁니다.'
+       + '\n   화면에서는 여러 줄로 보일 수 있습니다. 중간이 잘리지 않게 전부 함께 보내주세요.'
+       + '\n   메일 본문을 통째로 복사해 보내시면 가장 확실합니다.' +
+    '\nQREQ1:' + pack(d);
+}
+
+/* 짧은 본문 — Windows PC 처럼 메일 주소 길이가 짧은 곳에서 «전송만» 으로 끝나게 (2026-12-19 대표 결정 B).
+   시험 항목은 영문 약어로 적어 길이를 아낀다(한글은 주소 안에서 9배로 부푼다).
+   자세한 내용은 맨 끝 긴 줄(QREQ1)에 다 들어 있고 접수함이 그 줄을 읽는다. */
+var ITEM_ABBR = { ttr:'TTR', sc:'%Z', wr:'WR', ir:'IR', pf:'PF', bpf:'Bushing C1', bpf2:'Bushing C2',
+                  bct:'BCT', knee:'Knee', sfra:'SFRA' };
+function shortText(d){
+  var n = 0;
+  d.trs.forEach(function(t){ n += Math.max(1, parseInt(t.qty,10) || 1); });
+  var it = d.items.map(function(k){ return ITEM_ABBR[k] || k; });
+  if(d.etc) it.push('기타');
+  return '■ 변압기 현장시험 견적 요청 ' + (d.no || qno()) +
+    '\n' + d.co.name + ' / ' + d.co.per +
+    '\n' + d.site.name + ' · ' + (d.site.d1 || '일정 협의') + (d.site.purpose ? ' · ' + d.site.purpose.split(' (')[0] : '') +
+    '\n변압기 ' + n + '대 · ' + it.join(', ') +
+    '\n(상세는 아래 줄)' +
+    '\nQREQ1:' + pack(d);
+}
+/* 짧은 본문과 함께 쓰는 짧은 제목 — 「[견적요청]」 과 접수번호는 남긴다(매시간 확인 예약이 이것으로 찾는다) */
+function mailSubjectShort(d){
+  return '[견적요청] ' + d.co.name + ' (' + (d.no || qno()) + ')';
+}
+function mailSubject(d){
+  return '[견적요청] ' + d.site.name + ' 변압기 현장시험 — ' + d.co.name + ' (' + (d.no || qno()) + ')';
+}
+/* 메일 본문은 «붙여넣기» 로 간다. 한때 암호줄만 주소에 실어 붙여넣기를 없애 봤는데,
+   그러면 고객 보낸편지함에 암호줄 하나만 남아 «내가 무엇을 보냈는지» 를 볼 수 없다.
+   사내 전달과 품의에도 그 메일을 쓰므로 읽을 수 있는 기록이 남아야 한다.
+   한글은 주소에 실으면 한 글자가 9자로 부풀어(요약 전문이면 9,000자대)
+   둘 다는 안 된다 — 기록 쪽을 택했다. */
+/* 문자(LMS)는 2,000바이트에서 잘린다. 한글은 두 바이트로 센다. */
+var SMS_MAX = 2000;
+function smsBytes(s){
+  var n = 0;
+  for(var i = 0; i < s.length; i++) n += (s.charCodeAt(i) > 127) ? 2 : 1;
+  return n;
+}
+
+/* 문자 버튼에 «누르면 무슨 일이 일어나는지» 를 미리 적어 둔다.
+   길어지면 잘리므로 미리 메일로 돌린다. */
+function drawSendLabels(){
+  var sw = $('#smsWhy'); if(!sw) return;
+  var text;
+  try{ text = fullText(collect()); }catch(e){ return; }
+  sw.textContent = (smsBytes(text) <= SMS_MAX)
+    ? '본문까지 채워져 열립니다' : '내용이 길어 메일을 권합니다';
+}
+
+function pack(d){
+  var bytes = new TextEncoder().encode(JSON.stringify(d));
+  var s = '';
+  bytes.forEach(function(b){ s += String.fromCharCode(b); });
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+var msgT = null;
+function showMsg(html, isErr, keep){
+  var m = $('#msg');
+  m.innerHTML = html;
+  m.classList.remove('hide');
+  m.classList.toggle('err', !!isErr);
+  m.classList.remove('todo');
+  clearTimeout(msgT);
+  if(!keep) msgT = setTimeout(function(){ m.classList.add('hide'); }, 8000);
+}
+function flash(text, isErr){ showMsg(esc(text), isErr); }
+/* 보내기 안내는 «아직 안 보내졌다» 로 열고, 받는 조건으로 닫는다.
+   버튼 바로 아래라 누른 사람 눈에 바로 들어온다. */
+function sendMsg(html, no){
+  /* 2026-12-19 피대리2 고객 시험 — 접수번호를 먼저 보여 주고, 그 밑에 «전송까지» 를 둔다.
+     번호를 받자마자 «아직 안 보내졌다» 가 맨 위에 오면 고객이 놀란다. */
+  showMsg((no ? '<span class="qno">접수번호 <b>' + esc(no) + '</b></span>' : '') +
+          '<b class="warn">메일(문자 · 카톡) 창에서 전송까지 누르셔야 접수가 완료됩니다</b>' +
+          html +
+          '<span class="cond2">접수되면 일정을 확인하고 검토한 뒤 정식 견적서로 회신드립니다. ' +
+          '부가세 별도 · 현장 여건(이동거리, 정전조건, 야간작업)에 따라 달라집니다. ' +
+          '적어주신 예산과 차이가 크면 시험 항목을 조정해 다시 잡아드릴 수 있으니 ' +
+          '편하게 말씀해 주세요.</span>' +
+          '<button type="button" class="go alt" id="bNext" style="margin-top:12px">같은 담당자로 다른 현장 하나 더 <em>회사 · 연락처는 그대로</em></button>',
+          false, true);
+  $('#msg').classList.add('todo');
+  var nx = $('#bNext'); if(nx) nx.onclick = nextSite;
+}
+/* 같은 담당자로 다른 현장 — 요청자 칸(01)은 두고 현장 · 변압기 · 항목 · 참고사항만 비운다.
+   접수번호는 새로 받는다(다른 현장은 다른 건). 2026-12-18 토론 — 복산 3·4호기처럼 두 번 쓰던 일 */
+function nextSite(){
+  ['site','addr','d1','d2','etcItem','memo'].forEach(function(id){ var e = $('#'+id); if(e){ e.value = ''; e.classList.remove('bad'); } });
+  var tb = $('#d1tbd'); if(tb) tb.checked = false;
+  $('#trs').innerHTML = ''; $('#trs').appendChild(trRow()); renumber();
+  $$('#items .item').forEach(function(el){ var cb = $('input', el); if(cb){ cb.checked = false; el.classList.remove('on'); } });
+  BUDGET = 0; BUD_MISS = false; drawBudget(); drawCalc();
+  QNO = ''; QSEQ++;
+  var o = $('#out'), ob = $('#outbar'); if(o){ o.value = ''; o.classList.add('hide'); } if(ob) ob.classList.add('hide');
+  var m = $('#msg'); if(m){ m.innerHTML = ''; m.classList.add('hide'); m.classList.remove('todo','err'); }
+  var s2 = $('#site'); var sec = s2 && s2.closest('details.sec'); if(sec) sec.open = true;
+  if(s2){ s2.scrollIntoView({behavior:'smooth', block:'center'}); s2.focus({preventScroll:true}); }
+}
+function showOut(text){
+  var o = $('#out');
+  o.value = text; o.classList.remove('hide');
+  var ob = $('#outbar'); if(ob) ob.classList.remove('hide');
+  o.focus(); o.select();
+  /* 고르고 나면 칸이 «끝» 으로 내려가 암호줄만 보인다 — 읽을 수 있는 요약이
+     먼저 보이도록 맨 위로 되돌린다. 고른 것은 그대로다. */
+  o.scrollTop = 0;
+}
+/* 복사를 «그 자리에서» 끝내 둔다.
+   navigator.clipboard 는 약속(Promise)이라, 바로 다음 줄에서 메일·문자 앱으로
+   넘어가면 복사가 끝나기 전에 페이지가 멈추는 일이 있다(아이폰에서 난다).
+   그러면 창은 열렸는데 붙여넣을 것이 없다. execCommand 는 동기라 그 자리에서 끝난다. */
+function copyNow(text){
+  showOut(text);                                   // 칸에 담고 선택해 둔다
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  if(navigator.clipboard && window.isSecureContext){
+    /* 약속이 깨져도 조용히 넘긴다 — 위에서 이미 동기로 복사해 두었다.
+       .then 을 안 달면 «처리되지 않은 거절» 이 콘솔에 쌓인다. */
+    try{ navigator.clipboard.writeText(text).then(null, function(){}); }catch(e){}
+  }
+  return ok;
+}
+function selectOut(text){
+  showOut(text);
+  try{ document.execCommand('copy'); }catch(e){}
+}
+
+function copy(text, okMsg){
+  function fallback(){
+    showOut(text);
+    try{
+      document.execCommand('copy');
+      flash(okMsg + ' (복사되었습니다)');
+    }catch(e){
+      flash('아래 칸의 내용을 길게 눌러 직접 복사해 주세요.', true);
+    }
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){
+      flash(okMsg + ' (복사되었습니다)');
+      showOut(text);
+    }, fallback);
+  } else fallback();
+}
+
+/* 카카오톡 — 내용을 복사한 뒤 채널 채팅방을 열어준다.
+   자동 발송이 아니므로, 붙여넣어 보내야 한다는 안내를 반드시 남긴다. */
+/* 문자 — 본문이 채워진 채로 문자 앱이 열린다. 붙여넣기가 필요 없다.
+   iOS 와 안드로이드가 구분자를 달리 쓰므로 '?&' 를 넣어 양쪽에서 먹게 한다. */
+if(SMS_TO){
+  var sms = $('#bSms');
+  sms.classList.remove('hide');
+  sms.onclick = function(ev){
+    var d = validate();
+    if(!d){ ev.preventDefault(); return; }
+    var text = fullText(d);
+    /* 길면 문자 앱이 말없이 잘라 보낸다. 잘린 암호줄은 접수함이 못 읽는데
+       고객 화면에는 «보냈다» 고 남는다 — 그래서 아예 막고 메일로 돌린다. */
+    if(smsBytes(text) > SMS_MAX){
+      ev.preventDefault();
+      copyNow(text);
+      showMsg('내용이 길어(약 ' + smsBytes(text).toLocaleString('ko-KR') + ' 바이트) ' +
+              '문자로 보내면 <b>중간이 잘립니다</b>. 잘리면 저희가 내용을 읽지 못합니다.' +
+              '<br><br>위의 <b>메일</b> 버튼을 눌러 붙여넣어 보내주시거나, ' +
+              '방금 복사된 내용을 카카오톡에 붙여넣어 보내주세요.', true, true);
+      markSent();
+      return;
+    }
+    sms.href = 'sms:' + SMS_TO + '?&body=' + encodeURIComponent(text);
+    copyNow(text);          // 문자 앱이 안 열리는 PC 대비
+    sendMsg('<ol class="steps"><li>문자 앱이 <b>내용이 채워진 채로</b> 열립니다. <b>전송</b>만 누르시면 됩니다.</li>' +
+            '<li>열리지 않으면 아래 <b>[전체 복사]</b> 를 눌러 <b>' + esc(MAIL_TO) + '</b> 로 보내 주세요.</li></ol>' +
+            '<b class="done">보낸 문자에 남아 있으면 보내진 것입니다.</b>', d.no);
+    markSent();
+  };
+}
+
+if(KAKAO_CHAT){
+  var kko = $('#bKko');
+  kko.href = KAKAO_CHAT;                 // 진짜 링크 — 새 창 차단에 걸리지 않는다
+  kko.classList.remove('hide');
+  kko.onclick = function(ev){
+    var d = validate();
+    if(!d){ ev.preventDefault(); return; }   // 덜 채웠으면 채팅방을 열지 않는다
+    var text = fullText(d);
+    copyNow(text);
+    /* 채팅방이 안 열리는 환경(팝업 차단, 카카오 미설치, 1:1 채팅 꺼짐)이 있으므로
+       직접 누를 수 있는 링크와 대체 수단을 함께 남긴다. */
+    sendMsg('<ol class="steps">' +
+      '<li>내용이 <b>복사</b>되었습니다. 카카오톡 채팅방에 <b>붙여넣고 전송</b>해 주세요. 끝의 긴 줄은 지우지 말아 주세요.</li>' +
+      '<li>채팅방이 열리지 않았다면 &rarr; ' +
+      '<a href="' + esc(KAKAO_CHAT) + '" target="_blank" rel="noopener"><b>미래전력연구소 채널 열기</b></a></li>' +
+      '<li>그래도 안 되면 아래 <b>[전체 복사]</b> 를 눌러 <b>' + esc(MAIL_TO) + '</b> 로 보내 주세요.</li></ol>' +
+      '<b class="done">채팅방에 올라가 있으면 보내진 것입니다.</b>', d.no);
+    markSent();
+  };
+}
+
+/* 메일 — 내용을 복사해 두고 «제목만 채운» 메일 창을 연다.
+   붙여넣어야 보내진다. 그 대신 보낸편지함에 읽을 수 있는 기록이 그대로 남는다. */
+/* 메일 주소(mailto)에 본문을 얼마나 실을 수 있는가 — 휴대폰 · Mac 메일은 길어도 받고,
+   Windows(Outlook 등)는 약 2,000자에서 자른다. 단추 아래 작은 글씨도 여기에 맞춘다. */
+var MAIL_MAX = (/Android|iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)) ? 60000 : 1900;
+(function(){
+  var w = $('#mailWhy');
+  /* PC 도 짧은 본문이 들어가므로 같은 안내. 아주 긴 요청만 예외로 복사로 넘어간다 */
+})();
+$('#bMail').onclick = function(){
+  var btn = this;
+  if(btn.dataset.lock) return;                     // 연타 방지 — 5초 동안 다시 안 열린다
+  var d = validate(); if(!d) return;
+  btn.dataset.lock = '1'; btn.setAttribute('aria-disabled','true'); btn.style.opacity = '.55';
+  setTimeout(function(){ delete btn.dataset.lock; btn.removeAttribute('aria-disabled'); btn.style.opacity = ''; }, 5000);
+  var text = fullText(d);
+  copyNow(text);                                   // 동기로 먼저 끝내 둔다 — 메일 앱이 본문을 잘라도 붙여넣을 수 있게
+  /* 2026-12-19 대표 결정 — 버튼 하나에 두 단계(복사 → 붙여넣기)가 헷갈린다.
+     본문까지 채운 메일 창을 연다. 다만 메일 앱이 받는 주소 길이에 한계가 있어
+     (PC 의 Outlook 등은 약 2,000자에서 자른다) 길면 예전처럼 «복사 + 제목만» 으로 연다.
+     한글은 주소 안에서 한 글자가 9자가 되므로 PC 에서는 대개 길이를 넘는다. */
+  var full = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d)) +
+             '&body=' + encodeURIComponent(text);
+  var fits = full.length <= MAIL_MAX, short = false;
+  if(!fits){                                       // PC — 짧은 본문으로 다시 맞춰 본다
+    var sh = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubjectShort(d)) +
+             '&body=' + encodeURIComponent(shortText(d));
+    if(sh.length <= MAIL_MAX){ full = sh; fits = true; short = true; }
+  }
+  location.href = fits ? full
+                       : 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(mailSubject(d));
+  /* 용량이나 전압을 비운 변압기가 있으면 명판 사진을 한 번 더 부탁한다 (2026-12-18 토론 — 빈칸으로 온 건) */
+  var noSpec = d.trs.some(function(t){ return !t.cap || !t.volt; });
+  var oltcUnk = d.trs.some(function(t){ return t.oltc === '모름'; });
+  sendMsg('<ol class="steps">' +
+          '<li>' + (fits ? '열린 메일 창에서 <b>전송</b>을 눌러 주세요.' +
+                           (short ? ' PC 메일에는 요약만 실립니다 — 상세는 끝의 긴 줄에 들어 있습니다.' : '') +
+                           ' 본문이 비어 있으면 붙여넣기만 하세요(복사해 두었습니다).'
+                         : '열린 메일 창에 <b>붙여넣고 전송</b>해 주세요(내용이 길어 복사해 두었습니다).') +
+          ' 끝의 긴 줄은 지우지 말아 주세요.</li>' +
+          '<li>' + (noSpec ? '<b>용량 · 전압을 비운 변압기가 있습니다 — 명판 사진을 꼭 첨부해 주세요.</b>'
+                 : oltcUnk ? '<b>OLTC 를 «모름» 으로 고르셨습니다 — 명판 사진을 꼭 첨부해 주세요.</b>'
+                           : '도면 · 명판 사진이 있으면 함께 첨부해 주세요.') + '</li>' +
+          '<li>메일 창이 열리지 않았다면 아래 <b>[전체 복사]</b> 를 눌러 <b>' + esc(MAIL_TO) + '</b> 로 보내 주세요.</li>' +
+          '</ol>' +
+          /* 이 화면은 «보냈는지» 를 알 수 없다. 고객이 스스로 확인할 수 있는
+             자리를 알려주는 것이 유일하게 정직한 마무리다.
+             «도착했다» 가 아니라 «나갔다» 로 적는다 — 보낸편지함에 있다는 것은
+             고객 쪽을 떠났다는 뜻이지 우리 함에 들어왔다는 보장은 아니다. */
+          '<b class="done">보낸편지함에 들어 있으면 보내진 것입니다.</b>', d.no);
+  markSent();
+};
+
+/* 아래 칸 바로 위 [전체 복사] — PC 웹메일 고객이 위로 올라가지 않아도 되게 (2026-12-19 피대리2) */
+$('#bOutCopy').onclick = function(){
+  var o = $('#out'); if(!o.value) return;
+  o.focus(); o.select(); o.scrollTop = 0;
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  if(navigator.clipboard && window.isSecureContext){
+    try{ navigator.clipboard.writeText(o.value).then(null, function(){}); }catch(e){}
+  }
+  var b = this, t = b.textContent;
+  b.textContent = '복사되었습니다 — 메일에 붙여넣으세요';
+  setTimeout(function(){ b.textContent = t; }, 2500);
+};
+$('#bCopy').onclick = function(){
+  var d = validate(); if(!d) return;
+  copy(fullText(d), '이제 카카오톡이나 문자를 열고 붙여넣어 전송까지 해 주세요. 끝의 긴 줄도 함께 보내주셔야 합니다.');
+  markSent();
+};
+
+
+function unpack(s){
+  var b = s.replace(/-/g,'+').replace(/_/g,'/');
+  while(b.length % 4) b += '=';
+  var bin = atob(b), arr = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(arr));
+}
+function restore(d){
+  ['coName','coPer','coTel','coMail','reqDate','reply'].forEach(function(id,i){
+    $('#'+id).value = [d.co.name,d.co.per,d.co.tel,d.co.mail,d.co.date,d.co.reply][i] || '';
+  });
+  $('#coTel').value = fmtTel($('#coTel').value);   // 예전 요청은 하이픈이 없을 수 있다
+  ['site','addr','d1','d2','shift','outage','purpose'].forEach(function(id,i){
+    $('#'+id).value = [d.site.name,d.site.addr,d.site.d1,d.site.d2,
+                       d.site.shift,d.site.outage,d.site.purpose][i] || '';
+  });
+  /* 예전 판은 예산을 글자로 담았으므로 숫자만 살려낸다 */
+  BUDGET = typeof d.site.budget === 'number'
+    ? d.site.budget
+    : (parseInt(String(d.site.budget||'').replace(/[^0-9]/g,''), 10) || 0);
+  BUDGET = Math.round(BUDGET / BUD_STEP) * BUD_STEP;
+  if(BUDGET > 0) BUDGET = Math.min(BUD_MAX, Math.max(BUD_START, BUDGET));
+  $('#trs').innerHTML = '';
+  (d.trs||[]).forEach(function(t){
+    var el = trRow();
+    $$('[data-k]', el).forEach(function(i){ if(t[i.dataset.k] != null) i.value = t[i.dataset.k]; });
+    /* 부수 항목에 값이 있으면 [자세히] 를 펼쳐 보이게 한다 */
+    var hasExtra = ['bct','bush','maker','sn'].some(function(k){ return t[k]; });
+    if(hasExtra){
+      el.classList.add('open');
+      $('.more-tr', el).textContent = '− 자세히 접기';
+    }
+    $('#trs').appendChild(el);
+  });
+  if(!$$('#trs .tr').length) $('#trs').appendChild(trRow());
+  renumber();
+  $$('#items .item').forEach(function(el){
+    var cb = $('input', el);
+    if(!cb) return;
+    var on = (d.items||[]).indexOf(el.dataset.k) >= 0;
+    cb.checked = on; el.classList.toggle('on', on);
+  });
+  $('#etcItem').value = d.etc || '';
+  $('#memo').value = d.memo || '';
+  drawBudget();
+  drawCalc();
+  markSections();
+}
+
+/* ── 절 접기 ─────────────────────────────────────────────── */
+/* 좁은 화면은 첫 절만 펼쳐 시작한다. 넓은 화면은 전부 펼친다. */
+var NARROW = window.matchMedia('(max-width:640px)');
+function layoutSections(){
+  var narrow = NARROW.matches;
+  ['s1','s2','s3','s4','s5'].forEach(function(id,i){
+    $('#'+id).open = narrow ? (i === 0) : true;
+  });
+}
+layoutSections();
+if(NARROW.addEventListener) NARROW.addEventListener('change', layoutSections);
+
+/* 절마다 다 채웠는지 표시하고, 좁은 화면에서는 다음 절을 자동으로 펼친다 */
+var SEC_NEED = {
+  s1: function(){ return val('coName') && val('coPer') && val('coTel'); },
+  s2: function(){ return val('site') && (val('d1') || ($('#d1tbd') && $('#d1tbd').checked)); },
+  /* 칸이 있는 것만으로는 안 되고, 실제로 뭔가 적혀 있어야 한다 */
+  s3: function(){
+    return $$('#trs .tr').some(function(el){
+      return ['name','cap','volt'].some(function(k){
+        var i = $('[data-k="'+k+'"]', el);
+        return i && i.value.trim();
+      });
+    });
+  },
+  s4: function(){ return collect().items.length > 0 || val('etcItem'); }
+};
+var advanced = {};
+function markSections(){
+  Object.keys(SEC_NEED).forEach(function(id){
+    var el = $('#'+id), done = !!SEC_NEED[id]();
+    var sum = $('summary', el), chip = $('.ok', sum);
+    if(done && !chip){
+      chip = document.createElement('span');
+      chip.className = 'ok';
+      chip.textContent = '✓ 입력됨';
+      var note = $('.note', sum);
+      if(note) sum.insertBefore(chip, note); else sum.appendChild(chip);
+    } else if(!done && chip){ chip.remove(); }
+
+    /* 한 절을 다 채우면 다음 절을 한 번 열어준다 (되돌려 접어도 다시 열지 않음) */
+    if(done && NARROW.matches && !advanced[id]){
+      advanced[id] = true;
+      var order = ['s1','s2','s3','s4','s5'];
+      var next = order[order.indexOf(id) + 1];
+      if(next) $('#'+next).open = true;
+    }
+  });
+}
+
+
+/* ── 밝기 단추 ────────────────────────────────────────────────
+   고른 값은 홈페이지와 같은 열쇠에 적는다. 직접 고른 적이 없으면
+   기기 설정이 바뀌는 것을 그대로 따라간다. */
+(function(){
+  var KEY = 'mrt-theme', root = document.documentElement, btn = $('#themetoggle');
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme:dark)') : null;
+  function stored(){ try{ var s = localStorage.getItem(KEY); return (s==='light'||s==='dark') ? s : null; }catch(e){ return null; } }
+  function apply(mode){
+    root.setAttribute('data-theme', mode);
+    var dark = mode === 'dark';
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if(mt) mt.content = dark ? '#14161a' : '#eff0f2';
+    if(btn){
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      var lab = dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환';
+      btn.setAttribute('aria-label', lab); btn.setAttribute('title', lab);
+    }
+  }
+  apply(root.getAttribute('data-theme') || 'light');
+  if(btn) btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+    apply(next);
+  });
+  if(mq){
+    var onSys = function(e){ if(!stored()) apply(e.matches ? 'dark' : 'light'); };
+    if(mq.addEventListener) mq.addEventListener('change', onSys);
+    else if(mq.addListener) mq.addListener(onSys);
+  }
+})();
+
+$('#bMinus').onclick = function(){ bumpBudget(-BUD_STEP); };
+$('#bPlus').onclick  = function(){ bumpBudget( BUD_STEP); };
+
+$('#trs').appendChild(trRow());
+renumber();
+/* 오늘 날짜. 예전 식은 UTC 를 읽어서, 한국(UTC+9)에서는 자정부터 아침 9시까지
+   어제 날짜가 찍혔다. 요청서를 쓰는 시간대가 대개 아침이라 그대로 두면 안 된다.
+   기기의 달력 날짜를 그대로 읽는다. */
+function today(){
+  var t = new Date(), p = function(n){ return String(n).padStart(2,'0'); };
+  return t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate());
+}
+$('#reqDate').value = today();
+drawBudget();
+drawCalc();
+markSections();
+
+var m = /[#&]q=([^&]+)/.exec(location.hash);
+if(m){
+  try{ restore(unpack(m[1])); flash('보내주신 요청 내용을 불러왔습니다.'); }
+  catch(e){ flash('링크를 읽지 못했습니다. 새로 작성해 주세요.', true); }
+}
+})();
+</script>
+
+</body>
+</html>

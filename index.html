@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>변압기 현장시험 · SFRA · 절연역률 · 정밀진단 업체 — 미래전력연구소</title>
+<meta name="description" content="변압기 현장시험·진단 전문 업체. 22 ~ 765 kV 변압기 전압비·권선저항·절연역률·BCT 등 9개 종목과 SFRA 주파수 응답 비교를 교정된 장비로 측정하고 성적서로 드립니다.">
+<link rel="canonical" href="https://mrpower.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="미래전력연구소">
+<meta property="og:title" content="변압기 현장시험 · 진단 — 미래전력연구소">
+<meta property="og:description" content="22 ~ 765 kV 변압기 9개 종목 + SFRA. 교정 장비로 현장에서 측정하고 성적서로 드립니다.">
+<meta property="og:url" content="https://mrpower.kr/">
+<meta property="og:image" content="https://mrpower.kr/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preload" href="/assets/fonts/Pretendard-Regular.site.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "미래전력연구소", "alternateName": "MIRAE POWER LAB", "url": "https://mrpower.kr/", "logo": "https://mrpower.kr/mpl-logo.png", "telephone": "+82-10-8001-0119", "email": "info@mrpower.kr", "taxID": "401-15-83004", "areaServed": "KR", "description": "변압기 현장시험·진단 전문 업체"}</script>
+<link rel="icon" href="mpl-favicon.svg" type="image/svg+xml">
+<script>
+(function(){try{
+  var s=localStorage.getItem("mrt-theme");
+  var d=(s==="light"||s==="dark")?s
+        :(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",d);
+}catch(e){}})();
+</script>
+<style>
+  @font-face{font-family:"Pretendard";font-weight:400;font-style:normal;font-display:swap;
+    src:url("/assets/fonts/Pretendard-Regular.site.woff2") format("woff2");}
+  @font-face{font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;
+    src:url("/assets/fonts/Pretendard-Bold.site.woff2") format("woff2");}
+  /* ══ 테마 토큰 ══
+     라이트가 기준값. 다크는 아래 두 블록에서만 덮어쓴다.
+     본문 규칙은 반드시 var()만 참조할 것 — 고정 헥사를 다시 넣으면
+     한쪽 테마만 어긋난다. */
+  :root{
+    color-scheme:light;
+    /* mrpower tokens v1 — 6쪽+404 공통 (2026-12-17 디자인 합의) */
+    --r:3px; --bw:1px; --lh-body:1.7;
+    --acc:#0F6E56; --acc-hover:#0B5844; --cu:#B4761B;
+    --paper:#F6F8F7;      /* 종이 */
+    --paper-2:#F1F4F2;
+    --ink:#14201E;        /* 거의 검은 녹 */
+    --ink-2:#3D544D;
+    --ink-3:#526B63;
+    --rule:#D5DDD9;
+    --trace:#0F6E56;      /* 기준 트레이스 */
+    --trace-2:#B4761B;    /* 대상 트레이스 · 주의 */
+    --mint:#7FD8C0;
+
+    /* 면 · 선 */
+    --header-bg:rgba(246,248,247,.92);
+    --surface:#FFFFFF;       /* 카드 바탕 */
+    --surface-2:#F6F8F7;     /* 카드 hover */
+    --panel:#F1F4F2;         /* 펼친 패널 · 보조 면 */
+    --grid:#D5DDD9;          /* 종목 격자선 */
+    --hair:#D5DDD9;          /* 패널 안쪽 실선 */
+    --muted:#526B63;
+    --panel-muted:#526B63;
+    --thead-rule:#14201E;
+    --out-rule:#14201E;
+
+    /* 강조 버튼 · CTA */
+    --accent-bg:#0F6E56;
+    --accent-bg-hover:#0B5844;
+    --accent-fg:#FFFFFF;
+
+    /* 판정 배지 */
+    --vd-bg:rgba(15,110,86,.13);
+    --vd-check-bg:rgba(180,118,27,.15);
+    --vd-ref-bg:rgba(61,84,77,.12);
+
+    /* 로고 */
+    --logo-bg:#14201E;
+    --logo-trace:#7FD8C0;
+    --logo-outline:transparent;
+
+    /* 글자 굵기 · 자간 */
+    --hw:700;
+    --h1-ls:-.035em;
+    --h2-ls:-.03em;
+    --h3-ls:-.02em;
+    --h3-w:700;
+
+    /* 여백 4단계 */
+    --sp-1:8px;--sp-2:16px;--sp-3:32px;--sp-section:80px;
+
+    /* 캔버스 대역 음영 */
+    --band-a1:.022;
+    --band-a2:.042;
+  }
+  /* JS 가 꺼져 있어도 OS 설정을 따르도록 */
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0E1519;      /* 계측기 화면 바탕 */
+    --paper-2:#141E23;
+    --ink:#E6EFEC;
+    --ink-2:#A9BDB6;
+    --ink-3:#75908A;
+    --rule:#24333A;
+    --trace:#5FD0AE;
+    --trace-2:#E8A33D;
+    --mint:#7FD8C0;
+
+    --header-bg:rgba(14,21,25,.92);
+    --surface:#182429;
+    --surface-2:#1E2C33;
+    --panel:#101A1F;
+    --grid:#354951;
+    --hair:#2C3D45;
+    --muted:#87A29B;
+    --panel-muted:#93AEA6;
+    --thead-rule:#75908A;
+    --out-rule:#5FD0AE;
+
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --cu:#E8A33D;
+    --accent-bg:#5FD0AE;
+    --accent-bg-hover:#7FE0C0;
+    --accent-fg:#0B1416;
+
+    --vd-bg:rgba(95,208,174,.14);
+    --vd-check-bg:rgba(232,163,61,.16);
+    --vd-ref-bg:rgba(169,189,182,.12);
+
+    --logo-bg:#0B1416;
+    --logo-trace:#5FD0AE;
+    --logo-outline:#24333A;
+
+    --hw:600;                /* 밝은 글자는 두꺼워 보여 한 단계 낮춤 */
+    --h1-ls:-.03em;
+    --h2-ls:-.025em;
+    --h3-ls:-.015em;
+    --h3-w:600;
+
+    --band-a1:.030;          /* 캔버스 대역 음영 */
+    --band-a2:.055;
+    }
+  }
+  /* 방문자가 직접 고른 값이 항상 이긴다 */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0E1519;      /* 계측기 화면 바탕 */
+    --paper-2:#141E23;
+    --ink:#E6EFEC;
+    --ink-2:#A9BDB6;
+    --ink-3:#75908A;
+    --rule:#24333A;
+    --trace:#5FD0AE;
+    --trace-2:#E8A33D;
+    --mint:#7FD8C0;
+
+    --header-bg:rgba(14,21,25,.92);
+    --surface:#182429;
+    --surface-2:#1E2C33;
+    --panel:#101A1F;
+    --grid:#354951;
+    --hair:#2C3D45;
+    --muted:#87A29B;
+    --panel-muted:#93AEA6;
+    --thead-rule:#75908A;
+    --out-rule:#5FD0AE;
+
+    --acc:#5FD0AE; --acc-hover:#7FE0C0; --cu:#E8A33D;
+    --accent-bg:#5FD0AE;
+    --accent-bg-hover:#7FE0C0;
+    --accent-fg:#0B1416;
+
+    --vd-bg:rgba(95,208,174,.14);
+    --vd-check-bg:rgba(232,163,61,.16);
+    --vd-ref-bg:rgba(169,189,182,.12);
+
+    --logo-bg:#0B1416;
+    --logo-trace:#5FD0AE;
+    --logo-outline:#24333A;
+
+    --hw:600;                /* 밝은 글자는 두꺼워 보여 한 단계 낮춤 */
+    --h1-ls:-.03em;
+    --h2-ls:-.025em;
+    --h3-ls:-.015em;
+    --h3-w:600;
+
+    --band-a1:.030;          /* 캔버스 대역 음영 */
+    --band-a2:.055;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  /* 머리글이 화면에 붙어 있으므로, 메뉴를 눌러 간 절은 그 높이만큼 띄워 세운다.
+     안 그러면 절 제목이 머리글 밑에 깔려 안 보인다. */
+  main[id],section[id]{scroll-margin-top:82px;}
+  @media (max-width:760px){main[id],section[id]{scroll-margin-top:112px;}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-feature-settings:"tnum" 1;
+    font-size:16px;line-height:var(--lh-body);-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;   /* 한글은 어절 단위로만 줄바꿈 — 「드/립니다」 같은 낱말 쪼개짐 방지 */
+  }
+  .mono{font-family:Consolas,"D2Coding","SF Mono",Menlo,monospace;}
+  table,.pv,.mono,.trust{font-variant-numeric:tabular-nums;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
+
+  /* ── 머리 ── */
+  header{position:sticky;top:0;z-index:20;background:var(--header-bg);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px;}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+  .brand svg{width:34px;height:34px;display:block;
+    outline:1px solid var(--logo-outline);outline-offset:0;border-radius:50%;}
+  .brand svg .lb{fill:var(--logo-bg);}
+  .brand svg .lt{stroke:var(--logo-trace);}
+  .brand b{font-size:17px;font-weight:700;letter-spacing:-.4px;}
+  .navright{display:flex;align-items:center;gap:22px;}
+  .navlinks{display:flex;gap:26px;font-size:13.5px;}
+  /* 테마 토글 — 누르면 바뀌는 쪽 아이콘을 보여준다 */
+  .tgl{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;cursor:pointer;border:1px solid var(--rule);color:var(--ink-2);}
+  .tgl:hover{border-color:var(--trace);color:var(--trace);}
+  .tgl:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
+  .tgl svg{width:17px;height:17px;display:block;}
+  .tgl .sun{display:none;}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .tgl .sun{display:block;}
+    :root:not([data-theme="light"]) .tgl .moon{display:none;}
+  }
+  :root[data-theme="dark"] .tgl .sun{display:block;}
+  :root[data-theme="dark"] .tgl .moon{display:none;}
+  .navlinks a{text-decoration:none;color:var(--ink-2);padding:4px 0;border-bottom:1px solid transparent;}
+  .navlinks a:hover{color:var(--ink);border-bottom-color:var(--trace);}
+  /* 다섯 중 「시험 문의」만 «할 일» 이다. 나머지 넷은 읽을거리.
+     굵기와 색을 함께 주어 한눈에 갈라 보이게 한다.
+     이 줄이 :hover 보다 «뒤에» 있어야 손을 올려도 색이 안 풀린다
+     (밑줄은 위 규칙이 그대로 그어 준다). */
+  .navlinks a[href="#contact"]{font-weight:700;color:var(--trace);}
+  @media (max-width:760px){
+    /* 휴대폰에서도 메뉴를 감추지 않는다. 감추면 절로 건너뛸 길이 없어
+       고객이 문의까지 내려가다 지친다. 머리글이 두 줄이 되고,
+       메뉴는 아랫줄을 가득 쓴다. 햄버거를 쓰지 않는 것은 —
+       항목이 다섯이라 한 줄에 들어가고, 한 번 더 누르게 할 이유가 없어서다. */
+    .nav{flex-wrap:wrap;height:auto;gap:0 14px;}
+    /* 메뉴는 .navright 안에 들어 있어 그대로는 아랫줄로 못 내려간다.
+       display:contents 로 껍데기를 지워 메뉴와 밝기 단추를 .nav 의 직접 자식으로 만든다.
+       그래야 윗줄에 회사 이름과 밝기 단추, 아랫줄에 메뉴가 놓인다. */
+    .navright{display:contents;}
+    .brand{padding:11px 0 5px;}
+    .brand svg{width:28px;height:28px;}
+    .brand b{font-size:15.5px;}
+    .tgl{order:2;}
+    .navlinks{
+      order:3;width:100%;gap:0;justify-content:space-between;
+      font-size:12.5px;letter-spacing:-.02em;
+      padding-bottom:7px;
+      overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .navlinks::-webkit-scrollbar{display:none;}
+    .navlinks a{white-space:nowrap;padding:5px 0;}
+    .cmpbar{font-size:11px;}
+    .eyebrow .lat{display:none;}
+    }
+
+  /* ── 히어로 ── */
+  .hero.wrap{padding:76px 28px 0;position:relative;overflow:hidden;}
+  .eyebrow{font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);}
+  .eyebrow .lat{letter-spacing:.28em;text-transform:uppercase;}
+  h1{margin:20px 0 0;font-size:clamp(34px,5.4vw,60px);line-height:1.16;
+    letter-spacing:var(--h1-ls);font-weight:var(--hw);}
+  h1 em{font-style:normal;color:var(--trace);}
+  .lede{margin:22px 0 0;max-width:47ch;font-size:clamp(16px,1.6vw,18.5px);color:var(--ink-2);text-wrap:pretty;}
+  .heroplot{margin:52px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:20px 0 16px;position:relative;}
+  .heroplot canvas{width:100%;height:auto;display:block;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  /* ── 구획 ── */
+  section.wrap{padding:var(--sp-section) 28px;border-bottom:1px solid var(--rule);}
+  .shead{display:flex;align-items:baseline;gap:18px;margin-bottom:38px;flex-wrap:wrap;}
+  .shead h2{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:var(--h2-ls);font-weight:var(--hw);}
+  .shead p{margin:0;color:var(--ink-3);font-size:13px;letter-spacing:.01em;}
+
+  /* 시험 종목 */
+  .items{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grid);
+    border:1px solid var(--grid);}
+  .item{background:var(--surface);display:flex;flex-direction:column;}
+  .item>button{all:unset;display:block;cursor:pointer;padding:24px 22px 20px;box-sizing:border-box;}
+  .item>button:focus-visible{outline:2px solid var(--trace);outline-offset:-3px;}
+  .item>button:hover{background:var(--surface-2);}
+  .item .tick{float:right;font-size:11px;color:var(--muted);letter-spacing:.08em;}
+  .item[data-open="1"] .tick{color:var(--trace);}
+  .panel{border-top:1px solid var(--grid);padding:16px 22px 20px;background:var(--panel);}
+  .panel .pv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;
+    font-family:Consolas,"D2Coding",monospace;padding:4px 0;}
+  .panel .pv b{font-weight:400;color:var(--panel-muted);}
+  .panel .hl{font-size:15px;font-weight:700;margin:0 0 10px;}
+  .panel .vd{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;margin-left:8px;
+    background:var(--vd-bg);color:var(--trace);vertical-align:2px;}
+  .panel .vd.check{background:var(--vd-check-bg);color:var(--trace-2);}
+  .panel .vd.ref{background:var(--vd-ref-bg);color:var(--ink-2);}
+  .panel .cr{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--hair);
+    font-size:11.5px;color:var(--muted);line-height:1.65;}
+  .item h3{margin:0;font-size:17.5px;letter-spacing:var(--h3-ls);font-weight:var(--h3-w);}
+  .item .en{margin:3px 0 12px;font-size:11px;color:var(--muted);letter-spacing:.2em;}
+  .item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7;}
+  .item .std{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);
+    font-size:11.5px;color:var(--muted);letter-spacing:.03em;}
+  @media (max-width:900px){.items{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.items{grid-template-columns:1fr;}}
+
+  /* SFRA 강조 */
+  .split{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:start;}
+  @media (max-width:900px){.split{grid-template-columns:1fr;gap:34px;}}
+  .split p{color:var(--ink-2);}
+  .bands{border:1px solid var(--rule);align-self:start;}
+  .bands div{display:flex;justify-content:space-between;padding:11px 16px;font-size:13px;
+    border-bottom:1px solid var(--rule);}
+  .bands div:last-child{border-bottom:0;}
+  .bands span:first-child{color:var(--ink-2);}
+  .bands span:last-child{color:var(--ink);}
+  .cmp{background:var(--paper-2);border:1px solid var(--rule);padding:22px;}
+  .cmp.wide{margin-top:40px;}
+  .cmp canvas{width:100%;height:auto;display:block;}
+  .cmpbar{display:flex;align-items:center;gap:12px;margin-top:10px;
+    flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap;}
+  .cmpbar button{background:none;border:1px solid var(--rule);color:var(--ink-2);
+    padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .cmpbar button:hover{border-color:var(--trace);color:var(--trace);}
+  .cmpbar .grow{margin-left:auto;text-align:right;}
+  .segs{display:flex;}
+  .segs button{border-right:0;}
+  .segs button:last-child{border-right:1px solid var(--rule);}
+  .segs button.on{background:var(--accent-bg);border-color:var(--accent-bg);color:var(--accent-fg);}
+  .segs button.on:hover{color:var(--accent-fg);border-color:var(--accent-bg);}
+  .cmp figcaption{margin:14px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.7;}
+  .note-card{border-left:2px solid var(--trace);padding:2px 0 2px 24px;}
+  .note-card h3{margin:0 0 10px;font-size:16px;letter-spacing:-.02em;}
+  .note-card p{margin:0 0 14px;font-size:14px;}
+  .note-card p:last-child{margin-bottom:0;}
+
+  /* 산출물 */
+  .outs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  @media (max-width:900px){.outs{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.outs{grid-template-columns:1fr;}}
+  .out{border-top:2px solid var(--out-rule);padding-top:16px;}
+  .out h3{margin:0 0 8px;font-size:16px;letter-spacing:-.02em;}
+  .out p{margin:0;font-size:13.5px;color:var(--ink-2);}
+
+  /* 시험 설명용 교보재 — 보유 장비 끝에 붙는 맛보기.
+     메인 메뉴에는 올리지 않는다. 자세한 것은 /model/ 이 받는다. */
+  .peek{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:28px;
+    align-items:center;margin-top:46px;padding-top:34px;border-top:1px solid var(--rule);}
+  @media (max-width:700px){.peek{grid-template-columns:1fr;gap:20px;}}
+  .peek figure{margin:0;border:1px solid var(--rule);background:var(--paper-2);
+    transition:border-color .15s ease;}
+  .peek figure:hover{border-color:var(--trace);}
+  .peek figure img{display:block;width:100%;height:auto;}
+  .peekimg{display:block;}
+  /* .peektxt p 가 요소 선택자를 끼고 있어 .eyebrow 만으로는 덮인다 — 두 클래스로 받는다 */
+  .peektxt .eyebrow{margin:0;font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);}
+  .peektxt h3{margin:6px 0 10px;font-size:19px;letter-spacing:-.02em;}
+  .peektxt p{margin:0;font-size:14px;color:var(--ink-2);max-width:54ch;text-wrap:pretty;}
+  .peeklink{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--trace);
+    text-decoration:none;border-bottom:1px solid transparent;}
+  .peeklink:hover{border-bottom-color:var(--trace);}
+  .peeklink:focus-visible{outline:2px solid var(--trace);outline-offset:3px;}
+  .peek + .peek{margin-top:32px;}   /* 교보재 두 번째 칸 — 수사 게임 (2026-12-28 대표 00:55 결정) */
+  /* 교보재 세 번째 칸 — 「변압기의 일생」 6편 (2026-12-28 회의 · 대표 10:23 결정). 누르면 기존 재생 창 */
+  .life{margin-top:46px;padding-top:34px;border-top:1px solid var(--rule);}
+  .life .peektxt p{max-width:72ch;}
+  .life .lnote{margin-top:6px;font-size:12.5px;color:var(--ink-3);}
+  .lgrid{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  @media (max-width:700px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+  .lgrid li{margin:0;min-width:0;}
+  .lbtn{display:block;width:100%;padding:0;margin:0;font:inherit;text-align:left;color:var(--ink);cursor:pointer;
+    background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;transition:border-color .15s ease;}
+  .lbtn:hover{border-color:var(--trace);}
+  .lbtn:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+  .lbtn img{display:block;width:100%;height:auto;aspect-ratio:16/9;}
+  .lbtn .lt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 10px 9px;}
+  .lbtn .lt b{font-size:13.5px;font-weight:700;letter-spacing:-.01em;}
+  .lbtn .lt i{font-style:normal;font-size:12px;color:var(--ink-3);white-space:nowrap;}
+  .life .lmore{margin:14px 0 0;font-size:13px;color:var(--ink-2);}
+  .life .lsub{color:var(--trace);text-decoration:none;white-space:nowrap;}
+  .life .lsub:hover{text-decoration:underline;}
+
+  /* 장비 */
+  .rigs{width:100%;border-collapse:collapse;}
+  .rigs th,.rigs td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule);font-size:14px;}
+  .rigs th{font-size:11px;letter-spacing:.2em;color:var(--ink-3);font-weight:400;
+    border-bottom:1px solid var(--thead-rule);text-transform:uppercase;}
+  .rigs td:first-child{font-weight:700;}
+  .rigs td:last-child{text-align:right;color:var(--ink-2);}
+  @media (max-width:600px){.rigs th:nth-child(2),.rigs td:nth-child(2){display:none;}}
+
+  /* 문의 */
+  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;}
+  @media (max-width:900px){.contact{grid-template-columns:1fr;gap:32px;}}
+  .info{border-collapse:collapse;width:100%;}
+  .info th{text-align:left;padding:12px 0;width:34%;font-size:12.5px;color:var(--ink-3);
+    font-weight:400;vertical-align:top;border-bottom:1px solid var(--rule);}
+  .info td{padding:12px 0;font-size:14.5px;border-bottom:1px solid var(--rule);}
+  .todo{color:var(--trace-2);}
+  .cta{display:inline-block;margin-top:26px;padding:14px 26px;
+    background:var(--accent-bg);color:var(--accent-fg);
+    text-decoration:none;font-size:14.5px;letter-spacing:.02em;}
+  .cta:hover{background:var(--accent-bg-hover);}
+
+  footer.wrap{padding:38px 28px 56px;font-size:12.5px;color:var(--ink-3);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  section.wrap:last-of-type{border-bottom:0;}
+
+  /* ══ 시안 2026-12-17 — 첫 화면 행동 버튼 · 신뢰 띠 ══ */
+  @media (max-width:760px){:root{--sp-section:56px;}}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center;}
+  .ctas .cta{margin-top:0;}
+  .cta2{display:inline-block;padding:13px 22px;border:1.5px solid var(--ink-2);color:var(--ink);
+    text-decoration:none;font-size:14.5px;}
+  .cta2:hover{border-color:var(--trace);color:var(--trace);}
+  .cta2 .mono{margin-left:6px;font-size:13px;color:var(--ink-2);}
+  /* 업무 소개 영상 — 「전화 상담」과 같은 테두리 박스 보조 버튼 (2026-12-26 14:27 대표 결정) */
+  .cta3{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14.5px;line-height:inherit;cursor:pointer;}
+  .cta3:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+  .cta3 .vp{font-size:11px;}
+  .cta3 .mono{margin-left:0;}
+  .sfacts{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}   /* SFRA 견적 요청 + 시험 과정 영상 */
+  @media (max-width:600px){.sfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .sfacts .cta2{display:flex;justify-content:center;align-items:center;text-align:center;padding-left:10px;padding-right:10px;font-size:13px;white-space:nowrap;}
+    .sfacts .cta2 .mono{display:none;}}   /* 휴대폰: 첫 화면 단추처럼 두 칸 나란히 */
+  /* SFRA 시험 과정 단추 — 시험 종목과 같은 초록 채움 (2026-12-29 대표 지시 · var(--trace)) */
+  .sfacts .cta2.vbtn{color:var(--surface);background:var(--trace);border-color:var(--trace);}
+  .sfacts .cta2.vbtn:hover{filter:brightness(1.08);color:var(--surface);background:var(--trace);border-color:var(--trace);}
+  .sfacts .cta2.vbtn:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+  .sfacts .cta2.vbtn .mono{color:inherit;opacity:.88;}
+  /* 휴대폰 — 세 버튼 한 줄 (2026-12-26 15:02 대표 결정 · PC 는 그대로) */
+  @media (max-width:600px){
+    .ctas{gap:8px;}
+    .ctas .cta,.ctas .cta2{padding-left:11px;padding-right:11px;font-size:13px;white-space:nowrap;}
+    .ctas .cta2 .mono{display:none;}
+  }
+  /* 휴대폰 — 버튼 네 개는 2×2 두 줄: 견적 · 전화 / 업무 소개 · 소개 영화 (2026-12-27 회의 · 대표 20:35 결정) */
+  @media (max-width:600px){
+    .ctas{display:grid;grid-template-columns:1fr 1fr;}
+    .ctas .cta,.ctas .cta2{display:flex;justify-content:center;align-items:center;text-align:center;}
+  }
+  .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:14px 0 0;
+    border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2);}
+  .trust li{display:flex;align-items:center;gap:8px;}
+  .trust li::before{content:"";width:6px;height:6px;background:var(--trace);flex:none;}
+  .trust li:last-child::before{display:none;}
+  .trust a{color:var(--trace);text-decoration:none;font-weight:700;}
+  .trust a:hover{text-decoration:underline;}
+  .navlinks a.navcta{color:var(--accent-fg);background:var(--accent-bg);padding:5px 12px;border:0;font-weight:700;}
+  .navlinks a.navcta:hover{background:var(--accent-bg-hover);color:var(--accent-fg);}
+  /* 시험 종목 — 목적별 강조 */
+  .purpose{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-14px 0 22px;font-size:13px;color:var(--ink-2);}
+  .purpose button{font:inherit;font-size:13.5px;padding:8px 14px;border:2px solid var(--rule);background:none;
+    color:var(--ink);cursor:pointer;}
+  .purpose button[aria-pressed="true"]{border-color:var(--trace);color:var(--trace);font-weight:700;}
+  .purpose button[aria-pressed="true"]::before{content:"✓ ";}
+  .purpose .go{margin-left:auto;color:var(--trace);font-weight:700;text-decoration:none;}
+  .purpose .go[hidden]{display:none;}
+  /* 휴대폰 — 목적별 단추를 한 줄로 (2026-12-20 대표) */
+  @media (max-width:600px){
+    .purpose{gap:6px;}
+    .purpose .pl{font-size:12.5px;}
+    .purpose button{font-size:13px;padding:7px 10px;white-space:nowrap;}
+    .purpose button .sub{display:none;}
+    .purpose .go{flex-basis:100%;margin-left:0;}
+  }
+  /* 한 장을 펼쳐도 같은 줄의 다른 카드가 짧아져 회색 구멍이 생기지 않게 — 줄 높이를 함께 채운다 */
+  .items{align-items:stretch;}
+  .items.filtered details:not(.hit){opacity:.38;}
+  details.item>summary{list-style:none;display:block;cursor:pointer;padding:24px 22px 20px;}
+  details.item>summary::-webkit-details-marker{display:none;}
+  details.item>summary:hover{background:var(--surface-2);}
+  details.item>summary:focus-visible{outline:2px solid var(--trace);outline-offset:-3px;}
+  .item .tick{display:inline-block;float:right;font-size:12px;font-weight:700;color:var(--trace);
+    border:1.5px solid var(--trace);padding:2px 8px;letter-spacing:.02em;}
+  details.item[open] .tick .o{display:none;}
+  details.item:not([open]) .tick .c{display:none;}
+  .item .q{display:inline-block;margin:12px 22px 18px;font-size:13px;color:var(--trace);text-decoration:none;font-weight:700;}
+  .item .q:hover{text-decoration:underline;}
+  @media (max-width:600px){
+    details.item:not([open])>summary>p{display:none;}
+    details.item>summary{padding:16px 18px 12px;}
+    .item .q{margin:4px 18px 14px;}
+  }
+  .itemnote{margin:14px 0 0;font-size:12.5px;color:var(--ink-3);}
+  /* 장비 표 — 휴대폰에서 제조사를 장비명 아래로 */
+  .rigs .mk{display:none;font-weight:400;font-size:12px;color:var(--ink-3);}
+  @media (max-width:600px){.rigs .mk{display:block;}}
+  /* 사진 자리 — 대표님 사진이 오면 바꾼다 */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;}
+  @media (max-width:600px){.photos{grid-template-columns:1fr;}}
+  .ph{margin:0;aspect-ratio:4/3;border:2px dashed var(--rule);display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:16px;font-size:13px;color:var(--ink-3);background:var(--paper-2);}
+  .about{max-width:62ch;margin:0 0 18px;font-size:16px;color:var(--ink);}
+  .tbd{outline:2px dashed var(--trace-2);outline-offset:2px;}
+  .fine{font-size:13px;color:var(--ink-2);}
+  /* ══ 디자인 합의 반영 2026-12-17 (mrpower tokens v1) ══ */
+  /* 히어로 2단 — 왼쪽 글 · 오른쪽 계측 패널(밝은 화면에서도 패널만 어둡게) */
+  .hero.wrap{padding:56px 28px 8px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:44px;align-items:center;}
+  /* 그래프 판은 페이지 밝기를 따른다 — 밝은 모드는 흰 판, 어두운 모드는 어두운 계측 패널 (2026-12-17 대표 결정) */
+  .heroplot{margin:0;border:var(--bw) solid var(--rule);border-radius:var(--r);background:var(--surface);
+    padding:14px 14px 10px;}
+  .heroplot .cmpbar{color:var(--ink-3);}
+  .heroplot .cmpbar button{color:var(--ink-2);}
+  .heroplot .segs button.on{color:var(--accent-fg);}
+  @media (max-width:900px){
+    .hero.wrap{grid-template-columns:1fr;gap:22px;padding:22px 20px 4px;}
+    h1{margin-top:10px;}
+  }
+  /* 모서리 · 테두리 굵기 */
+  .cta,.cta2,.navlinks a.navcta,.purpose button,.item .tick,.tgl,.cmpbar button,.bands,.cmp,.ph,.trust,.peek figure{border-radius:var(--r);}
+  .items{border-radius:var(--r);overflow:hidden;}
+  .segs button{border-radius:0;}
+  .segs button:first-child{border-radius:var(--r) 0 0 var(--r);}
+  .segs button:last-child{border-radius:0 var(--r) var(--r) 0;}
+  /* 보조 버튼 — 흰 바탕 + 1px 테두리 */
+  .cta2{border:var(--bw) solid var(--rule);background:var(--surface);}
+  .cta2:hover{border-color:var(--acc);color:var(--acc);}
+  .purpose button{border-width:var(--bw);background:var(--surface);}
+  .purpose button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--acc);}
+  .ph{border-width:var(--bw);}
+  /* 신뢰 띠 — 면 + 1px 테두리 */
+  .trust{background:var(--panel);border:var(--bw) solid var(--rule);padding:12px 16px;}
+  /* 시험 카드 — 제목과 버튼이 붙지 않게 */
+  .item .tick{border-width:var(--bw);margin:0 0 8px 10px;}
+  .item h3{min-width:0;}
+  /* 카드 측정 곡선 — 실제 고객사 자료가 아님을 「예시」로 밝힌다 */
+  .spark{display:flex;align-items:center;gap:8px;margin:0 0 10px;}
+  .spark svg{width:132px;height:34px;display:block;flex:none;overflow:visible;}
+  .spark svg .ln{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .spark svg .lm{fill:none;stroke:var(--cu);stroke-width:1;stroke-dasharray:3 3;}
+  .spark svg .pt{fill:var(--acc);}
+  .spark svg .ax{stroke:var(--rule);stroke-width:1;}
+  .spark i{font-style:normal;font-size:11px;color:var(--ink-3);border:var(--bw) solid var(--rule);
+    border-radius:var(--r);padding:0 5px;line-height:1.6;}
+  @media (max-width:600px){details.item:not([open]) .spark{display:none;}}
+  .out{border-top:var(--bw) solid var(--rule);}
+  /* 시험 문의 — 약속 네 줄 */
+  .promise{list-style:none;margin:18px 0;padding:12px 16px;background:var(--panel);border:var(--bw) solid var(--rule);
+    border-radius:var(--r);font-size:14px;color:var(--ink-2);}
+  .promise li{padding:3px 0;}
+  .promise b{display:inline-block;min-width:92px;color:var(--ink);font-weight:700;}
+  @media (max-width:600px){.promise b{display:block;min-width:0;}}
+  /* 한글 소제목 · 머리글은 고정폭 글꼴을 쓰지 않는다 — 띄엄띄엄 읽히지 않게 (영문 .lat 만 고정폭) */
+  .shead p.mono,.hero .eyebrow.mono{font-family:inherit;letter-spacing:0;}
+  .hero .eyebrow .lat{font-family:Consolas,"D2Coding","SF Mono",Menlo,monospace;}
+  /* 바닥글 바로가기 */
+  footer.wrap{background:var(--panel);max-width:none;border-top:var(--bw) solid var(--rule);
+    padding-left:max(28px,calc((100% - 1140px)/2 + 28px));padding-right:max(28px,calc((100% - 1140px)/2 + 28px));}
+  .flinks{display:flex;flex-wrap:wrap;gap:6px 20px;width:100%;margin-bottom:6px;}
+  .flinks a{color:var(--ink-2);text-decoration:none;font-size:13.5px;}
+  .flinks a:hover{color:var(--acc);text-decoration:underline;}
+  /* 인쇄 — 다크로 보고 있어도 밝게 */
+  @media print{
+    :root,:root[data-theme="dark"]{--paper:#fff;--paper-2:#f4f6f5;--ink:#111;--ink-2:#333;--ink-3:#555;--rule:#bbb;
+      --surface:#fff;--panel:#fafafa;--grid:#ccc;--hair:#ddd;--trace:#0F6E56;--muted:#555;--panel-muted:#555;color-scheme:light;}
+    header,.ctas,.navlinks,.tgl,.heroplot,.purpose,.item .q,.peek,.life,.photos{display:none!important;}
+    details.item>.panel{display:block!important;}
+    @page{margin:14mm 12mm;}
+    section.wrap{padding:14px 0;}
+    .hero.wrap{padding:0;}
+    details.item{break-inside:avoid;}
+    .items{grid-template-columns:repeat(2,1fr)!important;}
+    body{font-size:11pt;}
+    footer.wrap::after{content:"출력 · mrpower.kr";}
+    footer.wrap{background:none;}
+    .flinks,.spark,.item .tick,.item .vbtn,.sfacts .vbtn{display:none!important;}
+  }
+
+  /* ── 시험 과정 영상 (2026-12-25) — 펼친 칸 안 단추 + 가운데 재생 창. 누를 때만 영상을 받는다 ── */
+  /* (12-25 19:31 대표 결정) 카드 앞면 「측정 예시 보기 ▾」 왼쪽 · 같은 줄 · 색 채운 단추. summary 안이라 눌러도 카드는 안 열림(클릭 preventDefault) */
+  .item .vbtn{float:right;margin:0 0 8px 10px;padding:2px 8px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;
+    color:var(--surface);background:var(--trace);border:var(--bw,1.5px) solid var(--trace);border-radius:0;cursor:pointer;line-height:inherit;}
+  .item .vbtn:hover{filter:brightness(1.08);}
+  .item .vbtn:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+  .item .vbtn .vp{font-size:10px;margin-right:2px;}
+  .item .vbtn .vt{font-weight:400;}
+  .vmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:rgba(6,10,12,.78);}
+  .vmodal[hidden]{display:none;}
+  .vmodal .vbox{width:min(1100px,100%,calc((100vh - 150px) * 16 / 9));background:var(--surface);border:1px solid var(--rule);border-radius:6px;overflow:hidden;}
+  .vmodal .vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;
+    border-bottom:1px solid var(--rule);}
+  .vmodal .vbar b{font-size:14px;color:var(--ink);}
+  .vmodal .vclose{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:transparent;
+    border:1px solid var(--rule);border-radius:var(--r);padding:6px 12px;cursor:pointer;}
+  .vmodal .vclose:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+  .vmodal video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1a2b;}
+  .vmodal .vnote{margin:0;padding:8px 16px 10px;font-size:12px;color:var(--muted);}
+  /* 소개 영화 — 끝나면 견적으로 이어지는 단추 · 인물 모델 출처 (2026-12-27 대표 결정 ③ ④) */
+  .vmodal .vend{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0 16px 12px;font-size:13px;color:var(--ink-2);}
+  .vmodal .vend[hidden]{display:none;}
+  .vmodal .vend a{display:inline-block;padding:9px 18px;background:var(--accent-bg);color:var(--accent-fg);text-decoration:none;font-size:13.5px;}
+  .vmodal .vend a:hover{background:var(--accent-bg-hover);}
+  /* 「변압기의 일생」 1~5편: 다음 편이 주 단추, 견적 요청은 작은 글 링크 */
+  .vmodal .vend .vacts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end;}
+  .vmodal .vend .vnext{font:inherit;font-size:13.5px;font-weight:700;padding:9px 18px;border:0;cursor:pointer;
+    background:var(--accent-bg);color:var(--accent-fg);}
+  .vmodal .vend .vnext:hover{background:var(--accent-bg-hover);}
+  .vmodal .vend .vnext:focus-visible{outline:2px solid var(--trace);outline-offset:2px;}
+  .vmodal .vend.hasnext a{padding:0;background:none;color:var(--trace);font-size:12.5px;}
+  .vmodal .vend.hasnext a:hover{background:none;text-decoration:underline;}
+  @media (max-width:600px){ .vmodal .vend{flex-wrap:wrap;} }
+  footer .credit{flex-basis:100%;font-size:11px;color:var(--ink-3);}
+  footer .credit a{color:inherit;}
+  body.vopen{overflow:hidden;}
+  @media (max-width:600px){ .vmodal{padding:12px;} }
+  /* 카드 폭이 좁아(3열 · 2열 · 폰) 「(34초)」는 빼고 「▶ 시험 과정」만 — 제목이 꺾이지 않게. 34초는 재생 창 안내에 있음 (대표 결정 「모자라면 줄임」) */
+  .item .vbtn .vt{display:none;}
+  details.item:has(.vbtn) .en{clear:right;}
+  /* 12-25 21:22 대표 선택 — 절연역률 카드의 부싱 단추는 영문명 줄 오른쪽에 둔다(9장 윗줄 정렬) */
+  .item .vbtn.vbtn-sub{clear:right;margin-top:2px;}
+  details.item:has(.vbtn-sub) .en{clear:none;}
+  details.item[open]:has(.vbtn-sub) .en{margin-top:5px;}   /* 펼친 카드에서 영문명이 두 줄로 꺾이지 않게 (12-25 22:33 대표 결정) */
+  /* 12-26 15:24 대표 요청 — 「▶ 부싱」을 「▶ 시험 과정」 바로 아래, 같은 왼쪽 끝 · 같은 폭으로. 두 단추를 한 묶음(.vstack)으로 오른쪽에 띄움 */
+  .item .vstack{float:right;display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:0 0 8px 10px;}
+  .item .vstack .vbtn,.item .vstack .vbtn.vbtn-sub{float:none;clear:none;margin:0;text-align:left;}
+  details.item:has(.vstack) .en,details.item[open]:has(.vstack) .en{clear:right;margin-top:0;}
+  @media print{.item .vstack{display:none!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg viewBox="-19.4 -19.4 38.8 38.8" aria-hidden="true" focusable="false"><circle class="lb" r="19.17"/><path fill="#FFFFFF" d="M5.30 -4.48 6.40 -10.61 8.41 -10.61 7.55 -5.79 10.67 -5.79 10.43 -4.48ZM-1.58 -4.48 -0.48 -10.61 2.78 -10.61 3.03 -10.60 3.40 -10.57 3.84 -10.48 4.04 -10.41 4.31 -10.30 4.48 -10.20 4.63 -10.10 4.82 -9.93 4.94 -9.80 5.07 -9.59 5.15 -9.44 5.20 -9.28 5.24 -9.11 5.26 -8.93 5.26 -8.75 5.24 -8.56 5.20 -8.36 5.15 -8.17 5.08 -7.98 5.00 -7.80 4.90 -7.64 4.78 -7.48 4.66 -7.33 4.36 -7.05 4.11 -6.88 3.72 -6.67 3.30 -6.52 2.96 -6.43 2.59 -6.37 2.21 -6.34 0.76 -6.33 0.43 -4.48ZM0.98 -7.58 1.82 -7.58 2.10 -7.61 2.25 -7.63 2.43 -7.69 2.56 -7.74 2.71 -7.83 2.84 -7.93 2.97 -8.09 3.05 -8.23 3.10 -8.38 3.13 -8.54 3.13 -8.69 3.10 -8.83 3.03 -8.98 2.91 -9.10 2.78 -9.19 2.63 -9.25 2.45 -9.29 2.14 -9.32 1.30 -9.32ZM-11.37 -4.48 -10.26 -10.61 -7.76 -10.61 -6.58 -7.05 -6.48 -7.05 -4.02 -10.61 -1.52 -10.61 -2.62 -4.48 -4.59 -4.48 -3.94 -8.09 -4.00 -8.09 -6.39 -4.53 -7.59 -4.53 -8.68 -8.11 -8.74 -8.11 -9.40 -4.48Z"/><path fill="#FFFFFF" d="M-12.14 3.19 -12.13 3.00 -12.05 2.83 -11.93 2.68 -11.78 2.57 -11.60 2.52 -10.87 2.46 -10.57 2.41 -10.37 2.36 -10.18 2.30 -9.99 2.22 -9.80 2.12 -9.61 2.00 -9.30 1.77 -8.99 1.47 -8.05 0.45 -7.78 0.18 -7.49 -0.07 -7.18 -0.29 -7.01 -0.38 -6.82 -0.46 -6.51 -0.54 -6.23 -0.56 -5.91 -0.51 -5.65 -0.43 -5.48 -0.35 -5.32 -0.26 -5.04 -0.06 -4.74 0.21 -4.36 0.63 -3.18 2.01 -1.74 3.56 -1.37 3.99 -0.55 5.02 -0.33 5.27 -0.12 5.48 0.14 5.70 0.32 5.78 0.42 5.79 0.50 5.77 0.63 5.70 0.80 5.57 0.99 5.39 1.32 5.02 2.03 4.17 2.40 3.75 2.78 3.36 3.17 3.01 3.79 2.50 4.65 1.86 5.16 1.52 5.60 1.29 5.88 1.19 6.04 1.14 6.24 1.10 6.41 1.08 6.75 1.08 6.92 1.10 7.20 1.16 7.50 1.27 7.81 1.41 8.88 2.01 9.20 2.16 9.60 2.32 9.81 2.37 10.09 2.43 12.39 0.82 11.71 -0.14 14.96 -0.19 13.80 2.84 13.13 1.88 10.60 3.64 10.49 3.70 10.41 3.73 10.22 3.75 9.90 3.71 9.51 3.63 9.10 3.51 8.82 3.41 8.29 3.15 7.33 2.61 6.94 2.43 6.78 2.39 6.64 2.37 6.43 2.38 6.28 2.41 6.11 2.48 5.92 2.57 5.72 2.69 5.39 2.91 4.47 3.61 3.91 4.08 3.57 4.40 3.35 4.63 3.01 5.01 2.17 6.01 1.90 6.30 1.62 6.56 1.35 6.77 1.13 6.90 0.83 7.02 0.55 7.07 0.34 7.08 0.13 7.06 -0.06 7.02 -0.25 6.95 -0.42 6.86 -0.59 6.76 -0.74 6.65 -1.00 6.43 -1.28 6.15 -1.53 5.85 -2.37 4.81 -2.72 4.41 -4.26 2.74 -5.44 1.35 -5.65 1.13 -5.85 0.95 -6.02 0.83 -6.20 0.74 -6.31 0.74 -6.46 0.79 -6.61 0.88 -6.79 1.03 -7.11 1.34 -8.07 2.38 -8.34 2.64 -8.61 2.87 -8.89 3.07 -9.15 3.24 -9.60 3.46 -10.03 3.60 -10.56 3.72 -11.10 3.78 -11.47 3.80 -11.59 3.80 -11.78 3.74 -11.88 3.68 -11.98 3.59 -12.05 3.49 -12.11 3.37Z"/><path fill="#E0302A" d="M9.60 3.11 9.63 2.92 9.68 2.80 9.75 2.70 9.84 2.61 12.39 0.82 11.71 -0.14 14.96 -0.19 13.80 2.84 13.13 1.88 10.62 3.63 10.43 3.72 10.31 3.75 10.18 3.75 10.00 3.70 9.89 3.64 9.75 3.52 9.68 3.41 9.61 3.23Z"/></svg><b>미래전력연구소</b></a>
+    <div class="navright">
+      <nav class="navlinks">
+        <a href="#tests">시험 종목</a>
+        <a href="/find/">성적서 찾기</a>
+        <a href="/cal/">교정성적서</a>
+        <a class="navcta" href="견적요청서.html">견적 요청</a>
+      </nav>
+      <button id="themetoggle" class="tgl" type="button" aria-pressed="false"
+              aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"/>
+          <path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero wrap">
+ <div class="herotext">
+  <p class="eyebrow mono">고압 변압기 현장시험 · 진단 &nbsp;<span class="lat">field testing</span></p>
+  <h1>변압기가 어떤 상태인지,<br><em>측정으로 답합니다.</em></h1>
+  <p class="lede">인수시험부터 정기점검까지 현장에서 측정합니다. 전압비·권선저항·절연역률·BCT 등 9개 종목에 SFRA 권선 변형 판독을 더해, 결과는 성적서로 드립니다.</p>
+  <div class="ctas">
+    <a class="cta" href="견적요청서.html">견적 요청</a>
+    <a class="cta2" href="tel:01080010119">전화 상담<span class="mono">010-8001-0119</span></a>
+    <button type="button" class="cta2 cta3 vbtn" data-v="video/intro.mp4" data-poster="video/intro.jpg" data-t="미래전력연구소 업무 소개" data-note="46초 · 소리 있음(AI 음성) · 업무 소개" data-sound data-cta><span class="vp" aria-hidden="true">▶</span>업무 소개 <span class="mono">46초</span></button>
+    <button type="button" class="cta2 cta3 vbtn" data-v="video/intro-film-720.mp4" data-v-av1="video/intro-film-light.mp4" data-poster="video/intro-film-poster.jpg" data-t="소개 영화 · 오는 길은 괜찮았나요" data-note="5분 14초 · 소리 있음(AI 음성) · 자막 포함 · 연출 장면 포함 · 약 33 MB" data-note-m="가로로 보기 권장" data-sound data-cta><span class="vp" aria-hidden="true">▶</span>소개 영화 <span class="mono">5분</span></button>
+  </div>
+  <ul class="trust">
+    <li>22 ~ 765 kV 변압기</li>
+    <li>IEC · IEEE 기준 판정</li>
+    <li>KOLAS 인정기관 · 제조사 교정 장비</li>
+    <li>9개 종목 + SFRA</li>
+    <li>전국 출동</li>
+    <li><a href="/cal/">교정성적서 확인 →</a></li>
+  </ul>
+ </div>
+  <figure class="heroplot">
+    <canvas id="sfracv"
+      aria-label="공장 출하 전 지문과 현장 측정 응답이 겹쳐지는 과정을 보여주는 예시 그래프"></canvas>
+    <div class="cmpbar">
+      <div class="segs" role="group" aria-label="권선 선택">
+        <button type="button" data-s="H" class="on">1차 H</button>
+        <button type="button" data-s="X">2차 X</button>
+      </div>
+      <button id="sfrareplay" type="button">다시 보기</button>
+      <span class="grow">SFRA 주파수 응답 비교 · A현장 예시</span>
+    </div>
+  </figure>
+</div>
+
+<section id="tests" class="wrap">
+  <div class="shead"><h2>시험 종목</h2><p class="mono">9 ITEMS · 현장 수행</p></div>
+  <div class="purpose" role="group" aria-label="목적별로 보기">
+    <span class="pl">목적별 :</span>
+    <button type="button" aria-pressed="false" data-p="ttr,pa,exc,z,r,bct,ir,pf" data-sfra="1" data-purpose="install" data-extra="bpf">인수 · 준공</button>
+    <button type="button" aria-pressed="false" data-p="ttr,r,ir,pf" data-sfra="0" data-purpose="periodic">정기점검</button>
+    <button type="button" aria-pressed="false" data-p="ttr,exc,z,r,ir" data-sfra="1" data-purpose="fault" title="사고 후 (낙뢰 · 트립 · 이설)">사고 후<span class="sub"> (낙뢰 · 트립 · 이설)</span></button>
+    <a class="go" id="purposego" href="견적요청서.html" hidden>이 조합으로 견적 요청 →</a>
+  </div>
+  <div class="items" id="items">
+    <details class="item" data-key="ttr" data-q="ttr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ttr-720.mp4" data-v-av1="video/ttr-light.mp4" data-poster="video/ttr-new.jpg" data-t="전압비 시험 과정" data-note="1분 25초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=ttr"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 25초)</span></button>
+        <h3>전압비</h3><p class="en mono">Turns ratio</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="17" x2="132" y2="17"/><polyline class="ln" points="4,16 20,18 36,15 52,17 68,16 84,18 100,17 116,16 128,17"/></svg><i>예시</i></div><p>전 탭에서 권선비를 확인합니다. 17탭 3상이면 51회를 측정합니다.</p><p class="std mono">IEC 60076-1</p></summary>
+      <div class="panel"><p class="hl">최대 편차 +0.04 %<span class="vd ">적합</span></p><div class="pv"><b>A</b><span>3.8840&nbsp;&nbsp;+0.04 %</span></div><div class="pv"><b>B</b><span>3.8837&nbsp;&nbsp;+0.03 %</span></div><div class="pv"><b>C</b><span>3.8832&nbsp;&nbsp;+0.02 %</span></div>
+        <p class="cr">성적서 기재 판정기준 · 비오차 ±0.5 % 이하 (Ratio error)</p></div>
+      <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="pa" data-q="ttr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/pa-720.mp4" data-v-av1="video/pa-light.mp4" data-poster="video/pa-new.jpg" data-t="위상각 시험 과정" data-note="1분 23초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=ttr"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 23초)</span></button>
+        <h3>위상각 (극성)</h3><p class="en mono">Phase relationship</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="20" y1="30" x2="20" y2="4"/><line class="ln" x1="20" y1="30" x2="20" y2="6"/><line class="ln" x1="20" y1="30" x2="44" y2="30"/><line class="ln" x1="20" y1="30" x2="40" y2="14"/><circle class="pt" cx="20" cy="30" r="2"/></svg><i>예시</i></div><p>측정 전압으로 위상 관계와 극성을 확인해 명판 사양과 대조합니다.</p><p class="std mono">승인 사양 대조</p></summary>
+      <div class="panel"><p class="hl">YNd1 일치<span class="vd ">적합</span></p><div class="pv"><b>H1-H2</b><span>380.1 V</span></div><div class="pv"><b>H2-X2</b><span>332.4 V</span></div><div class="pv"><b>H2-H3</b><span>380.1 V</span></div><div class="pv"><b>H2-X3</b><span>384.2 V</span></div><div class="pv"><b>H3-H1</b><span>380.1 V</span></div><div class="pv"><b>H3-X2</b><span>332.4 V</span></div><div class="pv"><b>외 1건</b><span></span></div>
+        <p class="cr">성적서 기재 판정기준 · 승인 사양(명판)과 일치할 것</p></div>
+      <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="exc" data-q="ttr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/exc-720.mp4" data-v-av1="video/exc-light.mp4" data-poster="video/exc-new.jpg" data-t="여자전류 시험 과정" data-note="1분 24초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=ttr"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 24초)</span></button>
+        <h3>여자전류</h3><p class="en mono">Exciting current</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="8" width="16" height="24"/><rect class="pt" x="58" y="18" width="16" height="14"/><rect class="pt" x="94" y="4" width="16" height="28"/></svg><i>예시</i></div><p>상간 패턴과 이력으로 철심·권선의 이상을 봅니다. 절대 기준이 없는 참고 시험입니다.</p><p class="std mono">패턴 · 이력 대비</p></summary>
+      <div class="panel"><p class="hl">고–저–고 패턴<span class="vd ref">참고값</span></p><div class="pv"><b>H1</b><span>0.731</span></div><div class="pv"><b>H2</b><span>0.409</span></div><div class="pv"><b>H3</b><span>0.864</span></div>
+        <p class="cr">성적서 기재 판정기준 · 참고값 — 절대 기준 없음 (Reference value)</p></div>
+      <a class="q" href="견적요청서.html?test=ttr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="z" data-q="sc">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/z-720.mp4" data-v-av1="video/z-light.mp4" data-poster="video/z-new.jpg" data-t="단락임피던스 시험 과정" data-note="1분 17초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=sc"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 17초)</span></button>
+        <h3>단락임피던스 (%Z)</h3><p class="en mono">Impedance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="12" x2="132" y2="12"/><rect class="pt" x="22" y="13" width="16" height="19"/><rect class="pt" x="58" y="12" width="16" height="20"/><rect class="pt" x="94" y="13" width="16" height="19"/></svg><i>예시</i></div><p>명판값 대비와 상간 편차를 확인해 권선 변형 여부를 봅니다.</p><p class="std mono">IEC 60076-1</p></summary>
+      <div class="panel"><p class="hl">명판 11.0 % 대비 -0.36 %<span class="vd ">적합</span></p><div class="pv"><b>측정 %Z</b><span>10.96 %</span></div><div class="pv"><b>명판 %Z</b><span>11.0 %</span></div>
+        <p class="cr">성적서 기재 판정기준 · 명판값 대비 편차 ±10 % 이내 (The deviation must be less than ±10 %)</p></div>
+      <a class="q" href="견적요청서.html?test=sc">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="r" data-q="wr">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/r-720.mp4" data-v-av1="video/r-light.mp4" data-poster="video/r-new.jpg" data-t="권선저항 시험 과정" data-note="1분 22초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=wr"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 22초)</span></button>
+        <h3>권선저항</h3><p class="en mono">Winding resistance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="ax" x1="0" y1="32" x2="132" y2="32"/><rect class="pt" x="22" y="10" width="16" height="22"/><rect class="pt" x="58" y="10" width="16" height="22"/><rect class="pt" x="94" y="11" width="16" height="21"/></svg><i>예시</i></div><p>기준온도로 환산해 상간 편차를 봅니다. 접속 불량과 단선을 잡아냅니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <div class="panel"><p class="hl">상간 편차 H 0.46 % · 상간 편차 X 0.22 %<span class="vd ">적합</span></p><div class="pv"><b>H A</b><span>2.379 Ω</span></div><div class="pv"><b>H B</b><span>2.382 Ω</span></div><div class="pv"><b>H C</b><span>2.390 Ω</span></div><div class="pv"><b>X A</b><span>93.939 mΩ</span></div><div class="pv"><b>X B</b><span>94.144 mΩ</span></div><div class="pv"><b>X C</b><span>94.147 mΩ</span></div>
+        <p class="cr">성적서 기재 판정기준 · 상간 편차 ±3.0 % 이하</p></div>
+      <a class="q" href="견적요청서.html?test=wr">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="bct" data-q="bct">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/bct-720.mp4" data-v-av1="video/bct-light.mp4" data-poster="video/bct-new.jpg" data-t="BCT 변류비 · 극성 시험 과정" data-note="1분 17초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=bct"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 17초)</span></button>
+        <h3>BCT 변류비 · 극성</h3><p class="en mono">BCT ratio &amp; polarity</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="8" x2="132" y2="8"/><line class="lm" x1="0" y1="26" x2="132" y2="26"/><line class="ax" x1="0" y1="17" x2="132" y2="17"/><circle class="pt" cx="12" cy="18" r="2.2"/><circle class="pt" cx="28" cy="16" r="2.2"/><circle class="pt" cx="44" cy="19" r="2.2"/><circle class="pt" cx="60" cy="17" r="2.2"/><circle class="pt" cx="76" cy="15" r="2.2"/><circle class="pt" cx="92" cy="18" r="2.2"/><circle class="pt" cx="108" cy="20" r="2.2"/><circle class="pt" cx="124" cy="17" r="2.2"/></svg><i>예시</i></div><p>탭별 비오차와 극성을 확인합니다. 코어 등급에 따라 판정 한계가 다릅니다.</p><p class="std mono">IEC 61869-2</p></summary>
+      <div class="panel"><p class="hl">최대 비오차 -0.44 % [BCT1]<span class="vd ">적합</span></p><div class="pv"><b>[BCT1]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT2]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT3]</b><span>(50VA C200)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT4]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT5]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>[BCT6]</b><span>(200VA C800)&nbsp;&nbsp;IR &gt;2,000</span></div><div class="pv"><b>외 2건</b><span></span></div>
+        <p class="cr">성적서 기재 판정기준 · 비오차 BCT1–3(C200) · BCT4–6(C800) ±0.5 % 이하, BCT7–8(1.2) ±1.2 % 이하 (Ratio dev.)</p></div>
+      <a class="q" href="견적요청서.html?test=bct">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="knee" data-q="knee">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/knee-720.mp4" data-v-av1="video/knee-light.mp4" data-poster="video/knee-new.jpg" data-t="BCT 포화특성 (Knee point) 시험 과정" data-note="1분 23초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=knee"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 23초)</span></button>
+        <h3>BCT 포화특성 (Knee point)</h3><p class="en mono">BCT knee point</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><path class="ln" d="M4 31 C30 28 52 22 66 12 C78 6 100 4 128 3"/><circle class="pt" cx="66" cy="12" r="2.4"/></svg><i>예시</i></div><p>Knee point와 여자전류로 포화특성을 봅니다. 이력 대비로 판단합니다.</p><p class="std mono">참고 시험</p></summary>
+      <div class="panel"><p class="hl">8기 측정<span class="vd ref">참고값</span></p><div class="pv"><b>[BCT1]</b><span>182.75 V&nbsp;&nbsp;410.659 mA</span></div><div class="pv"><b>[BCT2]</b><span>197.41 V&nbsp;&nbsp;447.501 mA</span></div><div class="pv"><b>[BCT3]</b><span>197.55 V&nbsp;&nbsp;468.730 mA</span></div><div class="pv"><b>[BCT4]</b><span>645.10 V&nbsp;&nbsp;40.733 mA</span></div><div class="pv"><b>[BCT5]</b><span>616.58 V&nbsp;&nbsp;40.178 mA</span></div><div class="pv"><b>[BCT6]</b><span>595.03 V&nbsp;&nbsp;40.110 mA</span></div><div class="pv"><b>외 2건</b><span></span></div>
+        <p class="cr">성적서 기재 판정기준 · Knee point 는 참고값, 절연저항 5 MΩ 이상 (Reference value · Insulation Resistance)</p></div>
+      <a class="q" href="견적요청서.html?test=knee">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="ir" data-q="ir">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><button type="button" class="vbtn" data-v="video/ir-720.mp4" data-v-av1="video/ir-light.mp4" data-poster="video/ir-new.jpg" data-t="절연저항 시험 과정" data-note="1분 25초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=ir"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 25초)</span></button>
+        <h3>절연저항</h3><p class="en mono">Insulation resistance</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><path class="ln" d="M4 30 C20 16 40 10 70 7 C96 5 116 4 128 4"/></svg><i>예시</i></div><p>권선 구간과 철심·클램프를 나눠 측정하고, 성극지수까지 확인합니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <div class="panel"><p class="hl">최저 36,800 MΩ<span class="vd ">적합</span></p><div class="pv"><b>HV-LV</b><span>81,900 MΩ</span></div><div class="pv"><b>HV-GND</b><span>44,000 MΩ</span></div><div class="pv"><b>LV-GND</b><span>36,800 MΩ</span></div>
+        <p class="cr">성적서 기재 판정기준 · 권선 측 1,000 MΩ 이상 (Winding side)</p></div>
+      <a class="q" href="견적요청서.html?test=ir">이 시험 견적 요청 →</a>
+    </details>
+    <details class="item" data-key="pf" data-q="pf">
+      <summary><span class="tick"><span class="o">측정 예시 보기 ▾</span><span class="c">접기 ▴</span></span><span class="vstack"><button type="button" class="vbtn" data-v="video/pf-720.mp4" data-v-av1="video/pf-light.mp4" data-poster="video/pf-new.jpg" data-t="절연역률 시험 과정" data-note="1분 27초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=pf"><span class="vp" aria-hidden="true">▶</span> 시험 과정<span class="vt"> (1분 27초)</span></button><button type="button" class="vbtn vbtn-sub" data-v="video/bpf-720.mp4" data-v-av1="video/bpf-light.mp4" data-poster="video/bpf-new.jpg" data-t="부싱 절연역률 시험 과정" data-note="1분 22초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=bpf"><span class="vp" aria-hidden="true">▶</span> 부싱<span class="vt"> (1분 22초)</span></button></span>
+        <h3>절연역률 및 정전용량</h3><p class="en mono">Insulation power factor</p><div class="spark" aria-hidden="true"><svg viewBox="0 0 132 34"><line class="lm" x1="0" y1="6" x2="132" y2="6"/><polyline class="ln" points="4,26 36,25 68,27 100,26 128,25"/></svg><i>예시</i></div><p>GST·UST 결선으로 권선 간 절연을 나눠 측정하고, 유온으로 보정합니다.</p><p class="std mono">IEEE C57.152</p></summary>
+      <div class="panel"><p class="hl">최대 보정 %PF 0.3253 %<span class="vd ">적합</span></p><div class="pv"><b>ICH+ICHL  GST</b><span>0.2147 %&nbsp;&nbsp;6,673.9 pF</span></div><div class="pv"><b>ICH  GSTg-A</b><span>0.2358 %&nbsp;&nbsp;2,485.2 pF</span></div><div class="pv"><b>ICHL  UST-A</b><span>0.2019 %&nbsp;&nbsp;4,188.7 pF</span></div><div class="pv"><b>ICL+ICLH  GST</b><span>0.2755 %&nbsp;&nbsp;10,414.5 pF</span></div><div class="pv"><b>ICL  GSTg-A</b><span>0.3253 %&nbsp;&nbsp;6,225.5 pF</span></div><div class="pv"><b>ICLH  UST-A</b><span>0.2014 %&nbsp;&nbsp;4,188.7 pF</span></div>
+        <p class="cr">성적서 기재 판정기준 · 사용품 보정역률 1.0 % 이하 (Corr. %PF)</p></div>
+      <a class="q" href="견적요청서.html?test=pf">이 시험 견적 요청 →</a>
+    </details>
+  </div>
+  <p class="itemnote">SFRA 는 아래 절에서 따로 설명합니다. 목적별 묶음은 일반적인 조합이며, 현장 사정에 맞춰 조정합니다. 절연유 분석(DGA)은 직접 수행하지 않습니다.</p>
+</section>
+
+<section id="sfra" class="wrap">
+  <div class="shead"><h2>SFRA 주파수 응답 비교</h2><p>SWEEP FREQUENCY RESPONSE ANALYSIS</p></div>
+  <div class="split">
+    <div>
+      <p>권선이 움직였는지는 전기적 수치만으로 알기 어렵습니다. SFRA는 20 Hz에서 2 MHz까지 쓸어 올리며
+         변압기 고유의 응답을 기록합니다. 공장 출하 전에 남긴 지문과 현장 측정 응답을 겹쳐,
+         어긋난 대역이 있는지 봅니다.</p>
+      <p>측정은 20 Hz – 2 MHz 전 대역에서 하고, 판독은 다음 세 대역을 중심으로 봅니다.
+         대역마다 드러나는 것이 다릅니다. 낮은 쪽은 철심, 가운데는 권선 전체의 변위,
+         높은 쪽은 권선 내부 변형과 리드선 상태를 반영합니다.</p>
+    </div>
+    <div class="bands">
+      <div><span>저주파 1 kHz – 100 kHz</span><span>철심 · 자화 특성</span></div>
+      <div><span>중주파 100 kHz – 600 kHz</span><span>권선 전체 변위</span></div>
+      <div><span>고주파 600 kHz – 1 MHz</span><span>권선 내부 변형 · 리드선</span></div>
+    </div>
+  </div>
+  <p class="sfacts"><a class="cta2" href="견적요청서.html?test=sfra">SFRA 견적 요청 →</a><button type="button" class="cta2 cta3 vbtn" data-v="video/sfra-720.mp4" data-v-av1="video/sfra-light.mp4" data-poster="video/sfra-new.jpg" data-t="SFRA 시험 과정" data-note="1분 26초 · 소리 있음(AI 음성) · 자막 포함 · 측정 예시(식별정보 제외)" data-sound data-cta="견적요청서.html?test=sfra"><span class="vp" aria-hidden="true">▶</span>시험 과정 <span class="mono">1분 26초</span></button></p>
+</section>
+
+<section id="outputs" class="wrap">
+  <div class="shead"><h2>산출물</h2><p class="mono">무엇을 받으시는가</p></div>
+  <div class="outs">
+    <div class="out"><h3>시험성적서</h3>
+      <p>종목별 측정표와 판정. 시험자·검토·승인 서명란을 포함한 A4 문서입니다.</p></div>
+    <div class="out"><h3>결과 요약</h3>
+      <p>한 장으로 줄인 판정 요약. 휴대폰에서 열리고 인쇄하면 성적서 부속 서식으로 바뀝니다.</p></div>
+    <div class="out"><h3>시험 방법 설명서</h3>
+      <p>측정 원리와 절차, 판정기준의 근거 규격. 발주처가 요구할 때 성적서와 함께 냅니다.</p></div>
+    <div class="out"><h3>SFRA 비교 보고서</h3>
+      <p>공장 지문과 현장 응답을 대역별로 겹쳐 실은 보고서. 다음 점검의 기준 자료가 됩니다.</p></div>
+  </div>
+</section>
+
+<section id="rigs" class="wrap">
+  <div class="shead"><h2>보유 장비</h2><p class="mono">교정성적서 보유 · 성적서에 장비명과 교정 유효기간을 기재합니다</p></div>
+  <table class="rigs">
+    <thead><tr><th>장비</th><th>제조사</th><th>용도</th></tr></thead>
+    <tbody>
+      <tr><td>TESTRANO 600<span class="mk">OMICRON</span></td><td>OMICRON</td><td>전압비 · 위상각 · 여자전류 · 임피던스 · 권선저항 · 절연역률</td></tr>
+      <tr><td>FRANEO 800<span class="mk">OMICRON</span></td><td>OMICRON</td><td>SFRA 주파수 응답</td></tr>
+      <tr><td>CPC 100<span class="mk">OMICRON</span></td><td>OMICRON</td><td>BCT 변류비 · 포화특성</td></tr>
+      <tr><td>IR5050<span class="mk">HIOKI</span></td><td>HIOKI</td><td>절연저항</td></tr>
+    </tbody>
+  </table>
+  <p class="fine" style="margin-top:14px">장비는 KOLAS 인정 교정기관 또는 제조사에서 1년 주기로 교정합니다. <a href="/cal/" style="color:var(--trace)">장비별 교정성적서 보기 →</a></p>
+
+  <!-- 교보재 맛보기. 사진은 model/ 폴더에 함께 올린다. -->
+  <div class="peek">
+    <figure>
+      <!-- 사진도 같은 곳으로 간다. 아래 글 링크와 목적지가 같으므로
+           낭독기와 키보드에는 글 링크 하나만 보이게 감춘다 -->
+      <a href="/model/" class="peekimg" tabindex="-1" aria-hidden="true">
+        <img src="model/peek.webp" width="880" height="660" loading="lazy" decoding="async"
+             alt="1:50 축소 변압기 모형 — 부싱과 라디에이터가 보이는 전경">
+      </a>
+    </figure>
+    <div class="peektxt">
+      <p class="eyebrow">시험 설명용 교보재</p>
+      <h3>1:50 축소 변압기 모형</h3>
+      <p>탱크 · 부싱 · 라디에이터를 그대로 줄인 모형입니다.
+         부싱 절연역률 C1 · C2 의 측정 위치와 SFRA 결선을
+         현장에서 짚어가며 설명합니다.</p>
+      <a class="peeklink" href="/model/">모형 자세히 보기 →</a>
+    </div>
+  </div>
+  <!-- 수사 게임 「말 없는 목격자」 — 클대리20 제작, 가상 사건 · 학습 · 체험용. 파일은 witness/ 폴더 통째로 (2026-12-28) -->
+  <div class="peek">
+    <figure>
+      <a href="/witness/" class="peekimg" tabindex="-1" aria-hidden="true">
+        <img src="witness/og.jpg" width="1200" height="630" loading="lazy" decoding="async"
+             alt="말 없는 목격자 — 시험 케이블이 연결된 변압기 3D 장면">
+      </a>
+    </figure>
+    <div class="peektxt">
+      <p class="eyebrow">시험 설명용 교보재</p>
+      <h3>말 없는 목격자 — 변압기 고장 수사 게임</h3>
+      <p>여섯 가지 가상 사건의 단서를 시험으로 모아 원인을 찾아보세요. (학습 · 체험용)</p>
+      <a class="peeklink" href="/witness/">수사 시작하기 →</a>
+    </div>
+  </div>
+  <!-- 「변압기의 일생」 6편 — 클대리20 제작 · 720p H.264 만 (고화질은 유튜브). 2026-12-28 회의 · 대표 10:23 결정 -->
+  <div class="life">
+    <div class="peektxt">
+      <p class="eyebrow">시험 설명용 교보재</p>
+      <h3>변압기의 일생 — 6편 · 약 23분</h3>
+      <p>변압기가 태어나 일하고 돌봄을 받기까지, 변압기의 목소리로 따라갑니다. 편을 누르면 바로 재생됩니다.</p>
+      <p class="lnote">변압기의 일반적인 과정을 소개하는 영상이며, 모두 당사 업무는 아닙니다.</p>
+    </div>
+    <ol class="lgrid">
+      <li>
+        <button type="button" class="lbtn vbtn" id="life-1" data-v="video/life-1-720.mp4" data-poster="video/life-1-poster.jpg" data-t="변압기의 일생 1편 · 원리" data-note="3분 56초 · 소리 있음 · 자막 포함 · 설명용 그림 · AI 음성" data-note-m="가로로 보기 권장" data-sound data-next="life-2" data-next-t="2편 제작">
+          <img src="video/life-1-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="lt"><b>1편 원리</b><i>3:56</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="lbtn vbtn" id="life-2" data-v="video/life-2-720.mp4" data-poster="video/life-2-poster.jpg" data-t="변압기의 일생 2편 · 제작" data-note="3분 57초 · 소리 있음 · 자막 포함 · 설명용 그림 · AI 음성" data-note-m="가로로 보기 권장" data-sound data-next="life-3" data-next-t="3편 설치">
+          <img src="video/life-2-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="lt"><b>2편 제작</b><i>3:57</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="lbtn vbtn" id="life-3" data-v="video/life-3-720.mp4" data-poster="video/life-3-poster.jpg" data-t="변압기의 일생 3편 · 설치" data-note="3분 44초 · 소리 있음 · 자막 포함 · 설명용 그림 · AI 음성" data-note-m="가로로 보기 권장" data-sound data-next="life-4" data-next-t="4편 시험">
+          <img src="video/life-3-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="lt"><b>3편 설치</b><i>3:44</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="lbtn vbtn" id="life-4" data-v="video/life-4-720.mp4" data-poster="video/life-4-poster.jpg" data-t="변압기의 일생 4편 · 시험" data-note="3분 51초 · 소리 있음 · 자막 포함 · 설명용 그림 · AI 음성" data-note-m="가로로 보기 권장" data-sound data-next="life-5" data-next-t="5편 운전과 점검">
+          <img src="video/life-4-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="lt"><b>4편 시험</b><i>3:51</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="lbtn vbtn" id="life-5" data-v="video/life-5-720.mp4" data-poster="video/life-5-poster.jpg" data-t="변압기의 일생 5편 · 운전과 점검" data-note="3분 44초 · 소리 있음 · 자막 포함 · 설명용 그림 · AI 음성" data-note-m="가로로 보기 권장" data-sound data-next="life-6" data-next-t="6편 유지보수">
+          <img src="video/life-5-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="lt"><b>5편 운전과 점검</b><i>3:44</i></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="lbtn vbtn" id="life-6" data-v="video/life-6-720.mp4" data-poster="video/life-6-poster.jpg" data-t="변압기의 일생 6편 · 유지보수" data-note="4분 · 소리 있음 · 자막 포함 · 설명용 그림 · AI 음성" data-note-m="가로로 보기 권장" data-sound data-cta>
+          <img src="video/life-6-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
+          <span class="lt"><b>6편 유지보수</b><i>4:00</i></span>
+        </button>
+      </li>
+    </ol>
+    <p class="lmore">4편에 나온 시험은 항목별 영상으로 자세히 볼 수 있습니다. <a class="lsub" href="#tests">시험 항목별 영상 →</a></p>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="shead"><h2>시험 문의</h2><p class="mono">시험 일정과 범위를 상담해 드립니다</p></div>
+  <div class="contact">
+    <div>
+      <p class="about">미래전력연구소(MIRAE POWER LAB)는 변압기 현장시험·진단 전문 업체입니다. 자체 보유·교정된 시험 장비로 현장에 출동하며, 측정부터 성적서 발행까지 직접 책임집니다. 현장 시험은 대표가 직접 나가 측정합니다.</p>
+      <p>인수시험, 정기점검, 이상 발생 후 진단까지 맡습니다.
+         설비 사양과 시험 시점을 알려주시면 범위와 소요 시간을 정리해 영업일 기준 24시간 이내에 회신드립니다.</p>
+      <p>기존 SFRA 측정 자료가 있으면 함께 주십시오 — 공장 출하 시험 기록이면 가장 좋습니다.
+         없으면 이번 측정이 다음 점검의 기준값이 됩니다.
+         다른 종목도 이전 성적서를 함께 보내 주시면 판정에 참고합니다.</p>
+      <ul class="promise">
+        <li><b>출동 권역</b> 전국</li>
+        <li><b>사고 후 진단</b> 영업일 기준 2일(48시간) 이내 출동</li>
+        <li><b>성적서</b> 시험 완료 후 24시간 이내 PDF</li>
+        <li><b>자료</b> 보내 주신 명판 · 도면 자료는 해당 시험에만 쓰고 외부에 공개하지 않습니다</li>
+      </ul>
+      <p class="fine">판정은 IEC · IEEE 표준 및 발주처 · 제조사 기준에 맞춰 하고 기록합니다.
+         거래처 등록 서류(사업자등록증 · 통장 사본)는 요청하시면 바로 보내드립니다.</p>
+      <!-- 견적 요청서 파일과 같은 폴더에 두면 그대로 열립니다.
+           파일 이름을 바꾸면 여기 href 한 곳만 고치면 됩니다. -->
+      <a class="cta" href="견적요청서.html">견적 요청하기</a>
+    </div>
+    <table class="info">
+      <tr><th>상호</th><td>미래전력연구소</td></tr>
+      <tr><th>사업자등록번호</th><td class="mono">401-15-83004</td></tr>
+      <tr><th>업종</th><td>변압기 시험 및 진단</td></tr>
+      <tr><th>대표자</th><td>한승훈</td></tr>
+      <tr><th>주소</th><td>대전광역시 유성구</td></tr>
+      <tr><th>전화</th><td class="mono"><a href="tel:01080010119">010-8001-0119</a> <span style="font-family:Pretendard,sans-serif;letter-spacing:0;font-size:12px;color:var(--ink-3)">(대표 직통)</span></td></tr>
+      <tr><th>이메일</th><td class="mono"><a href="mailto:info@mrpower.kr">info@mrpower.kr</a></td></tr>
+      <tr><th>시험기록판</th><td><a href="/find/">기록판 번호로 성적서 찾기</a></td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<script type="application/json" id="sfradata">{"f_lo":20.0,"f_hi":2000000.0,"grid":[20.0,21.6,23.2,24.8,26.4,28.0,29.6,31.2,32.8,34.4,36.0,37.6,39.2,40.8,42.4,44.0,45.6,47.2,48.8,50.4,52.0,53.6,55.2,56.8,58.4,60.0,61.6,63.2,64.8,66.4,68.0,69.6,71.2,72.8,74.4,76.0,77.6,79.2,80.8,82.4,84.0,85.6,87.2,88.8,90.4,92.0,93.6,95.2,96.8,98.4,100.0,101.1,102.2,103.3,104.5,105.6,106.8,108.0,109.2,110.4,111.6,112.8,114.1,115.3,116.6,117.9,119.2,120.5,121.8,123.2,124.5,125.9,127.3,128.7,130.1,131.5,133.0,134.5,135.9,137.4,138.9,140.5,142.0,143.6,145.2,146.8,148.4,150.0,151.7,153.4,155.1,156.8,158.5,160.2,162.0,163.8,165.6,167.4,169.3,171.1,173.0,174.9,176.9,178.8,180.8,182.8,184.8,186.8,188.9,191.0,193.1,195.2,197.3,199.5,201.7,203.9,206.2,208.5,210.8,213.1,215.4,217.8,220.2,222.6,225.1,227.6,230.1,232.6,235.2,237.8,240.4,243.1,245.7,248.4,251.2,254.0,256.8,259.6,262.5,265.3,268.3,271.2,274.2,277.2,280.3,283.4,286.5,289.7,292.9,296.1,299.4,302.7,306.0,309.4,312.8,316.2,319.7,323.2,326.8,330.4,334.0,337.7,341.5,345.2,349.0,352.9,356.8,360.7,364.7,368.7,372.8,376.9,381.0,385.2,389.5,393.8,398.1,402.5,406.9,411.4,416.0,420.5,425.2,429.9,434.6,439.4,444.2,449.1,454.1,459.1,464.2,469.3,474.4,479.7,485.0,490.3,495.7,501.2,506.7,512.3,517.9,523.7,529.4,535.3,541.2,547.1,553.2,559.3,565.4,571.7,578.0,584.3,590.8,597.3,603.9,610.5,617.3,624.1,631.0,637.9,644.9,652.1,659.2,666.5,673.9,681.3,688.8,696.4,704.1,711.8,719.7,727.6,735.6,743.8,752.0,760.2,768.6,777.1,785.7,794.3,803.1,811.9,820.9,829.9,839.1,848.3,857.7,867.2,876.7,886.4,896.2,906.0,916.0,926.1,936.3,946.7,957.1,967.6,978.3,989.1,1000.0,1011.0,1022.2,1033.4,1044.8,1056.4,1068.0,1079.8,1091.7,1103.7,1115.9,1128.2,1140.6,1153.2,1165.9,1178.8,1191.8,1204.9,1218.2,1231.6,1245.2,1258.9,1272.8,1286.8,1301.0,1315.4,1329.9,1344.5,1359.4,1374.3,1389.5,1404.8,1420.3,1436.0,1451.8,1467.8,1484.0,1500.3,1516.9,1533.6,1550.5,1567.6,1584.9,1602.4,1620.0,1637.9,1656.0,1674.2,1692.7,1711.3,1730.2,1749.3,1768.6,1788.1,1807.8,1827.7,1847.8,1868.2,1888.8,1909.6,1930.7,1952.0,1973.5,1995.3,2017.3,2039.5,2062.0,2084.7,2107.7,2130.9,2154.4,2178.2,2202.2,2226.5,2251.0,2275.8,2300.9,2326.3,2352.0,2377.9,2404.1,2430.6,2457.4,2484.5,2511.9,2539.6,2567.6,2595.9,2624.5,2653.4,2682.7,2712.3,2742.2,2772.4,2803.0,2833.9,2865.1,2896.7,2928.6,2960.9,2993.6,3026.6,3059.9,3093.7,3127.8,3162.3,3197.1,3232.4,3268.0,3304.1,3340.5,3377.3,3414.5,3452.2,3490.3,3528.7,3567.6,3607.0,3646.7,3686.9,3727.6,3768.7,3810.2,3852.2,3894.7,3937.7,3981.1,4025.0,4069.3,4114.2,4159.6,4205.4,4251.8,4298.7,4346.1,4394.0,4442.4,4491.4,4540.9,4591.0,4641.6,4692.8,4744.5,4796.8,4849.7,4903.2,4957.2,5011.9,5067.1,5123.0,5179.5,5236.6,5294.3,5352.7,5411.7,5471.4,5531.7,5592.7,5654.3,5716.7,5779.7,5843.4,5907.8,5973.0,6038.8,6105.4,6172.7,6240.8,6309.6,6379.1,6449.5,6520.6,6592.5,6665.1,6738.6,6812.9,6888.0,6964.0,7040.8,7118.4,7196.9,7276.2,7356.4,7437.5,7519.5,7602.4,7686.2,7771.0,7856.7,7943.3,8030.9,8119.4,8208.9,8299.4,8390.9,8483.4,8577.0,8671.5,8767.1,8863.8,8961.5,9060.3,9160.2,9261.2,9363.3,9466.5,9570.9,9676.4,9783.1,9891.0,10000.0,10110.2,10221.7,10334.4,10448.3,10563.5,10680.0,10797.8,10916.8,11037.2,11158.8,11281.9,11406.2,11532.0,11659.1,11787.7,11917.6,12049.0,12181.9,12316.2,12452.0,12589.3,12728.1,12868.4,13010.3,13153.7,13298.7,13445.3,13593.6,13743.4,13895.0,14048.1,14203.0,14359.6,14517.9,14678.0,14839.8,15003.4,15168.8,15336.1,15505.2,15676.1,15848.9,16023.7,16200.3,16378.9,16559.5,16742.1,16926.7,17113.3,17302.0,17492.7,17685.6,17880.6,18077.7,18277.0,18478.5,18682.2,18888.2,19096.4,19307.0,19519.8,19735.0,19952.6,20172.6,20395.0,20619.9,20847.2,21077.0,21309.4,21544.3,21781.9,22022.0,22264.8,22510.3,22758.5,23009.4,23263.1,23519.5,23778.8,24041.0,24306.0,24574.0,24844.9,25118.9,25395.8,25675.8,25958.9,26245.1,26534.4,26827.0,27122.7,27421.8,27724.1,28029.7,28338.8,28651.2,28967.1,29286.4,29609.3,29935.8,30265.8,30599.5,30936.9,31277.9,31622.8,31971.4,32323.9,32680.3,33040.6,33404.8,33773.1,34145.5,34521.9,34902.5,35287.3,35676.4,36069.7,36467.4,36869.5,37275.9,37686.9,38102.4,38522.5,38947.2,39376.6,39810.7,40249.6,40693.4,41142.0,41595.6,42054.2,42517.9,42986.6,43460.6,43939.7,44424.1,44913.9,45409.1,45909.7,46415.9,46927.6,47445.0,47968.1,48496.9,49031.6,49572.2,50118.7,50671.3,51229.9,51794.7,52365.8,52943.1,53526.8,54117.0,54713.6,55316.8,55926.7,56543.3,57166.7,57796.9,58434.1,59078.4,59729.7,60388.2,61054.0,61727.1,62407.7,63095.7,63791.4,64494.7,65205.7,65924.6,66651.4,67386.3,68129.2,68880.3,69639.7,70407.5,71183.8,71968.6,72762.0,73564.2,74375.3,75195.3,76024.3,76862.5,77709.9,78566.6,79432.8,80308.6,81194.0,82089.1,82994.2,83909.2,84834.3,85769.6,86715.2,87671.2,88637.8,89615.1,90603.1,91602.0,92611.9,93632.9,94665.2,95708.9,96764.1,97830.9,98909.5,100000.0,101102.5,102217.2,103344.1,104483.5,105635.4,106800.0,107977.5,109168.0,110371.6,111588.4,112818.7,114062.5,115320.0,116591.4,117876.9,119176.5,120490.4,121818.8,123161.8,124519.7,125892.5,127280.5,128683.8,130102.5,131536.9,132987.1,134453.3,135935.6,137434.3,138949.5,140481.5,142030.3,143596.2,145179.3,146779.9,148398.2,150034.3,151688.4,153360.8,155051.6,156761.0,158489.3,160236.7,162003.3,163789.4,165595.2,167420.8,169266.7,171132.8,173019.6,174927.1,176855.7,178805.5,180776.9,182769.9,184785.0,186822.2,188882.0,190964.4,193069.8,195198.4,197350.4,199526.2,201726.0,203950.0,206198.6,208471.9,210770.4,213094.1,215443.5,217818.7,220220.2,222648.1,225102.8,227584.6,230093.7,232630.5,235195.3,237788.3,240409.9,243060.4,245740.2,248449.5,251188.6,253958.0,256757.9,259588.7,262450.6,265344.2,268269.6,271227.3,274217.5,277240.8,280297.4,283387.7,286512.0,289670.8,292864.5,296093.3,299357.7,302658.2,305995.0,309368.6,312779.4,316227.8,319714.2,323239.0,326802.8,330405.8,334048.5,337731.4,341454.9,345219.4,349025.5,352873.5,356763.9,360697.3,364674.0,368694.5,372759.4,376869.1,381024.0,385224.8,389472.0,393765.9,398107.2,402496.3,406933.8,411420.3,415956.2,420542.1,425178.6,429866.2,434605.5,439397.1,444241.4,449139.2,454091.0,459097.3,464158.9,469276.2,474450.0,479680.8,484969.3,490316.1,495721.9,501187.2,506712.8,512299.4,517947.5,523657.9,529431.2,535268.2,541169.5,547135.9,553168.1,559266.8,565432.7,571666.7,577969.3,584341.4,590783.8,597297.2,603882.4,610540.2,617271.4,624076.9,630957.3,637913.7,644946.7,652057.2,659246.2,666514.4,673862.7,681292.1,688803.3,696397.4,704075.2,711837.6,719685.7,727620.2,735642.3,743752.7,751952.6,760242.9,768624.6,777098.7,785666.2,794328.2,803085.7,811939.8,820891.4,829941.8,839091.9,848342.9,857695.9,867152.0,876712.4,886378.2,896150.5,906030.6,916019.6,926118.7,936329.2,946652.3,957089.1,967641.1,978309.3,989095.2,1000000.0,1006379.4,1012799.5,1019260.6,1025762.9,1032306.6,1038892.1,1045519.7,1052189.5,1058901.8,1065657.0,1072455.2,1079296.9,1086182.1,1093111.3,1100084.8,1107102.6,1114165.3,1121273.0,1128426.1,1135624.8,1142869.4,1150160.2,1157497.6,1164881.7,1172313.0,1179791.7,1187318.0,1194892.4,1202515.1,1210186.5,1217906.7,1225676.3,1233495.4,1241364.3,1249283.5,1257253.2,1265273.7,1273345.4,1281468.6,1289643.6,1297870.8,1306150.5,1314482.9,1322868.6,1331307.7,1339800.6,1348347.8,1356949.4,1365606.0,1374317.7,1383085.1,1391908.4,1400787.9,1409724.1,1418717.3,1427767.9,1436876.2,1446042.6,1455267.5,1464551.3,1473894.3,1483296.8,1492759.4,1502282.3,1511866.0,1521510.8,1531217.2,1540985.4,1550816.0,1560709.3,1570665.7,1580685.6,1590769.5,1600917.6,1611130.5,1621408.6,1631752.2,1642161.9,1652637.9,1663180.7,1673790.9,1684468.6,1695214.6,1706029.0,1716912.5,1727865.4,1738888.1,1749981.2,1761145.1,1772380.1,1783686.9,1795065.8,1806517.2,1818041.7,1829639.8,1841311.8,1853058.3,1864879.7,1876776.5,1888749.3,1900798.4,1912924.3,1925127.7,1937408.9,1949768.4,1962206.8,1974724.5,1987322.1,2000000.0],"series":{"H":{"label":"1차 권선 H1-H0","a":[-38.53,-39.1,-39.64,-40.15,-40.64,-41.1,-41.54,-41.97,-42.37,-42.76,-43.13,-43.49,-43.84,-44.17,-44.5,-44.81,-45.11,-45.41,-45.69,-45.96,-46.23,-46.49,-46.74,-46.98,-47.22,-47.45,-47.68,-47.9,-48.12,-48.32,-48.53,-48.73,-48.93,-49.12,-49.31,-49.49,-49.67,-49.85,-50.02,-50.2,-50.36,-50.53,-50.69,-50.85,-51.01,-51.16,-51.31,-51.46,-51.6,-51.75,-51.89,-51.98,-52.08,-52.18,-52.28,-52.38,-52.47,-52.57,-52.66,-52.77,-52.86,-52.96,-53.05,-53.15,-53.26,-53.35,-53.45,-53.55,-53.65,-53.74,-53.84,-53.94,-54.03,-54.14,-54.24,-54.34,-54.44,-54.53,-54.63,-54.73,-54.84,-54.94,-55.03,-55.13,-55.23,-55.33,-55.44,-55.54,-55.64,-55.74,-55.84,-55.94,-56.04,-56.14,-56.24,-56.34,-56.45,-56.55,-56.66,-56.76,-56.86,-56.97,-57.07,-57.17,-57.28,-57.38,-57.49,-57.59,-57.69,-57.8,-57.91,-58.01,-58.12,-58.23,-58.33,-58.44,-58.55,-58.66,-58.76,-58.87,-58.98,-59.09,-59.2,-59.31,-59.42,-59.53,-59.64,-59.75,-59.86,-59.97,-60.08,-60.2,-60.31,-60.43,-60.54,-60.66,-60.77,-60.89,-61.0,-61.12,-61.24,-61.36,-61.48,-61.6,-61.72,-61.85,-61.97,-62.08,-62.21,-62.34,-62.46,-62.59,-62.71,-62.84,-62.97,-63.1,-63.23,-63.35,-63.48,-63.62,-63.75,-63.89,-64.02,-64.16,-64.3,-64.44,-64.58,-64.72,-64.87,-65.01,-65.16,-65.31,-65.46,-65.61,-65.76,-65.92,-66.07,-66.23,-66.4,-66.56,-66.72,-66.89,-67.06,-67.23,-67.42,-67.57,-67.76,-67.95,-68.12,-68.32,-68.51,-68.7,-68.91,-69.11,-69.33,-69.52,-69.75,-69.96,-70.18,-70.42,-70.66,-70.91,-71.16,-71.41,-71.68,-71.95,-72.22,-72.52,-72.83,-73.13,-73.45,-73.8,-74.14,-74.5,-74.89,-75.29,-75.72,-76.16,-76.62,-77.13,-77.67,-78.22,-78.81,-79.41,-80.03,-80.64,-81.16,-81.43,-81.4,-80.95,-80.0,-78.87,-77.88,-77.23,-76.98,-77.12,-77.44,-78.12,-79.05,-79.97,-80.93,-81.94,-82.97,-83.94,-84.78,-85.44,-85.82,-85.87,-85.65,-85.2,-84.58,-83.86,-83.11,-82.36,-81.62,-80.94,-80.3,-79.66,-79.1,-78.53,-77.99,-77.51,-77.03,-76.57,-76.14,-75.73,-75.33,-74.94,-74.59,-74.23,-73.88,-73.55,-73.23,-72.93,-72.63,-72.33,-72.04,-71.78,-71.51,-71.25,-71.0,-70.74,-70.51,-70.28,-70.04,-69.81,-69.59,-69.37,-69.16,-68.94,-68.73,-68.53,-68.34,-68.14,-67.95,-67.76,-67.57,-67.38,-67.2,-67.03,-66.85,-66.67,-66.5,-66.33,-66.16,-65.99,-65.83,-65.66,-65.5,-65.34,-65.18,-65.02,-64.87,-64.72,-64.56,-64.41,-64.26,-64.11,-63.96,-63.81,-63.66,-63.52,-63.38,-63.23,-63.09,-62.95,-62.8,-62.66,-62.53,-62.38,-62.25,-62.11,-61.97,-61.84,-61.7,-61.57,-61.43,-61.3,-61.16,-61.03,-60.9,-60.76,-60.63,-60.49,-60.36,-60.23,-60.1,-59.97,-59.83,-59.7,-59.57,-59.44,-59.31,-59.18,-59.05,-58.92,-58.79,-58.66,-58.52,-58.39,-58.26,-58.13,-58.0,-57.87,-57.73,-57.6,-57.47,-57.34,-57.2,-57.07,-56.94,-56.81,-56.67,-56.53,-56.4,-56.27,-56.13,-55.99,-55.85,-55.72,-55.58,-55.44,-55.3,-55.16,-55.02,-54.88,-54.73,-54.59,-54.45,-54.3,-54.16,-54.01,-53.86,-53.71,-53.56,-53.41,-53.26,-53.1,-52.95,-52.79,-52.63,-52.47,-52.31,-52.15,-51.98,-51.82,-51.65,-51.48,-51.31,-51.13,-50.96,-50.78,-50.6,-50.41,-50.23,-50.04,-49.85,-49.65,-49.45,-49.25,-49.05,-48.84,-48.63,-48.41,-48.2,-47.97,-47.74,-47.51,-47.27,-47.03,-46.78,-46.52,-46.26,-45.99,-45.72,-45.44,-45.15,-44.85,-44.54,-44.23,-43.9,-43.57,-43.22,-42.86,-42.49,-42.1,-41.71,-41.3,-40.87,-40.42,-39.97,-39.49,-39.0,-38.5,-37.98,-37.46,-36.93,-36.41,-35.91,-35.45,-35.04,-34.71,-34.48,-34.36,-34.39,-34.54,-34.81,-35.18,-35.64,-36.14,-36.69,-37.25,-37.82,-38.39,-38.95,-39.5,-40.04,-40.56,-41.06,-41.56,-42.03,-42.5,-42.95,-43.39,-43.81,-44.23,-44.63,-45.02,-45.41,-45.79,-46.16,-46.53,-46.89,-47.24,-47.59,-47.93,-48.27,-48.61,-48.95,-49.28,-49.61,-49.95,-50.28,-50.6,-50.93,-51.26,-51.6,-51.94,-52.28,-52.62,-52.96,-53.31,-53.68,-54.03,-54.41,-54.78,-55.14,-55.52,-55.93,-56.31,-56.7,-57.09,-57.45,-57.81,-58.07,-58.3,-58.46,-58.45,-58.35,-58.03,-57.57,-56.93,-56.12,-55.24,-54.26,-53.24,-52.22,-51.25,-50.39,-49.7,-49.26,-49.08,-49.13,-49.4,-49.83,-50.35,-50.94,-51.56,-52.2,-52.83,-53.48,-54.09,-54.7,-55.31,-55.94,-56.52,-57.07,-57.61,-58.09,-58.5,-58.82,-59.08,-59.27,-59.47,-59.72,-60.07,-60.48,-60.9,-61.23,-61.35,-61.25,-60.79,-60.05,-59.06,-57.91,-56.72,-55.56,-54.51,-53.66,-53.12,-52.92,-53.03,-53.4,-53.95,-54.63,-55.37,-56.14,-56.93,-57.72,-58.49,-59.28,-60.07,-60.88,-61.67,-62.46,-63.29,-64.1,-64.92,-65.7,-66.4,-67.05,-67.63,-68.03,-68.26,-68.23,-67.97,-67.67,-67.27,-66.85,-66.23,-65.63,-65.04,-64.44,-63.71,-63.15,-62.6,-62.09,-61.56,-61.08,-60.64,-60.19,-59.89,-59.63,-59.35,-59.06,-58.72,-58.3,-57.75,-57.15,-56.5,-55.87,-55.28,-54.77,-54.34,-53.87,-53.37,-52.84,-52.17,-51.24,-50.02,-48.65,-47.39,-46.38,-45.55,-44.87,-44.26,-43.81,-43.54,-43.42,-43.32,-43.09,-42.68,-42.18,-41.8,-41.73,-42.09,-42.82,-43.81,-44.96,-46.13,-47.32,-48.46,-49.6,-50.68,-51.71,-52.73,-53.72,-54.66,-55.58,-56.54,-57.46,-58.37,-59.23,-60.0,-60.83,-61.51,-62.09,-62.36,-62.2,-61.59,-60.53,-59.27,-58.03,-56.93,-55.84,-54.58,-53.23,-52.11,-51.43,-51.17,-51.15,-51.24,-51.32,-51.38,-51.39,-51.36,-51.3,-51.2,-51.06,-50.9,-50.72,-50.51,-50.27,-50.02,-49.74,-49.44,-49.11,-48.77,-48.43,-48.11,-47.82,-47.54,-47.25,-46.92,-46.65,-46.66,-47.27,-48.75,-50.99,-53.52,-55.75,-57.19,-57.71,-57.62,-57.29,-56.96,-56.66,-56.45,-56.32,-56.17,-55.8,-54.92,-53.25,-50.99,-48.81,-47.24,-46.43,-46.16,-46.12,-46.15,-46.18,-46.18,-46.15,-46.09,-45.99,-45.87,-45.73,-45.57,-45.4,-45.25,-45.23,-45.47,-46.09,-46.84,-47.28,-47.34,-47.23,-47.05,-46.88,-46.71,-46.56,-46.39,-46.12,-45.63,-44.96,-44.39,-44.05,-43.86,-43.73,-43.61,-43.49,-43.35,-43.21,-43.05,-42.91,-42.8,-42.81,-43.0,-43.25,-43.36,-43.3,-43.16,-42.99,-42.81,-42.62,-42.4,-42.1,-41.78,-41.51,-41.3,-41.12,-40.95,-40.78,-40.61,-40.44,-40.3,-40.22,-40.19,-40.13,-39.99,-39.81,-39.61,-39.42,-39.26,-39.1,-39.0,-39.0,-39.14,-39.34,-39.52,-39.58,-39.54,-39.44,-39.32,-39.16,-38.94,-38.68,-38.41,-38.14,-37.86,-37.58,-37.28,-36.96,-36.63,-36.28,-35.98,-35.89,-36.52,-38.12,-39.65,-39.75,-38.74,-37.84,-37.24,-36.79,-36.4,-36.04,-35.72,-35.42,-35.15,-34.89,-34.63,-34.4,-34.18,-33.99,-33.82,-33.66,-33.51,-33.38,-33.24,-33.12,-33.04,-32.97,-32.82,-32.64,-32.46,-32.32,-32.27,-32.37,-32.72,-33.33,-34.07,-34.65,-34.91,-34.91,-34.69,-34.28,-33.73,-33.17,-32.66,-32.21,-31.74,-31.2,-30.63,-30.06,-29.5,-28.98,-28.58,-28.34,-28.3,-28.76,-30.33,-32.52,-34.01,-34.55,-35.9,-37.87,-39.41,-41.91,-45.27,-47.19,-46.12,-44.23,-41.77,-39.48,-37.83,-36.52,-35.55,-35.03,-34.67,-34.81,-35.02,-35.44,-35.81,-36.16,-36.3,-36.37,-36.24,-36.1,-35.91,-35.7,-35.45,-35.15,-34.83,-34.5,-34.2,-33.95,-33.82,-33.77,-33.94,-34.15,-34.47,-34.77,-35.03,-35.24,-35.42,-35.62,-35.81,-35.97,-36.11,-36.22,-36.29,-36.34,-36.29,-36.21,-36.05,-35.87,-35.66,-35.43,-35.2,-34.98,-34.79,-34.65,-34.55,-34.49,-34.53,-34.61,-34.95,-35.41,-36.11,-36.84,-37.61,-38.27,-38.91,-39.61,-40.31,-41.05,-40.58,-39.36,-37.15,-34.88,-33.05,-31.63,-30.83,-30.53,-30.49,-30.69,-30.99,-31.68,-32.52,-33.56,-34.43,-35.23,-35.64,-36.01,-36.36,-37.1,-38.27,-40.39,-42.84,-45.73,-47.89,-47.99,-47.41,-46.18,-45.68,-45.42,-46.21,-46.57,-45.96,-45.03,-43.88,-43.2,-42.65,-42.28,-41.79,-41.06,-40.52,-40.09,-39.67],"b":[-37.52,-38.14,-38.73,-39.28,-39.8,-40.3,-40.76,-41.2,-41.62,-42.02,-42.41,-42.78,-43.13,-43.47,-43.79,-44.11,-44.41,-44.71,-44.99,-45.27,-45.53,-45.79,-46.04,-46.29,-46.53,-46.76,-46.99,-47.21,-47.42,-47.63,-47.84,-48.04,-48.24,-48.43,-48.62,-48.8,-48.98,-49.16,-49.34,-49.51,-49.67,-49.84,-50.0,-50.16,-50.32,-50.47,-50.62,-50.77,-50.92,-51.06,-51.2,-51.3,-51.4,-51.49,-51.59,-51.69,-51.78,-51.88,-51.98,-52.08,-52.17,-52.27,-52.37,-52.47,-52.56,-52.66,-52.76,-52.86,-52.96,-53.06,-53.15,-53.25,-53.35,-53.45,-53.55,-53.65,-53.74,-53.84,-53.94,-54.04,-54.14,-54.24,-54.34,-54.44,-54.54,-54.64,-54.74,-54.84,-54.94,-55.04,-55.15,-55.25,-55.35,-55.45,-55.55,-55.65,-55.75,-55.86,-55.96,-56.06,-56.16,-56.27,-56.37,-56.47,-56.58,-56.68,-56.78,-56.88,-56.99,-57.1,-57.2,-57.3,-57.41,-57.52,-57.62,-57.73,-57.84,-57.94,-58.05,-58.16,-58.27,-58.37,-58.48,-58.59,-58.7,-58.81,-58.92,-59.03,-59.14,-59.25,-59.36,-59.48,-59.59,-59.7,-59.81,-59.93,-60.04,-60.15,-60.27,-60.38,-60.5,-60.62,-60.73,-60.85,-60.97,-61.09,-61.21,-61.33,-61.45,-61.57,-61.69,-61.81,-61.94,-62.06,-62.19,-62.32,-62.44,-62.57,-62.7,-62.83,-62.96,-63.09,-63.22,-63.36,-63.49,-63.63,-63.77,-63.9,-64.04,-64.18,-64.32,-64.47,-64.61,-64.76,-64.91,-65.06,-65.21,-65.36,-65.51,-65.67,-65.83,-65.99,-66.15,-66.31,-66.48,-66.65,-66.82,-66.99,-67.17,-67.35,-67.53,-67.72,-67.9,-68.09,-68.29,-68.48,-68.68,-68.89,-69.1,-69.31,-69.53,-69.76,-69.98,-70.22,-70.46,-70.71,-70.96,-71.22,-71.49,-71.77,-72.06,-72.36,-72.66,-72.97,-73.31,-73.65,-74.01,-74.39,-74.78,-75.19,-75.63,-76.09,-76.58,-77.1,-77.65,-78.23,-78.84,-79.47,-80.1,-80.67,-81.09,-81.25,-80.98,-80.28,-79.25,-78.17,-77.32,-76.89,-76.94,-77.4,-78.14,-79.05,-80.06,-81.14,-82.24,-83.32,-84.35,-85.24,-85.9,-86.24,-86.21,-85.86,-85.26,-84.53,-83.74,-82.94,-82.16,-81.41,-80.7,-80.04,-79.4,-78.81,-78.24,-77.7,-77.2,-76.73,-76.27,-75.83,-75.42,-75.02,-74.63,-74.26,-73.91,-73.57,-73.24,-72.92,-72.61,-72.31,-72.02,-71.73,-71.46,-71.19,-70.93,-70.68,-70.43,-70.18,-69.95,-69.72,-69.49,-69.26,-69.04,-68.83,-68.62,-68.41,-68.21,-68.01,-67.81,-67.62,-67.43,-67.24,-67.05,-66.87,-66.69,-66.51,-66.33,-66.16,-65.99,-65.82,-65.65,-65.49,-65.32,-65.16,-65.0,-64.84,-64.68,-64.53,-64.37,-64.22,-64.06,-63.91,-63.76,-63.61,-63.46,-63.32,-63.17,-63.02,-62.88,-62.74,-62.59,-62.45,-62.31,-62.17,-62.03,-61.89,-61.75,-61.62,-61.48,-61.34,-61.2,-61.07,-60.93,-60.8,-60.66,-60.53,-60.39,-60.26,-60.13,-59.99,-59.86,-59.73,-59.59,-59.46,-59.33,-59.2,-59.06,-58.93,-58.8,-58.67,-58.54,-58.4,-58.27,-58.14,-58.01,-57.87,-57.74,-57.61,-57.48,-57.34,-57.21,-57.07,-56.94,-56.8,-56.67,-56.53,-56.4,-56.26,-56.13,-55.99,-55.85,-55.71,-55.58,-55.44,-55.3,-55.16,-55.01,-54.87,-54.73,-54.59,-54.44,-54.3,-54.15,-54.0,-53.85,-53.7,-53.55,-53.4,-53.25,-53.09,-52.94,-52.78,-52.62,-52.47,-52.3,-52.14,-51.98,-51.81,-51.64,-51.47,-51.3,-51.13,-50.95,-50.77,-50.59,-50.41,-50.22,-50.03,-49.84,-49.65,-49.45,-49.25,-49.05,-48.84,-48.63,-48.41,-48.19,-47.97,-47.74,-47.51,-47.27,-47.03,-46.78,-46.53,-46.27,-46.0,-45.73,-45.45,-45.16,-44.86,-44.55,-44.24,-43.92,-43.58,-43.23,-42.88,-42.51,-42.12,-41.73,-41.32,-40.89,-40.45,-39.99,-39.52,-39.03,-38.53,-38.01,-37.48,-36.96,-36.43,-35.93,-35.45,-35.03,-34.69,-34.44,-34.31,-34.32,-34.46,-34.72,-35.09,-35.54,-36.05,-36.59,-37.16,-37.73,-38.3,-38.86,-39.41,-39.95,-40.48,-40.99,-41.48,-41.96,-42.43,-42.88,-43.32,-43.75,-44.17,-44.57,-44.97,-45.36,-45.74,-46.11,-46.48,-46.84,-47.19,-47.54,-47.88,-48.23,-48.56,-48.9,-49.23,-49.57,-49.9,-50.23,-50.56,-50.89,-51.22,-51.56,-51.9,-52.23,-52.58,-52.92,-53.27,-53.63,-53.99,-54.36,-54.74,-55.12,-55.5,-55.89,-56.28,-56.67,-57.06,-57.43,-57.77,-58.07,-58.31,-58.46,-58.49,-58.37,-58.08,-57.62,-56.98,-56.2,-55.3,-54.32,-53.29,-52.26,-51.28,-50.4,-49.7,-49.23,-49.02,-49.06,-49.32,-49.74,-50.27,-50.86,-51.49,-52.12,-52.76,-53.4,-54.03,-54.65,-55.27,-55.87,-56.46,-57.03,-57.57,-58.06,-58.48,-58.81,-59.06,-59.24,-59.43,-59.67,-60.01,-60.43,-60.87,-61.22,-61.4,-61.29,-60.85,-60.1,-59.11,-57.97,-56.76,-55.59,-54.52,-53.66,-53.09,-52.85,-52.95,-53.32,-53.88,-54.56,-55.31,-56.08,-56.87,-57.66,-58.46,-59.25,-60.05,-60.84,-61.65,-62.45,-63.26,-64.07,-64.87,-65.66,-66.4,-67.08,-67.64,-68.06,-68.3,-68.34,-68.18,-67.85,-67.39,-66.85,-66.25,-65.63,-65.0,-64.38,-63.77,-63.19,-62.62,-62.07,-61.56,-61.07,-60.62,-60.22,-59.88,-59.59,-59.34,-59.06,-58.73,-58.31,-57.78,-57.17,-56.51,-55.86,-55.28,-54.77,-54.31,-53.87,-53.41,-52.87,-52.19,-51.25,-50.03,-48.67,-47.4,-46.37,-45.54,-44.85,-44.26,-43.8,-43.53,-43.41,-43.33,-43.11,-42.69,-42.18,-41.78,-41.69,-42.03,-42.77,-43.77,-44.92,-46.11,-47.3,-48.45,-49.58,-50.66,-51.71,-52.72,-53.71,-54.68,-55.63,-56.55,-57.46,-58.36,-59.23,-60.06,-60.85,-61.56,-62.13,-62.45,-62.36,-61.75,-60.62,-59.24,-57.95,-56.87,-55.84,-54.6,-53.21,-52.03,-51.34,-51.1,-51.11,-51.2,-51.29,-51.35,-51.36,-51.34,-51.27,-51.17,-51.04,-50.88,-50.7,-50.49,-50.26,-50.0,-49.72,-49.41,-49.09,-48.75,-48.41,-48.08,-47.78,-47.51,-47.22,-46.9,-46.61,-46.57,-47.15,-48.66,-50.96,-53.57,-55.84,-57.23,-57.65,-57.5,-57.15,-56.78,-56.48,-56.27,-56.12,-55.98,-55.66,-54.84,-53.19,-50.91,-48.69,-47.12,-46.34,-46.08,-46.05,-46.09,-46.11,-46.11,-46.08,-46.02,-45.92,-45.8,-45.66,-45.49,-45.32,-45.17,-45.13,-45.37,-45.99,-46.74,-47.16,-47.22,-47.1,-46.92,-46.74,-46.57,-46.41,-46.24,-45.97,-45.49,-44.82,-44.24,-43.91,-43.72,-43.59,-43.47,-43.34,-43.2,-43.05,-42.89,-42.74,-42.63,-42.62,-42.81,-43.07,-43.18,-43.1,-42.95,-42.77,-42.59,-42.41,-42.19,-41.89,-41.56,-41.3,-41.09,-40.92,-40.75,-40.58,-40.4,-40.23,-40.08,-40.0,-39.98,-39.93,-39.79,-39.6,-39.4,-39.22,-39.05,-38.89,-38.77,-38.75,-38.89,-39.11,-39.3,-39.38,-39.34,-39.26,-39.15,-39.01,-38.8,-38.55,-38.29,-38.03,-37.77,-37.5,-37.21,-36.89,-36.56,-36.22,-35.89,-35.74,-36.3,-38.11,-39.93,-39.94,-38.74,-37.84,-37.26,-36.81,-36.42,-36.06,-35.74,-35.43,-35.16,-34.9,-34.63,-34.38,-34.16,-33.96,-33.78,-33.61,-33.47,-33.34,-33.19,-33.06,-32.99,-32.92,-32.77,-32.58,-32.39,-32.25,-32.18,-32.25,-32.58,-33.19,-33.95,-34.55,-34.83,-34.84,-34.63,-34.23,-33.68,-33.12,-32.61,-32.16,-31.7,-31.16,-30.59,-30.02,-29.47,-28.95,-28.56,-28.33,-28.29,-28.69,-30.21,-32.5,-34.2,-34.75,-35.8,-37.86,-39.31,-41.59,-45.14,-47.64,-46.92,-44.47,-41.75,-39.48,-37.73,-36.4,-35.43,-34.8,-34.52,-34.53,-34.79,-35.2,-35.63,-35.98,-36.18,-36.21,-36.13,-35.99,-35.82,-35.63,-35.4,-35.11,-34.79,-34.45,-34.14,-33.88,-33.71,-33.7,-33.83,-34.1,-34.43,-34.77,-35.05,-35.26,-35.44,-35.63,-35.83,-36.02,-36.19,-36.33,-36.45,-36.52,-36.53,-36.46,-36.33,-36.15,-35.95,-35.74,-35.51,-35.29,-35.1,-34.97,-34.87,-34.82,-34.82,-34.91,-35.16,-35.63,-36.32,-37.14,-37.96,-38.71,-39.4,-40.13,-40.98,-41.86,-41.89,-40.09,-37.58,-35.27,-33.27,-31.82,-31.04,-30.79,-30.79,-30.89,-31.17,-31.79,-32.76,-33.88,-34.9,-35.68,-36.18,-36.49,-36.76,-37.32,-38.47,-40.41,-43.08,-46.23,-48.96,-49.49,-48.27,-46.97,-46.2,-46.16,-46.91,-47.66,-46.95,-45.5,-44.32,-43.53,-43.08,-42.77,-42.31,-41.58,-40.78,-40.56,-41.26],"rlf":[3.87,4.03,3.44]},"X":{"label":"2차 권선 X1-X0","a":[-4.7,-4.89,-5.08,-5.25,-5.42,-5.57,-5.71,-5.85,-5.97,-6.09,-6.21,-6.32,-6.43,-6.53,-6.63,-6.72,-6.81,-6.9,-6.99,-7.07,-7.15,-7.23,-7.31,-7.38,-7.46,-7.53,-7.6,-7.67,-7.74,-7.8,-7.87,-7.93,-8.0,-8.06,-8.13,-8.19,-8.25,-8.31,-8.37,-8.43,-8.49,-8.55,-8.6,-8.66,-8.72,-8.78,-8.83,-8.89,-8.95,-9.0,-9.06,-9.09,-9.13,-9.17,-9.21,-9.25,-9.29,-9.33,-9.38,-9.41,-9.46,-9.5,-9.54,-9.59,-9.63,-9.68,-9.72,-9.77,-9.81,-9.86,-9.9,-9.95,-10.0,-10.05,-10.09,-10.14,-10.19,-10.24,-10.29,-10.35,-10.4,-10.45,-10.5,-10.56,-10.61,-10.67,-10.72,-10.78,-10.84,-10.89,-10.95,-11.01,-11.07,-11.13,-11.2,-11.26,-11.32,-11.38,-11.45,-11.52,-11.58,-11.65,-11.72,-11.78,-11.85,-11.93,-12.0,-12.07,-12.14,-12.22,-12.29,-12.37,-12.45,-12.52,-12.6,-12.68,-12.77,-12.85,-12.93,-13.01,-13.09,-13.18,-13.27,-13.35,-13.44,-13.53,-13.62,-13.71,-13.8,-13.9,-13.99,-14.09,-14.18,-14.28,-14.38,-14.47,-14.57,-14.68,-14.78,-14.88,-14.98,-15.09,-15.19,-15.3,-15.41,-15.52,-15.63,-15.74,-15.85,-15.96,-16.08,-16.19,-16.31,-16.43,-16.55,-16.67,-16.79,-16.92,-17.04,-17.17,-17.3,-17.43,-17.56,-17.69,-17.82,-17.96,-18.09,-18.23,-18.38,-18.52,-18.66,-18.81,-18.96,-19.11,-19.26,-19.41,-19.57,-19.73,-19.89,-20.05,-20.22,-20.39,-20.56,-20.74,-20.91,-21.1,-21.28,-21.46,-21.66,-21.86,-22.05,-22.26,-22.47,-22.68,-22.9,-23.11,-23.34,-23.58,-23.82,-24.07,-24.32,-24.59,-24.86,-25.14,-25.43,-25.73,-26.04,-26.36,-26.7,-27.05,-27.42,-27.8,-28.2,-28.63,-29.08,-29.55,-30.05,-30.57,-31.12,-31.68,-32.24,-32.77,-33.19,-33.43,-33.38,-32.95,-32.21,-31.36,-30.63,-30.13,-29.92,-29.98,-30.26,-30.71,-31.28,-31.97,-32.75,-33.6,-34.48,-35.36,-36.22,-36.99,-37.61,-38.02,-38.16,-38.02,-37.65,-37.11,-36.48,-35.78,-35.08,-34.38,-33.7,-33.06,-32.44,-31.85,-31.29,-30.76,-30.25,-29.77,-29.31,-28.87,-28.44,-28.04,-27.66,-27.29,-26.93,-26.58,-26.25,-25.92,-25.61,-25.3,-25.0,-24.72,-24.44,-24.16,-23.9,-23.64,-23.39,-23.14,-22.89,-22.66,-22.43,-22.2,-21.97,-21.75,-21.54,-21.33,-21.12,-20.91,-20.71,-20.51,-20.3,-20.11,-19.91,-19.73,-19.54,-19.36,-19.18,-18.99,-18.82,-18.64,-18.47,-18.29,-18.12,-17.95,-17.79,-17.62,-17.45,-17.29,-17.13,-16.96,-16.8,-16.64,-16.49,-16.33,-16.17,-16.02,-15.86,-15.71,-15.55,-15.4,-15.25,-15.1,-14.94,-14.79,-14.64,-14.49,-14.34,-14.19,-14.04,-13.89,-13.75,-13.6,-13.45,-13.3,-13.15,-13.01,-12.86,-12.71,-12.56,-12.41,-12.26,-12.12,-11.96,-11.82,-11.67,-11.52,-11.37,-11.22,-11.06,-10.91,-10.76,-10.61,-10.46,-10.3,-10.15,-9.99,-9.84,-9.68,-9.52,-9.37,-9.21,-9.05,-8.88,-8.72,-8.56,-8.4,-8.23,-8.07,-7.9,-7.73,-7.56,-7.39,-7.22,-7.05,-6.88,-6.71,-6.53,-6.36,-6.18,-6.0,-5.83,-5.65,-5.48,-5.3,-5.13,-4.95,-4.78,-4.61,-4.45,-4.28,-4.13,-3.97,-3.83,-3.69,-3.56,-3.45,-3.34,-3.25,-3.18,-3.12,-3.09,-3.07,-3.08,-3.12,-3.19,-3.28,-3.4,-3.55,-3.73,-3.95,-4.19,-4.46,-4.77,-5.1,-5.46,-5.84,-6.25,-6.69,-7.15,-7.63,-8.14,-8.67,-9.23,-9.81,-10.41,-11.04,-11.7,-12.38,-13.1,-13.83,-14.6,-15.38,-16.17,-16.95,-17.69,-18.37,-18.92,-19.29,-19.45,-19.39,-19.11,-18.66,-18.11,-17.48,-16.82,-16.15,-15.49,-14.86,-14.24,-13.65,-13.09,-12.55,-12.04,-11.54,-11.07,-10.62,-10.19,-9.78,-9.38,-8.99,-8.62,-8.27,-7.92,-7.59,-7.26,-6.96,-6.66,-6.37,-6.09,-5.82,-5.56,-5.31,-5.07,-4.84,-4.62,-4.41,-4.21,-4.02,-3.84,-3.67,-3.51,-3.36,-3.23,-3.1,-2.99,-2.89,-2.79,-2.71,-2.65,-2.59,-2.54,-2.51,-2.48,-2.47,-2.46,-2.47,-2.48,-2.5,-2.54,-2.58,-2.63,-2.68,-2.75,-2.81,-2.89,-2.97,-3.06,-3.15,-3.25,-3.35,-3.45,-3.56,-3.67,-3.79,-3.91,-4.03,-4.15,-4.28,-4.41,-4.54,-4.67,-4.8,-4.94,-5.08,-5.22,-5.36,-5.5,-5.65,-5.8,-5.95,-6.1,-6.25,-6.41,-6.56,-6.72,-6.88,-7.05,-7.22,-7.39,-7.57,-7.74,-7.92,-8.11,-8.31,-8.51,-8.71,-8.93,-9.15,-9.38,-9.62,-9.87,-10.12,-10.38,-10.65,-10.91,-11.16,-11.38,-11.56,-11.7,-11.81,-11.9,-12.0,-12.13,-12.28,-12.4,-12.45,-12.37,-12.15,-11.81,-11.43,-11.1,-10.87,-10.76,-10.74,-10.76,-10.73,-10.57,-10.27,-9.85,-9.41,-9.02,-8.74,-8.57,-8.51,-8.54,-8.61,-8.73,-8.88,-9.04,-9.22,-9.4,-9.58,-9.76,-9.95,-10.13,-10.32,-10.51,-10.69,-10.88,-11.06,-11.24,-11.43,-11.62,-11.8,-12.0,-12.19,-12.39,-12.59,-12.79,-13.0,-13.22,-13.44,-13.67,-13.92,-14.16,-14.43,-14.71,-15.0,-15.3,-15.61,-15.92,-16.22,-16.48,-16.68,-16.78,-16.79,-16.74,-16.67,-16.54,-16.35,-16.11,-15.86,-15.61,-15.26,-14.72,-13.91,-12.93,-11.96,-11.18,-10.71,-10.51,-10.53,-10.69,-10.9,-11.15,-11.41,-11.66,-11.91,-12.16,-12.4,-12.64,-12.87,-13.1,-13.31,-13.52,-13.71,-13.9,-14.09,-14.26,-14.43,-14.59,-14.76,-14.93,-15.1,-15.28,-15.45,-15.62,-15.79,-15.95,-16.11,-16.27,-16.42,-16.57,-16.73,-16.88,-17.03,-17.19,-17.34,-17.49,-17.64,-17.79,-17.91,-18.0,-18.06,-18.12,-18.2,-18.32,-18.46,-18.61,-18.76,-18.92,-19.08,-19.25,-19.41,-19.58,-19.75,-19.92,-20.1,-20.28,-20.47,-20.66,-20.86,-21.05,-21.25,-21.44,-21.61,-21.75,-21.86,-21.91,-21.93,-21.94,-21.91,-21.78,-21.59,-21.42,-21.34,-21.3,-21.22,-21.09,-20.95,-20.87,-20.88,-20.98,-21.14,-21.33,-21.55,-21.77,-22.01,-22.24,-22.47,-22.68,-22.87,-23.06,-23.25,-23.46,-23.69,-23.93,-24.17,-24.41,-24.66,-24.92,-25.18,-25.45,-25.73,-26.02,-26.31,-26.6,-26.86,-27.04,-27.15,-27.25,-27.46,-27.78,-28.16,-28.59,-29.03,-29.49,-29.97,-30.47,-31.0,-31.55,-32.13,-32.74,-33.35,-33.95,-34.51,-35.0,-35.35,-35.51,-35.41,-35.04,-34.41,-33.6,-32.69,-31.76,-30.9,-30.07,-29.21,-28.31,-27.39,-26.47,-25.58,-24.72,-23.91,-23.14,-22.37,-21.57,-20.75,-19.95,-19.16,-18.4,-17.67,-16.99,-16.37,-15.83,-15.4,-15.12,-15.02,-15.15,-15.52,-16.14,-16.93,-17.81,-18.71,-19.59,-20.39,-20.95,-21.14,-20.98,-20.55,-19.98,-19.34,-18.7,-18.1,-17.55,-17.05,-16.62,-16.23,-15.86,-15.49,-15.13,-14.84,-14.68,-14.75,-15.12,-15.65,-15.87,-15.74,-15.75,-16.06,-16.57,-17.24,-17.98,-18.81,-19.79,-20.93,-22.25,-23.77,-25.62,-27.97,-31.02,-35.0,-39.58,-42.58,-42.01,-40.56,-38.79,-37.07,-35.8,-34.73,-33.37,-31.41,-29.58,-28.39,-27.65,-27.08,-26.57,-26.13,-25.76,-25.5,-25.35,-25.35,-25.53,-25.89,-26.35,-26.61,-26.27,-25.29,-24.14,-23.19,-22.62,-22.53,-22.98,-23.7,-24.27,-24.58,-24.69,-24.69,-24.68,-24.76,-24.94,-25.09,-25.14,-25.0,-24.66,-24.23,-23.7,-23.06,-22.34,-21.91,-21.46,-21.0,-20.54,-20.07,-19.62,-19.18,-18.78,-18.39,-18.08,-17.82,-17.68,-17.62,-17.65,-17.72,-17.82,-17.98,-18.21,-18.59,-19.05,-19.57,-20.02,-20.43,-20.59,-20.7,-20.68,-20.66,-20.65,-20.72,-20.8,-20.93,-21.1,-21.32,-21.59,-21.88,-22.08,-22.26,-22.33,-22.41,-22.5,-22.74,-23.04,-23.58,-24.14,-24.7,-25.02,-25.07,-24.57,-23.87,-22.64,-21.42,-20.23,-19.3,-18.6,-18.46,-18.51,-19.12,-19.73,-20.34,-20.68,-20.8,-20.6,-20.32,-19.99,-19.72,-19.55,-19.56,-19.69,-19.87,-20.03,-20.08,-20.05,-19.91,-19.7,-19.45,-19.15,-18.85,-18.59,-18.36,-18.17,-17.99,-17.81,-17.46,-17.07,-16.5,-15.93,-15.34,-14.86,-14.43,-14.2,-14.03,-14.02,-14.13,-14.37,-14.76,-15.19,-15.62,-16.03,-16.38,-16.7,-16.99,-17.26,-17.54,-17.87,-18.25,-18.71,-19.2,-19.69,-20.19],"b":[-3.52,-3.86,-4.14,-4.39,-4.61,-4.81,-5.0,-5.17,-5.33,-5.48,-5.62,-5.76,-5.89,-6.02,-6.14,-6.26,-6.37,-6.48,-6.58,-6.69,-6.77,-6.86,-6.97,-7.07,-7.16,-7.26,-7.35,-7.44,-7.52,-7.61,-7.71,-7.79,-7.88,-7.95,-8.03,-8.1,-8.17,-8.24,-8.31,-8.37,-8.44,-8.51,-8.57,-8.63,-8.69,-8.76,-8.82,-8.88,-8.94,-9.0,-9.07,-9.12,-9.16,-9.21,-9.26,-9.3,-9.35,-9.39,-9.44,-9.48,-9.53,-9.57,-9.62,-9.66,-9.71,-9.76,-9.8,-9.85,-9.9,-9.95,-9.99,-10.04,-10.09,-10.14,-10.19,-10.24,-10.29,-10.34,-10.39,-10.44,-10.49,-10.54,-10.6,-10.65,-10.7,-10.76,-10.81,-10.87,-10.92,-10.98,-11.04,-11.1,-11.15,-11.21,-11.27,-11.33,-11.39,-11.45,-11.51,-11.58,-11.64,-11.7,-11.77,-11.83,-11.9,-11.96,-12.03,-12.1,-12.17,-12.23,-12.3,-12.38,-12.45,-12.52,-12.59,-12.67,-12.74,-12.82,-12.89,-12.97,-13.05,-13.13,-13.21,-13.29,-13.37,-13.45,-13.53,-13.62,-13.7,-13.79,-13.87,-13.96,-14.05,-14.14,-14.23,-14.32,-14.41,-14.5,-14.6,-14.69,-14.79,-14.89,-14.99,-15.09,-15.19,-15.29,-15.39,-15.49,-15.6,-15.71,-15.81,-15.92,-16.03,-16.14,-16.25,-16.37,-16.48,-16.6,-16.71,-16.83,-16.95,-17.07,-17.2,-17.32,-17.45,-17.58,-17.71,-17.84,-17.97,-18.1,-18.24,-18.38,-18.52,-18.66,-18.8,-18.95,-19.1,-19.25,-19.4,-19.55,-19.71,-19.87,-20.03,-20.2,-20.36,-20.54,-20.71,-20.89,-21.07,-21.25,-21.44,-21.63,-21.82,-22.02,-22.23,-22.43,-22.64,-22.86,-23.08,-23.31,-23.55,-23.79,-24.04,-24.3,-24.56,-24.83,-25.11,-25.41,-25.71,-26.02,-26.34,-26.68,-27.03,-27.4,-27.79,-28.2,-28.63,-29.09,-29.57,-30.07,-30.61,-31.17,-31.73,-32.29,-32.82,-33.27,-33.58,-33.67,-33.46,-32.94,-32.18,-31.3,-30.46,-29.83,-29.51,-29.53,-29.87,-30.49,-31.36,-32.3,-33.31,-34.34,-35.36,-36.3,-37.09,-37.66,-37.95,-37.93,-37.67,-37.2,-36.6,-35.92,-35.21,-34.49,-33.79,-33.12,-32.47,-31.86,-31.28,-30.72,-30.2,-29.7,-29.24,-28.79,-28.36,-27.94,-27.55,-27.17,-26.8,-26.44,-26.1,-25.77,-25.46,-25.15,-24.85,-24.56,-24.27,-24.0,-23.73,-23.46,-23.21,-22.96,-22.71,-22.47,-22.24,-22.01,-21.78,-21.56,-21.34,-21.13,-20.92,-20.71,-20.5,-20.3,-20.11,-19.91,-19.72,-19.53,-19.34,-19.15,-18.97,-18.79,-18.61,-18.43,-18.26,-18.08,-17.91,-17.74,-17.57,-17.4,-17.24,-17.07,-16.91,-16.75,-16.58,-16.42,-16.26,-16.1,-15.95,-15.79,-15.63,-15.48,-15.32,-15.17,-15.02,-14.86,-14.71,-14.56,-14.41,-14.26,-14.11,-13.96,-13.8,-13.65,-13.51,-13.36,-13.21,-13.06,-12.91,-12.76,-12.61,-12.46,-12.31,-12.16,-12.01,-11.86,-11.71,-11.56,-11.41,-11.26,-11.1,-10.95,-10.8,-10.65,-10.49,-10.34,-10.18,-10.03,-9.87,-9.71,-9.56,-9.4,-9.24,-9.08,-8.92,-8.76,-8.59,-8.43,-8.26,-8.1,-7.93,-7.76,-7.59,-7.42,-7.25,-7.08,-6.91,-6.74,-6.56,-6.39,-6.21,-6.04,-5.86,-5.68,-5.5,-5.33,-5.15,-4.98,-4.81,-4.64,-4.47,-4.3,-4.14,-3.99,-3.84,-3.7,-3.57,-3.45,-3.34,-3.24,-3.16,-3.1,-3.06,-3.04,-3.04,-3.06,-3.12,-3.2,-3.31,-3.45,-3.63,-3.83,-4.06,-4.33,-4.62,-4.95,-5.3,-5.67,-6.08,-6.51,-6.96,-7.44,-7.94,-8.47,-9.02,-9.59,-10.19,-10.82,-11.47,-12.15,-12.86,-13.6,-14.36,-15.15,-15.95,-16.74,-17.52,-18.24,-18.85,-19.29,-19.53,-19.52,-19.29,-18.87,-18.32,-17.69,-17.02,-16.34,-15.67,-15.02,-14.39,-13.79,-13.21,-12.67,-12.14,-11.64,-11.16,-10.71,-10.27,-9.85,-9.44,-9.05,-8.68,-8.32,-7.97,-7.63,-7.31,-7.0,-6.69,-6.4,-6.12,-5.85,-5.59,-5.33,-5.09,-4.86,-4.64,-4.43,-4.22,-4.03,-3.85,-3.68,-3.52,-3.37,-3.24,-3.11,-3.0,-2.89,-2.8,-2.72,-2.65,-2.59,-2.54,-2.5,-2.48,-2.46,-2.46,-2.46,-2.48,-2.5,-2.53,-2.57,-2.62,-2.68,-2.74,-2.81,-2.88,-2.96,-3.05,-3.14,-3.24,-3.34,-3.44,-3.55,-3.67,-3.78,-3.9,-4.02,-4.14,-4.27,-4.4,-4.53,-4.66,-4.8,-4.93,-5.07,-5.21,-5.36,-5.5,-5.64,-5.79,-5.94,-6.09,-6.25,-6.4,-6.56,-6.72,-6.88,-7.04,-7.21,-7.38,-7.56,-7.74,-7.92,-8.11,-8.3,-8.5,-8.71,-8.92,-9.14,-9.37,-9.61,-9.86,-10.11,-10.38,-10.64,-10.9,-11.15,-11.38,-11.57,-11.71,-11.81,-11.9,-12.0,-12.13,-12.28,-12.42,-12.48,-12.41,-12.19,-11.85,-11.45,-11.11,-10.87,-10.76,-10.75,-10.78,-10.76,-10.62,-10.32,-9.9,-9.44,-9.04,-8.74,-8.57,-8.51,-8.53,-8.61,-8.73,-8.88,-9.04,-9.22,-9.4,-9.58,-9.77,-9.95,-10.14,-10.32,-10.51,-10.7,-10.88,-11.06,-11.25,-11.44,-11.62,-11.81,-12.0,-12.2,-12.39,-12.59,-12.8,-13.01,-13.22,-13.45,-13.68,-13.92,-14.17,-14.43,-14.71,-15.0,-15.3,-15.62,-15.93,-16.23,-16.49,-16.69,-16.79,-16.8,-16.75,-16.68,-16.55,-16.36,-16.11,-15.86,-15.62,-15.29,-14.74,-13.94,-12.95,-11.97,-11.19,-10.71,-10.52,-10.54,-10.69,-10.91,-11.16,-11.42,-11.67,-11.92,-12.17,-12.41,-12.65,-12.88,-13.11,-13.32,-13.53,-13.72,-13.91,-14.1,-14.27,-14.44,-14.6,-14.77,-14.94,-15.11,-15.29,-15.46,-15.63,-15.8,-15.96,-16.12,-16.26,-16.42,-16.57,-16.72,-16.88,-17.03,-17.18,-17.34,-17.49,-17.64,-17.78,-17.91,-18.0,-18.06,-18.11,-18.19,-18.3,-18.45,-18.6,-18.75,-18.91,-19.07,-19.23,-19.4,-19.56,-19.73,-19.91,-20.08,-20.26,-20.45,-20.64,-20.83,-21.02,-21.22,-21.41,-21.59,-21.73,-21.84,-21.89,-21.91,-21.93,-21.9,-21.78,-21.56,-21.39,-21.32,-21.29,-21.22,-21.08,-20.93,-20.84,-20.85,-20.94,-21.1,-21.3,-21.51,-21.74,-21.97,-22.2,-22.43,-22.64,-22.83,-23.01,-23.21,-23.42,-23.65,-23.88,-24.12,-24.37,-24.62,-24.87,-25.13,-25.4,-25.68,-25.97,-26.26,-26.55,-26.81,-26.99,-27.09,-27.19,-27.4,-27.72,-28.11,-28.53,-28.97,-29.43,-29.91,-30.41,-30.94,-31.49,-32.07,-32.68,-33.29,-33.89,-34.46,-34.96,-35.32,-35.48,-35.39,-35.02,-34.4,-33.58,-32.65,-31.72,-30.86,-30.04,-29.18,-28.27,-27.35,-26.44,-25.55,-24.69,-23.88,-23.11,-22.35,-21.55,-20.75,-19.95,-19.17,-18.41,-17.69,-17.01,-16.39,-15.85,-15.41,-15.12,-14.99,-15.1,-15.46,-16.06,-16.85,-17.72,-18.6,-19.5,-20.34,-20.94,-21.17,-21.02,-20.6,-20.04,-19.41,-18.77,-18.16,-17.61,-17.11,-16.66,-16.27,-15.9,-15.53,-15.15,-14.84,-14.66,-14.69,-15.07,-15.7,-15.9,-15.69,-15.69,-16.0,-16.49,-17.17,-17.91,-18.72,-19.69,-20.82,-22.11,-23.59,-25.38,-27.63,-30.56,-34.44,-39.32,-42.88,-42.23,-40.78,-38.87,-37.03,-35.71,-34.69,-33.5,-31.57,-29.7,-28.47,-27.71,-27.13,-26.61,-26.14,-25.75,-25.47,-25.3,-25.29,-25.46,-25.84,-26.35,-26.67,-26.37,-25.39,-24.23,-23.25,-22.63,-22.5,-22.9,-23.62,-24.23,-24.56,-24.67,-24.66,-24.63,-24.68,-24.85,-25.0,-25.04,-24.91,-24.57,-24.14,-23.63,-22.99,-22.26,-21.83,-21.38,-20.93,-20.46,-19.99,-19.53,-19.1,-18.69,-18.31,-17.98,-17.72,-17.56,-17.5,-17.53,-17.61,-17.7,-17.83,-18.04,-18.39,-18.86,-19.41,-19.92,-20.31,-20.55,-20.63,-20.62,-20.59,-20.59,-20.64,-20.73,-20.85,-21.0,-21.22,-21.49,-21.79,-22.04,-22.23,-22.34,-22.42,-22.52,-22.71,-23.04,-23.52,-24.11,-24.7,-25.13,-25.23,-24.92,-24.18,-23.07,-21.78,-20.54,-19.52,-18.82,-18.51,-18.63,-19.14,-19.85,-20.51,-20.93,-21.02,-20.85,-20.52,-20.16,-19.85,-19.65,-19.62,-19.76,-19.96,-20.1,-20.17,-20.14,-20.0,-19.78,-19.5,-19.19,-18.87,-18.58,-18.34,-18.16,-18.0,-17.82,-17.56,-17.16,-16.61,-15.99,-15.39,-14.87,-14.46,-14.19,-14.04,-14.02,-14.15,-14.42,-14.82,-15.29,-15.78,-16.2,-16.59,-16.92,-17.23,-17.51,-17.78,-18.09,-18.47,-18.91,-19.39,-19.89,-20.56],"rlf":[3.81,4.13,3.88]}}}</script>
+<script type="application/json" id="itemdata">[{"key":"ttr","title":"전압비","en":"Turns ratio","crit":"Ratio error ±0.5 % 이하","headline":"최대 편차 +0.04 %","verdict":"pass","rows":[{"lab":"A","val":"3.8840","dev":"+0.04 %"},{"lab":"B","val":"3.8837","dev":"+0.03 %"},{"lab":"C","val":"3.8832","dev":"+0.02 %"}],"more":0},{"key":"pa","title":"위상각 (극성)","en":"Phase relationship","crit":"승인 사양(명판)과 일치할 것","headline":"YNd1 일치","verdict":"pass","rows":[{"lab":"H1-H2","val":"380.1 V","dev":""},{"lab":"H2-X2","val":"332.4 V","dev":""},{"lab":"H2-H3","val":"380.1 V","dev":""},{"lab":"H2-X3","val":"384.2 V","dev":""},{"lab":"H3-H1","val":"380.1 V","dev":""},{"lab":"H3-X2","val":"332.4 V","dev":""}],"more":1},{"key":"exc","title":"여자전류","en":"Exciting current","crit":"Reference value","headline":"고–저–고 패턴","verdict":"ref","rows":[{"lab":"H1","val":"0.731","dev":""},{"lab":"H2","val":"0.409","dev":""},{"lab":"H3","val":"0.864","dev":""}],"more":0},{"key":"z","title":"단락임피던스 (%Z)","en":"Impedance","crit":"The deviation must be less than ±10 %","headline":"명판 11.0 % 대비 -0.36 %","verdict":"pass","rows":[{"lab":"측정 %Z","val":"10.96 %","dev":""},{"lab":"명판 %Z","val":"11.0 %","dev":""}],"more":0},{"key":"r","title":"권선저항","en":"Winding resistance","crit":"상간 편차 ±3.0 % 이하","headline":"상간 편차 H 0.46 % · 상간 편차 X 0.22 %","verdict":"pass","rows":[{"lab":"H A","val":"2.379 Ω","dev":""},{"lab":"H B","val":"2.382 Ω","dev":""},{"lab":"H C","val":"2.390 Ω","dev":""},{"lab":"X A","val":"93.939 mΩ","dev":""},{"lab":"X B","val":"94.144 mΩ","dev":""},{"lab":"X C","val":"94.147 mΩ","dev":""}],"more":0},{"key":"bct","title":"BCT 변류비 · 극성","en":"BCT ratio & polarity","crit":"Ratio dev  BCT1~3(C200) · BCT4~6(C800) ±0.5 % 이하, BCT7~8(1.2) ±1.2 % 이하","headline":"최대 비오차 -0.44 % [BCT1]","verdict":"pass","rows":[{"lab":"[BCT1]","val":"(50VA C200)","dev":"IR >2,000"},{"lab":"[BCT2]","val":"(50VA C200)","dev":"IR >2,000"},{"lab":"[BCT3]","val":"(50VA C200)","dev":"IR >2,000"},{"lab":"[BCT4]","val":"(200VA C800)","dev":"IR >2,000"},{"lab":"[BCT5]","val":"(200VA C800)","dev":"IR >2,000"},{"lab":"[BCT6]","val":"(200VA C800)","dev":"IR >2,000"}],"more":2},{"key":"knee","title":"BCT 포화특성 (Knee point)","en":"BCT knee point","crit":"knee point Reference value, Insulation Resistance 5 MΩ 이상","headline":"8기 측정","verdict":"ref","rows":[{"lab":"[BCT1]","val":"182.75 V","dev":"410.659 mA"},{"lab":"[BCT2]","val":"197.41 V","dev":"447.501 mA"},{"lab":"[BCT3]","val":"197.55 V","dev":"468.730 mA"},{"lab":"[BCT4]","val":"645.10 V","dev":"40.733 mA"},{"lab":"[BCT5]","val":"616.58 V","dev":"40.178 mA"},{"lab":"[BCT6]","val":"595.03 V","dev":"40.110 mA"}],"more":2},{"key":"ir","title":"절연저항","en":"Insulation resistance","crit":"Winding side 1,000MΩ 이상","headline":"최저 36,800 MΩ","verdict":"pass","rows":[{"lab":"HV-LV","val":"81,900 MΩ","dev":""},{"lab":"HV-GND","val":"44,000 MΩ","dev":""},{"lab":"LV-GND","val":"36,800 MΩ","dev":""}],"more":0},{"key":"pf","title":"절연역률 및 정전용량","en":"Insulation power factor","crit":"사용품 Corr.%PF 1.0 % 이하","headline":"최대 보정 %PF 0.3253 %","verdict":"pass","rows":[{"lab":"ICH+ICHL  GST","val":"0.2147 %","dev":"6,673.9 pF"},{"lab":"ICH  GSTg-A","val":"0.2358 %","dev":"2,485.2 pF"},{"lab":"ICHL  UST-A","val":"0.2019 %","dev":"4,188.7 pF"},{"lab":"ICL+ICLH  GST","val":"0.2755 %","dev":"10,414.5 pF"},{"lab":"ICL  GSTg-A","val":"0.3253 %","dev":"6,225.5 pF"},{"lab":"ICLH  UST-A","val":"0.2014 %","dev":"4,188.7 pF"}],"more":0}]</script>
+<script>
+(function(){
+"use strict";
+var SF=JSON.parse(document.getElementById("sfradata").textContent);
+var IT=JSON.parse(document.getElementById("itemdata").textContent);
+
+/* 캔버스 색은 CSS 토큰에서 읽는다 — 팔레트를 :root 한 곳에서만 고치면 된다 */
+var RULE,INK,INK2,INK3,TRACE,TRACE2,BA1,BA2;
+function readTheme(){
+  var cs=getComputedStyle(document.getElementById("sfracv")||document.documentElement);
+  function v(n){return cs.getPropertyValue(n).trim();}
+  RULE=v("--rule"); INK=v("--ink"); INK2=v("--ink-2"); INK3=v("--ink-3");
+  TRACE=v("--trace"); TRACE2=v("--trace-2");
+  BA1=parseFloat(v("--band-a1"))||.022; BA2=parseFloat(v("--band-a2"))||.042;
+}
+readTheme();
+window.THEME_HOOKS=window.THEME_HOOKS||[];
+var THEME_HOOKS=window.THEME_HOOKS;
+var BANDS=[{lo:1e3,hi:1e5,t:"저주파"},{lo:1e5,hi:6e5,t:"중주파"},{lo:6e5,hi:1e6,t:"고주파"}];
+var DUR=16;
+
+/* ─────────── SFRA 그래프 ─────────── */
+var cv=document.getElementById("sfracv");
+if(cv){
+var g=cv.getContext("2d");
+var GRID=SF.grid, N=GRID.length;
+var LX=GRID.map(function(f){return Math.log10(f);});
+var X0=LX[0], X1=LX[N-1];
+var cur="H", S=SF.series[cur];
+
+var W=0,H=0,PX0=0,PX1=0,PY0=0,PY1=0,narrow=false;
+function fit(){
+  var cw=cv.clientWidth||cv.parentNode.clientWidth||900;
+  narrow=cw<620;
+  var ch=Math.round(cw*(narrow?0.70:0.56));
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr);
+  cv.style.height=ch+"px";
+  g.setTransform(dpr,0,0,dpr,0,0);
+  W=cw; H=ch;
+  PX0=narrow?46:62; PX1=W-(narrow?8:14);
+  PY0=narrow?56:46; PY1=H-(narrow?50:72);
+}
+function sx(x){return PX0+(x-X0)/(X1-X0)*(PX1-PX0);}
+function sy(db){return PY0+(0-db)/100*(PY1-PY0);}
+function ss(a,b,t){if(t<=a)return 0;if(t>=b)return 1;var u=(t-a)/(b-a);return u*u*(3-2*u);}
+function al(h,a){
+  var r=parseInt(h.substr(1,2),16),gg=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);
+  return "rgba("+r+","+gg+","+b+","+Math.max(0,Math.min(1,a))+")";
+}
+function fmt(f){
+  if(f<1e3) return Math.round(f)+" Hz";
+  if(f<1e6) return Math.round(f/1e3)+" kHz";
+  return (f/1e6).toFixed(1)+" MHz";
+}
+function txt(s,x,y,size,color,weight,align,mono){
+  g.font=(weight||400)+" "+size+"px "+(mono?"Consolas,'D2Coding',monospace"
+    :"'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',sans-serif");
+  g.fillStyle=color; g.textAlign=align||"left"; g.textBaseline="alphabetic"; g.fillText(s,x,y);
+}
+function curve(arr,p,color,lw,dash){
+  if(p<=0) return;
+  var last=Math.max(1,Math.floor(p*(N-1)));
+  g.strokeStyle=color; g.lineWidth=lw; g.lineJoin="round"; g.lineCap="round";
+  if(dash) g.setLineDash([8,5]);
+  g.beginPath();
+  for(var i=0;i<=last;i++){
+    var X=sx(LX[i]), Y=sy(arr[i]);
+    if(i===0) g.moveTo(X,Y); else g.lineTo(X,Y);
+  }
+  g.stroke(); g.setLineDash([]);
+}
+function marker(p,arr,color){
+  var i=Math.max(1,Math.floor(p*(N-1))), X=sx(LX[i]), Y=sy(arr[i]);
+  g.strokeStyle=al(color,.28); g.lineWidth=1;
+  g.beginPath(); g.moveTo(X,PY0); g.lineTo(X,PY1); g.stroke();
+  g.fillStyle=color; g.beginPath(); g.arc(X,Y,4,0,Math.PI*2); g.fill();
+  txt(fmt(GRID[i]), Math.min(X+8,PX1-66), PY0+14, 12, al(INK2,.9), 400, "left", true);
+}
+function legend(pA,pB){
+  var lx=narrow?PX0-38:PX0+14, ly=narrow?16:PY0+18, gap=narrow?17:24;
+  if(pA>0){
+    var a=Math.min(1,pA*4);
+    g.strokeStyle=al(TRACE,a); g.lineWidth=2.2;
+    g.beginPath(); g.moveTo(lx,ly-4); g.lineTo(lx+24,ly-4); g.stroke();
+    txt("공장 출하 전 지문", lx+32, ly, 12.5, al(INK,a));
+  }
+  if(pB>0){
+    var b=Math.min(1,pB*4);
+    g.strokeStyle=al(TRACE2,b); g.lineWidth=2; g.setLineDash([8,5]);
+    g.beginPath(); g.moveTo(lx,ly+gap-4); g.lineTo(lx+24,ly+gap-4); g.stroke(); g.setLineDash([]);
+    txt("현장 측정", lx+32, ly+gap, 12.5, al(INK,b));
+  }
+}
+var shownT=0.9;
+function render(t){
+  shownT=t;
+  g.clearRect(0,0,W,H);
+  /* 앞선 그리기가 남긴 획 상태를 되돌린다 — curve() 의 round cap/join 이 남으면
+     두 번째 그리기부터 격자선과 테두리가 미세하게 달라진다 */
+  g.setLineDash([]); g.lineCap="butt"; g.lineJoin="miter"; g.globalAlpha=1;
+  var pF=ss(0,.9,t), pA=ss(1.0,6.0,t), pB=ss(6.2,11.2,t), pC=ss(11.6,13.4,t), b;
+
+  for(b=0;b<BANDS.length;b++){
+    var xa=sx(Math.log10(BANDS[b].lo)), xb=sx(Math.log10(BANDS[b].hi));
+    g.fillStyle=al(INK,(b%2?BA1:BA2)*pF);
+    g.fillRect(xa,PY0,xb-xa,PY1-PY0);
+  }
+  g.lineWidth=1;
+  for(var db=0;db>=-100;db-=25){
+    var y=sy(db);
+    g.strokeStyle=al(RULE,pF); g.beginPath(); g.moveTo(PX0,y); g.lineTo(PX1,y); g.stroke();
+    txt(db, PX0-8, y+4, 11, al(INK3,pF), 400, "right", true);
+  }
+  txt("dB", PX0-8, PY0-8, 10.5, al(INK3,pF*.8), 400, "right", true);
+  var dec=narrow?[2,4,6]:[2,3,4,5,6];
+  for(var k=0;k<dec.length;k++){
+    var xg=sx(dec[k]);
+    g.strokeStyle=al(RULE,pF); g.beginPath(); g.moveTo(xg,PY0); g.lineTo(xg,PY1); g.stroke();
+    txt(fmt(Math.pow(10,dec[k])), xg, PY1+18, 11, al(INK3,pF), 400, "center", true);
+  }
+  g.strokeStyle=al(INK3,pF*.75); g.lineWidth=1.2; g.strokeRect(PX0,PY0,PX1-PX0,PY1-PY0);
+  txt(S.label, PX1-10, PY1-10, 12.5, al(INK2,pF*.9), 500, "right");
+
+  curve(S.a,pA,TRACE,2.2,false);
+  curve(S.b,pB,TRACE2,1.9,true);
+  legend(pA,pB);
+  if(pA>0&&pA<1) marker(pA,S.a,TRACE);
+  else if(pB>0&&pB<1) marker(pB,S.b,TRACE2);
+
+  if(pC>0 && narrow){
+    var aN=Math.min(1,pC);
+    var ba=sx(Math.log10(BANDS[0].lo)), bb=sx(Math.log10(BANDS[2].hi));
+    g.strokeStyle=al(INK3,aN*.45); g.lineWidth=1;
+    g.beginPath(); g.moveTo(ba,PY0-1); g.lineTo(ba,PY0-9); g.lineTo(bb,PY0-9); g.lineTo(bb,PY0-1); g.stroke();
+    txt("판정 대역 1 kHz – 1 MHz", (ba+bb)/2, PY0-15, 11.5, al(INK2,aN), 500, "center");
+    var pw2=150, px2=(PX0+PX1)/2-pw2/2, py2=PY1+26;
+    g.fillStyle=al(TRACE,.13*aN); g.fillRect(px2,py2,pw2,20);
+    txt("세 대역 모두 일치", (PX0+PX1)/2, py2+14, 11.5, al(TRACE,aN), 700, "center");
+  }
+  else if(pC>0){
+    for(var m=0;m<BANDS.length;m++){
+      var a2=Math.min(1,Math.max(0,(pC-m*0.16)/0.5));
+      if(a2<=0) continue;
+      var ca=sx(Math.log10(BANDS[m].lo)), cb=sx(Math.log10(BANDS[m].hi)), cx=(ca+cb)/2;
+      g.strokeStyle=al(INK3,a2*.45); g.lineWidth=1;
+      g.beginPath(); g.moveTo(ca,PY0-1); g.lineTo(ca,PY0-10); g.lineTo(cb,PY0-10); g.lineTo(cb,PY0-1); g.stroke();
+      txt(BANDS[m].t, cx, PY0-16, 12, al(INK2,a2), 500, "center");
+      var pw=Math.max(30,Math.min(74,(cb-ca)-6)), px=cx-pw/2, py=PY1+32;
+      g.fillStyle=al(TRACE,.13*a2); g.fillRect(px,py,pw,20);
+      txt(S.rlf[m].toFixed(2), cx, py+14, pw<50?10.5:12, al(TRACE,a2), 700, "center", true);
+    }
+    txt("DL/T911-2004 대역별 상관계수 RLF",
+        PX0, PY1+66, 11, al(INK3,Math.min(1,pC)), 400, "left", true);
+  }
+}
+
+var t=0, raf=null, last=0;
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(now){
+  t+=(now-last)/1000; last=now;
+  if(t>=DUR){ render(DUR); raf=null; return; }
+  render(t); raf=requestAnimationFrame(loop);
+}
+function play(from){
+  if(raf) cancelAnimationFrame(raf);
+  t=from||0; last=performance.now(); raf=requestAnimationFrame(loop);
+}
+fit();
+THEME_HOOKS.push(function(){ readTheme(); render(shownT); });
+document.getElementById("sfrareplay").addEventListener("click", function(){ play(0); });
+Array.prototype.forEach.call(document.querySelectorAll(".segs button"), function(btn){
+  btn.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".segs button"),
+      function(o){ o.classList.remove("on"); });
+    btn.classList.add("on");
+    cur=btn.getAttribute("data-s"); S=SF.series[cur];
+    if(reduce) render(DUR); else play();
+  });
+});
+var rt=null;
+window.addEventListener("resize", function(){
+  clearTimeout(rt);
+  /* 창 크기가 바뀌어도 마지막으로 그린 프레임 그대로 다시 그린다
+     (원본은 여기서 0.9초 프레임으로 되돌아가 완성된 그래프가 풀렸다) */
+  rt=setTimeout(function(){ fit(); render(raf? t : shownT); }, 150);
+});
+/* 첫 화면에서 저절로 한 번 그린다 (2026-12-21 대표 결정 — 예전 동작으로 되돌림).
+   빈 격자가 비어 보이는 처음 0.9초(격자 나타나기)는 건너뛰고, 격자 · 축이 다 있는 상태에서
+   곡선부터 그린다. 「동작 줄이기」 기기나 IntersectionObserver 가 없으면 완성본을 그린다. */
+var START=0.9, started=false;
+if(reduce || !("IntersectionObserver" in window)){ render(DUR); }
+else{
+  render(START);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !started){ started=true; play(START); io.disconnect(); }
+    });
+  },{threshold:0.3});
+  io.observe(document.getElementById("sfracv"));
+}
+}
+
+/* ─────────── 시험 종목 — 목적별 강조 (카드는 HTML 에 직접 적혀 있다) ─────────── */
+var box=document.getElementById("items"), go=document.getElementById("purposego");
+Array.prototype.forEach.call(document.querySelectorAll(".purpose button"), function(btn){
+  btn.addEventListener("click", function(){
+    var on=btn.getAttribute("aria-pressed")!=="true";
+    Array.prototype.forEach.call(document.querySelectorAll(".purpose button"),function(o){o.setAttribute("aria-pressed","false");});
+    var keys=on? btn.getAttribute("data-p").split(","):[];
+    btn.setAttribute("aria-pressed", on?"true":"false");
+    box.classList.toggle("filtered", on);
+    var q=[];
+    Array.prototype.forEach.call(box.querySelectorAll("details.item"), function(d){
+      var hit=keys.indexOf(d.getAttribute("data-key"))>=0;
+      d.classList.toggle("hit", hit);
+      if(hit && q.indexOf(d.getAttribute("data-q"))<0) q.push(d.getAttribute("data-q"));
+    });
+    if(on && btn.getAttribute("data-extra")) Array.prototype.push.apply(q, btn.getAttribute("data-extra").split(","));
+    if(on && btn.getAttribute("data-sfra")==="1") q.push("sfra");
+    var ps=[]; if(q.length) ps.push("test="+q.join(",")); if(on&&btn.getAttribute("data-purpose")) ps.push("purpose="+btn.getAttribute("data-purpose"));
+    go.hidden=!on; go.href="견적요청서.html"+(ps.length?"?"+ps.join("&"):"");
+  });
+});
+})();
+
+</script>
+
+<footer class="wrap">
+  <nav class="flinks" aria-label="바로가기">
+    <a href="/find/">성적서 찾기</a><a href="/cal/">교정성적서</a><a href="/model/">시험 설명용 모형</a><a href="/witness/">수사 게임</a><a href="견적요청서.html">견적 요청</a>
+  </nav>
+  <span>미래전력연구소 · 사업자등록번호 401-15-83004</span>
+  <span class="mono">MIRAE POWER LAB</span>
+  <span class="credit">영상 인물 모델 : Microsoft Rocketbox (MIT) · <a href="video/LICENSE-Rocketbox.txt">라이선스</a> · 영상 내레이션 : AI 음성 (Supertonic 3)</span>
+</footer>
+
+
+<script>
+(function(){
+"use strict";
+var HOOKS=(window.THEME_HOOKS=window.THEME_HOOKS||[]);
+var KEY="mrt-theme", root=document.documentElement, btn=document.getElementById("themetoggle");
+var mq=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null;
+function stored(){ try{ var s=localStorage.getItem(KEY); return (s==="light"||s==="dark")?s:null; }catch(e){ return null; } }
+function apply(mode,initial){
+  root.setAttribute("data-theme",mode);
+  var dark=mode==="dark";
+  if(btn){
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    var lab=dark?"밝은 화면으로 전환":"어두운 화면으로 전환";
+    btn.setAttribute("aria-label",lab); btn.setAttribute("title",lab);
+  }
+  /* 첫 호출은 이미 제 색으로 그려진 뒤라 다시 그릴 것이 없다 */
+  if(initial) return;
+  for(var i=0;i<HOOKS.length;i++){ try{ HOOKS[i](); }catch(e){} }
+}
+apply(root.getAttribute("data-theme")||"light", true);
+if(btn) btn.addEventListener("click", function(){
+  var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  try{ localStorage.setItem(KEY,next); }catch(e){}
+  apply(next);
+});
+/* 직접 고른 적이 없으면 OS 설정 변화를 그대로 따라간다 */
+if(mq){
+  var onSys=function(e){ if(!stored()) apply(e.matches?"dark":"light"); };
+  if(mq.addEventListener) mq.addEventListener("change",onSys);
+  else if(mq.addListener) mq.addListener(onSys);
+}
+})();
+</script>
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle">
+  <div class="vbox">
+    <div class="vbar"><b id="vtitle">시험 과정</b><button type="button" class="vclose" id="vclose">닫기 ✕</button></div>
+    <video id="vplayer" controls playsinline muted preload="none"></video>
+    <p class="vnote"></p>
+    <p class="vend" hidden><span class="vmsg">문의하실 내용이 있으시면</span><span class="vacts"><button type="button" class="vnext" hidden>다음 편 ▶</button><a href="견적요청서.html">견적 요청하기 →</a></span></p>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var md=document.getElementById("vmodal"), vp=document.getElementById("vplayer"),
+    tt=document.getElementById("vtitle"), cl=document.getElementById("vclose"), last=null;
+if(!md||!vp) return;
+var ve=md.querySelector(".vend"), fallback=null,
+    vmsg=md.querySelector(".vmsg"), vnx=md.querySelector(".vnext"), vq=md.querySelector(".vacts a");
+function open(b){
+  last=b; tt.textContent=b.getAttribute("data-t")||"시험 과정";
+  var nt=md.querySelector(".vnote");                    /* 영상마다 안내 문구 — 단추의 data-note 를 그대로 */
+  var note=b.getAttribute("data-note")||"";
+  var nm=b.getAttribute("data-note-m");                 /* 휴대폰에서만 덧붙이는 말 (가로로 보기 권장) */
+  if(nm && window.matchMedia && window.matchMedia("(max-width:600px)").matches) note+=" · "+nm;
+  if(nt) nt.textContent=note;
+  if(ve) ve.hidden=true;                                /* 끝 단추는 끝난 뒤에만 */
+  vp.muted=!b.hasAttribute("data-sound");               /* 열 때마다 다시 정한다 — 앞 영상의 소리 설정이 남지 않게 */
+  vp.setAttribute("poster", b.getAttribute("data-poster")||"");
+  var av1=b.getAttribute("data-v-av1"), h264=b.getAttribute("data-v");
+  fallback=null;                                        /* AV1 이 되는 기기는 가벼운 1080p, 아니면 H.264 720p */
+  if(av1 && vp.canPlayType && vp.canPlayType('video/mp4; codecs="av01.0.08M.08"')){ fallback=h264; vp.src=av1; }
+  else vp.src=h264;
+  md.hidden=false; document.body.classList.add("vopen"); cl.focus();
+  var p=vp.play(); if(p&&p.catch) p.catch(function(){});
+}
+vp.addEventListener("error", function(){             /* AV1 이 열리다 실패하면 H.264 로 한 번 넘어간다 */
+  if(fallback && !md.hidden){ var f=fallback; fallback=null; vp.src=f; var p=vp.play(); if(p&&p.catch) p.catch(function(){}); }
+});
+vp.addEventListener("ended", function(){
+  if(!ve || !last) return;
+  var cu=last.getAttribute("data-cta");                 /* 시험 영상은 그 시험을 미리 골라 둔 요청서로, 나머지는 빈 요청서 */
+  if(vq) vq.setAttribute("href", cu ? cu : "견적요청서.html");
+  var nx=last.getAttribute("data-next");                /* 「변압기의 일생」 1~5편 — 다음 편 + 작은 견적 링크 */
+  if(nx && document.getElementById(nx)){
+    if(vmsg) vmsg.textContent="다음 편 · "+(last.getAttribute("data-next-t")||"");
+    if(vnx) vnx.hidden=false; ve.classList.add("hasnext"); ve.hidden=false; if(vnx) vnx.focus();
+  } else if(last.hasAttribute("data-cta")){
+    if(vmsg) vmsg.textContent="문의하실 내용이 있으시면";
+    if(vnx) vnx.hidden=true; ve.classList.remove("hasnext"); ve.hidden=false;
+  }
+});
+if(vnx) vnx.addEventListener("click", function(){
+  var nx=last&&last.getAttribute("data-next"), b=nx&&document.getElementById(nx);
+  if(b) open(b);
+});
+function close(){
+  if(md.hidden) return;
+  fallback=null; if(ve) ve.hidden=true;
+  vp.pause(); vp.removeAttribute("src"); vp.load();      /* 닫으면 받던 것도 멈춘다 */
+  md.hidden=true; document.body.classList.remove("vopen");
+  if(last) last.focus();
+}
+document.addEventListener("click", function(e){
+  var b=e.target.closest&&e.target.closest(".vbtn");
+  if(b){ e.preventDefault(); open(b); }
+});
+cl.addEventListener("click", close);
+md.addEventListener("click", function(e){ if(e.target===md) close(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") close(); });
+})();
+</script>
+</body>
+</html>
