@@ -4,60 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>미래전력연구소 유튜브</title>
+<title>오늘의 미래, 미래전력연구소</title>
 <link rel="canonical" href="https://mrpower.kr/y/">
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="preconnect" href="https://www.google-analytics.com">
-<noscript><meta http-equiv="refresh" content="0; url=https://www.youtube.com/@mrpower_kr?utm_source=qr&utm_medium=standee"></noscript>
+<link rel="icon" href="/mpl-favicon.svg">
 <style>
-:root{--bg:#F6F8F7;--card:#FFFFFF;--ink:#14201E;--ink-2:#3D544D;--ink-3:#526B63;--line:#D5DDD9;--acc:#0F6E56;--acc-fg:#FFFFFF;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1519;--card:#182429;--ink:#E6EFEC;--ink-2:#A9BDB6;--ink-3:#87A29B;--line:#2C3D45;--acc:#5FD0AE;--acc-fg:#0B1416;color-scheme:dark}}
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(/assets/fonts/Pretendard-Regular.site.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(/assets/fonts/Pretendard-Bold.site.woff2) format("woff2")}
+:root{--bg:#F6F8F7;--card:#FFFFFF;--ink:#14201E;--ink-2:#3D544D;--line:#B9C6C0;--acc:#0F6E56;--acc-fg:#FFFFFF;--logo-bg:#14201E;--logo-trace:#7FD8C0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1519;--card:#182429;--ink:#E6EFEC;--ink-2:#A9BDB6;--line:#3C525B;--acc:#5FD0AE;--acc-fg:#0B1416;--logo-bg:#0B1416;--logo-line:#4A646E;color-scheme:dark}}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
-main{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:3px;max-width:440px;width:100%;padding:32px 28px}
-.eb{font-size:12px;letter-spacing:.08em;color:var(--ink-3);font-weight:600}
-h1{font-size:22px;line-height:1.35;margin:12px 0 10px}
-p{margin:0;color:var(--ink-2)}
-.go{margin-top:22px}
-.go a{display:block;text-align:center;padding:14px 16px;border-radius:3px;background:var(--acc);color:var(--acc-fg);text-decoration:none;font-weight:700;font-size:16px}
-.go a:hover{filter:brightness(1.06)}
-.hint{margin-top:12px;font-size:13px;color:var(--ink-3)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.5;word-break:keep-all;-webkit-text-size-adjust:100%}
+main{min-height:100vh;min-height:100svh;max-width:440px;margin:0 auto;padding:28px 20px;display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;align-items:center;gap:16px;margin:0 4px 24px}
+.top svg{width:72px;height:72px;flex:none;display:block;border-radius:50%;box-shadow:0 0 0 2px var(--logo-line,transparent)}
+.lb{fill:var(--logo-bg)}.lt{stroke:var(--logo-trace)}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em}
+.top p{margin:4px 0 0;font-size:17px;color:var(--ink-2)}
+.b{display:block;border-radius:14px;overflow:hidden;text-decoration:none}
+.b b{display:block;font-size:23px;line-height:1.3;letter-spacing:-.01em}
+.b small{display:block;margin-top:3px;font-size:16px}
+.t{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.t span{flex:1}.t svg{width:24px;height:24px;flex:none}
+.y{background:var(--acc);color:var(--acc-fg)}
+.pic{position:relative;display:block}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:780/470;object-fit:cover}
+.pic svg{position:absolute;right:14px;bottom:14px;width:60px;height:60px}
+.y small{margin-top:4px;font-size:19px;font-weight:700}
+.h{margin-top:14px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.h b{font-size:21px}.h small{color:var(--ink-2)}.h svg{color:var(--acc)}
+.b:active{transform:scale(.985)}
+.b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 </style>
-<script>
-// QR 경유 리다이렉트 — mrpower.kr/y (GA4 G-DV5X2KVHQ9 단독)
-var TARGET = 'https://www.youtube.com/@mrpower_kr?utm_source=qr&utm_medium=standee';
-var moved = false;
-function go() {
-  if (moved) return;
-  moved = true;
-  window.location.replace(TARGET);
-}
-window.dataLayer = window.dataLayer || [];
-function gtag(){ window.dataLayer.push(arguments); }
-gtag('js', new Date());
-gtag('config', 'G-DV5X2KVHQ9');
-gtag('event', 'qr_redirect', {
-  event_category: 'qr',
-  event_label: 'standee_youtube',
-  transport_type: 'beacon',
-  event_callback: go
-});
-// gtag 로드·콜백이 지연되거나 차단돼도 반드시 이동
-setTimeout(go, 400);
-</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DV5X2KVHQ9"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-DV5X2KVHQ9');
+</script>
 </head>
 <body>
 <main>
-<div class="card">
-<div class="eb">MIRAE POWER LAB · 미래전력연구소</div>
-<h1>미래전력연구소 유튜브</h1>
-<p>미래전력연구소 유튜브 채널로 이동 중입니다…</p>
-<p class="go"><a href="https://www.youtube.com/@mrpower_kr?utm_source=qr&utm_medium=standee" rel="noopener">바로 이동</a></p>
-<p class="hint">자동으로 이동하지 않으면 위 버튼을 눌러 주세요.</p>
+<div class="top">
+<svg viewBox="-19.4 -19.4 38.8 38.8" aria-hidden="true" focusable="false"><circle class="lb" r="19.17"/><path fill="#FFFFFF" d="M5.30 -4.48 6.40 -10.61 8.41 -10.61 7.55 -5.79 10.67 -5.79 10.43 -4.48ZM-1.58 -4.48 -0.48 -10.61 2.78 -10.61 3.03 -10.60 3.40 -10.57 3.84 -10.48 4.04 -10.41 4.31 -10.30 4.48 -10.20 4.63 -10.10 4.82 -9.93 4.94 -9.80 5.07 -9.59 5.15 -9.44 5.20 -9.28 5.24 -9.11 5.26 -8.93 5.26 -8.75 5.24 -8.56 5.20 -8.36 5.15 -8.17 5.08 -7.98 5.00 -7.80 4.90 -7.64 4.78 -7.48 4.66 -7.33 4.36 -7.05 4.11 -6.88 3.72 -6.67 3.30 -6.52 2.96 -6.43 2.59 -6.37 2.21 -6.34 0.76 -6.33 0.43 -4.48ZM0.98 -7.58 1.82 -7.58 2.10 -7.61 2.25 -7.63 2.43 -7.69 2.56 -7.74 2.71 -7.83 2.84 -7.93 2.97 -8.09 3.05 -8.23 3.10 -8.38 3.13 -8.54 3.13 -8.69 3.10 -8.83 3.03 -8.98 2.91 -9.10 2.78 -9.19 2.63 -9.25 2.45 -9.29 2.14 -9.32 1.30 -9.32ZM-11.37 -4.48 -10.26 -10.61 -7.76 -10.61 -6.58 -7.05 -6.48 -7.05 -4.02 -10.61 -1.52 -10.61 -2.62 -4.48 -4.59 -4.48 -3.94 -8.09 -4.00 -8.09 -6.39 -4.53 -7.59 -4.53 -8.68 -8.11 -8.74 -8.11 -9.40 -4.48Z"/><path fill="#FFFFFF" d="M-12.14 3.19 -12.13 3.00 -12.05 2.83 -11.93 2.68 -11.78 2.57 -11.60 2.52 -10.87 2.46 -10.57 2.41 -10.37 2.36 -10.18 2.30 -9.99 2.22 -9.80 2.12 -9.61 2.00 -9.30 1.77 -8.99 1.47 -8.05 0.45 -7.78 0.18 -7.49 -0.07 -7.18 -0.29 -7.01 -0.38 -6.82 -0.46 -6.51 -0.54 -6.23 -0.56 -5.91 -0.51 -5.65 -0.43 -5.48 -0.35 -5.32 -0.26 -5.04 -0.06 -4.74 0.21 -4.36 0.63 -3.18 2.01 -1.74 3.56 -1.37 3.99 -0.55 5.02 -0.33 5.27 -0.12 5.48 0.14 5.70 0.32 5.78 0.42 5.79 0.50 5.77 0.63 5.70 0.80 5.57 0.99 5.39 1.32 5.02 2.03 4.17 2.40 3.75 2.78 3.36 3.17 3.01 3.79 2.50 4.65 1.86 5.16 1.52 5.60 1.29 5.88 1.19 6.04 1.14 6.24 1.10 6.41 1.08 6.75 1.08 6.92 1.10 7.20 1.16 7.50 1.27 7.81 1.41 8.88 2.01 9.20 2.16 9.60 2.32 9.81 2.37 10.09 2.43 12.39 0.82 11.71 -0.14 14.96 -0.19 13.80 2.84 13.13 1.88 10.60 3.64 10.49 3.70 10.41 3.73 10.22 3.75 9.90 3.71 9.51 3.63 9.10 3.51 8.82 3.41 8.29 3.15 7.33 2.61 6.94 2.43 6.78 2.39 6.64 2.37 6.43 2.38 6.28 2.41 6.11 2.48 5.92 2.57 5.72 2.69 5.39 2.91 4.47 3.61 3.91 4.08 3.57 4.40 3.35 4.63 3.01 5.01 2.17 6.01 1.90 6.30 1.62 6.56 1.35 6.77 1.13 6.90 0.83 7.02 0.55 7.07 0.34 7.08 0.13 7.06 -0.06 7.02 -0.25 6.95 -0.42 6.86 -0.59 6.76 -0.74 6.65 -1.00 6.43 -1.28 6.15 -1.53 5.85 -2.37 4.81 -2.72 4.41 -4.26 2.74 -5.44 1.35 -5.65 1.13 -5.85 0.95 -6.02 0.83 -6.20 0.74 -6.31 0.74 -6.46 0.79 -6.61 0.88 -6.79 1.03 -7.11 1.34 -8.07 2.38 -8.34 2.64 -8.61 2.87 -8.89 3.07 -9.15 3.24 -9.60 3.46 -10.03 3.60 -10.56 3.72 -11.10 3.78 -11.47 3.80 -11.59 3.80 -11.78 3.74 -11.88 3.68 -11.98 3.59 -12.05 3.49 -12.11 3.37Z"/><path fill="#E0302A" d="M9.60 3.11 9.63 2.92 9.68 2.80 9.75 2.70 9.84 2.61 12.39 0.82 11.71 -0.14 14.96 -0.19 13.80 2.84 13.13 1.88 10.62 3.63 10.43 3.72 10.31 3.75 10.18 3.75 10.00 3.70 9.89 3.64 9.75 3.52 9.68 3.41 9.61 3.23Z"/></svg>
+<div><h1>오늘의 미래</h1><p>미래전력연구소</p></div>
 </div>
+<a class="b y" data-l="standee_youtube" href="https://www.youtube.com/@mrpower_kr?utm_source=qr&amp;utm_medium=standee">
+<span class="pic"><img src="inside.jpg" width="780" height="470" alt="변압기 속의 철심과 권선"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="34" fill="#0B1416" fill-opacity=".82"/><path d="M27 21v26l21-13z" fill="#fff"/></svg></span>
+<span class="t"><span><b>변압기 속 들여다보기</b><small>유튜브 채널</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a>
+<a class="b h" data-l="standee_home" href="https://mrpower.kr/?utm_source=qr&amp;utm_medium=standee">
+<span class="t"><span><b>홈페이지, 견적 문의</b><small>mrpower.kr</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></a>
 </main>
+<script>
+document.querySelectorAll('.b').forEach(function(a){a.addEventListener('click',function(){
+gtag('event','qr_choice',{event_category:'qr',event_label:a.dataset.l,transport_type:'beacon'})})});
+</script>
 </body>
 </html>
