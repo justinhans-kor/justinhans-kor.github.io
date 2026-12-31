@@ -105,11 +105,15 @@ button:hover{background:var(--acc-hover)}
 @media print{.tgl{display:none!important}}
 #gate{padding-top:56px}
 body #info{margin-top:56px}   /* 단추(위 오른쪽 34px)와 겹치지 않게 */
+/* 머리줄 — 404·성적서 찾기와 같은 문구, 번호는 한 줄로 */
+.eyebrow b,.eb b{white-space:nowrap;flex:none}
+.eyebrow span,.eb span{min-width:0}
+@media(max-width:420px){.eyebrow,.eb{letter-spacing:.04em}.eyebrow span,.eb span{letter-spacing:.02em}.eyebrow b,.eb b{font-size:14px}}
 </style>
 <script>(function(){try{var s=localStorage.getItem("mrt-theme");var d=(s==="light"||s==="dark")?s:(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",d);}catch(e){}})();</script>
 <button id="themetoggle" class="tgl" type="button" aria-pressed="false" aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg></button><script>(function(){var KEY="mrt-theme",root=document.documentElement,btn=document.getElementById("themetoggle");var mq=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null;function stored(){try{var s=localStorage.getItem(KEY);return(s==="light"||s==="dark")?s:null;}catch(e){return null;}}function apply(m){root.setAttribute("data-theme",m);var dk=m==="dark";btn.setAttribute("aria-pressed",dk?"true":"false");var l=dk?"밝은 화면으로 전환":"어두운 화면으로 전환";btn.setAttribute("aria-label",l);btn.setAttribute("title",l);}apply(root.getAttribute("data-theme")||"light");btn.addEventListener("click",function(){var n=root.getAttribute("data-theme")==="dark"?"light":"dark";try{localStorage.setItem(KEY,n);}catch(e){}apply(n);});if(mq){var f=function(e){if(!stored())apply(e.matches?"dark":"light");};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);}})();</script>
 <div id="gate"><main class="card">
-  <div class="eyebrow"><span>Transformer Site Test Record</span><b>No. 0159</b></div>
+  <div class="eyebrow"><span>MIRAE POWER LAB · 미래전력연구소</span><b>No. 0159</b></div>
   <h1>기록판의 시험일을 넣어 주세요</h1>
   <p>변압기에 붙은 기록판 No. 0159 의 시험 성적서입니다. 판의 <b>시험일</b> 칸에 적힌 날짜를 넣으면 열립니다.</p>
   <form id="f">
