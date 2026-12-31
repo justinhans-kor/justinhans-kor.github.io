@@ -94,8 +94,20 @@ button:hover{background:var(--acc-hover)}
 #info,#note{border-radius:var(--r)}
 #info .snbig{border-radius:var(--r)}
 #note{background:var(--panel)}
+/* 밝게/어둡게 단추 — 홈페이지 .tgl 과 같은 꼴 (누르면 바뀌는 쪽 아이콘) */
+.tgl{all:unset;box-sizing:border-box;position:absolute;top:10px;right:10px;z-index:9;display:flex;align-items:center;justify-content:center;width:34px;height:34px;cursor:pointer;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink-2)}
+.tgl:hover{border-color:var(--acc);color:var(--acc);background:var(--card)}
+.tgl:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tgl svg{width:17px;height:17px;display:block}
+.tgl .sun{display:none}
+:root[data-theme="dark"] .tgl .sun{display:block}
+:root[data-theme="dark"] .tgl .moon{display:none}
+@media print{.tgl{display:none!important}}
+#gate{padding-top:56px}
+body #info{margin-top:56px}   /* 단추(위 오른쪽 34px)와 겹치지 않게 */
 </style>
-<script>(function(){try{var s=localStorage.getItem("mrt-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("mrt-theme");var d=(s==="light"||s==="dark")?s:(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",d);}catch(e){}})();</script>
+<button id="themetoggle" class="tgl" type="button" aria-pressed="false" aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg></button><script>(function(){var KEY="mrt-theme",root=document.documentElement,btn=document.getElementById("themetoggle");var mq=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null;function stored(){try{var s=localStorage.getItem(KEY);return(s==="light"||s==="dark")?s:null;}catch(e){return null;}}function apply(m){root.setAttribute("data-theme",m);var dk=m==="dark";btn.setAttribute("aria-pressed",dk?"true":"false");var l=dk?"밝은 화면으로 전환":"어두운 화면으로 전환";btn.setAttribute("aria-label",l);btn.setAttribute("title",l);}apply(root.getAttribute("data-theme")||"light");btn.addEventListener("click",function(){var n=root.getAttribute("data-theme")==="dark"?"light":"dark";try{localStorage.setItem(KEY,n);}catch(e){}apply(n);});if(mq){var f=function(e){if(!stored())apply(e.matches?"dark":"light");};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);}})();</script>
 <div id="gate"><main class="card">
   <div class="eyebrow"><span>Transformer Site Test Record</span><b>No. 0161</b></div>
   <h1>기록판의 시험일을 넣어 주세요</h1>
