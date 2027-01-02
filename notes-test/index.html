@@ -53,8 +53,17 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 }
 .wake::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
   margin-right:5px;vertical-align:0;background:rgba(255,255,255,.35)}
-.wake.on{background:var(--teal);border-color:var(--teal);color:var(--navy)}
-.wake.on::before{background:var(--navy)}
+/* 켜 둠: 점에서 옆으로 흐르는 빛 — 작고 느리게(2.4초), 움직임 줄이기 설정이면 멈춘다 */
+.wake.on{
+  border-color:var(--teal);color:var(--navy);
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 35%,#B8F3FF 50%,var(--teal) 65%,var(--teal) 100%);
+  background-size:250% 100%;background-position:100% 0;
+  animation:wakeSweep 2.4s linear infinite;
+}
+.wake.on::before{background:var(--navy);box-shadow:0 0 0 0 rgba(30,39,97,.5);animation:wakeDot 2.4s ease-out infinite}
+@keyframes wakeSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes wakeDot{0%{box-shadow:0 0 0 0 rgba(30,39,97,.55)}60%,100%{box-shadow:0 0 0 5px rgba(30,39,97,0)}}
+@media (prefers-reduced-motion:reduce){.wake.on,.wake.on::before{animation:none}}
 .wake[hidden]{display:none}
 @media print{.wake{display:none}}
 /* ── 변경 이력 ── */
