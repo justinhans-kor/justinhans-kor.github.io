@@ -44,6 +44,28 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   background:transparent;cursor:pointer;
 }
 .ver:active{background:rgba(0,180,216,.2)}
+/* 화면 켜 두기 (01-02) — 측정하는 동안 화면이 꺼지지 않게. 안 되는 폰에서는 숨긴다 */
+.wake{
+  font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:-.02em;
+  color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;
+  padding:2px 8px 2px 6px;margin-left:6px;vertical-align:2px;
+  background:transparent;cursor:pointer;white-space:nowrap;
+}
+.wake::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  margin-right:5px;vertical-align:0;background:rgba(255,255,255,.35)}
+/* 켜 둠: 점에서 옆으로 흐르는 빛 — 작고 느리게(2.4초), 움직임 줄이기 설정이면 멈춘다 */
+.wake.on{
+  border-color:var(--teal);color:var(--navy);
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 35%,#B8F3FF 50%,var(--teal) 65%,var(--teal) 100%);
+  background-size:250% 100%;background-position:100% 0;
+  animation:wakeSweep 2.4s linear infinite;
+}
+.wake.on::before{background:var(--navy);box-shadow:0 0 0 0 rgba(30,39,97,.5);animation:wakeDot 2.4s ease-out infinite}
+@keyframes wakeSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes wakeDot{0%{box-shadow:0 0 0 0 rgba(30,39,97,.55)}60%,100%{box-shadow:0 0 0 5px rgba(30,39,97,0)}}
+@media (prefers-reduced-motion:reduce){.wake.on,.wake.on::before{animation:none}}
+.wake[hidden]{display:none}
+@media print{.wake{display:none}}
 /* ── 변경 이력 ── */
 .chbox{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .chver{margin-bottom:12px}
@@ -1142,7 +1164,7 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
 <header>
   <div class="wrap">
     <div class="mark">
-      <h1>TEST NOTES<button class="ver" id="verBtn" aria-label="변경 이력"></button></h1>
+      <h1>TEST NOTES<button class="ver" id="verBtn" aria-label="변경 이력"></button><button class="wake" id="wakeBtn" type="button" aria-pressed="false" title="측정하는 동안 화면이 꺼지지 않게" hidden>화면 켜 두기</button></h1>
     </div>
     <div class="brand">
       <span class="bko">미래전력연구소</span>
@@ -1675,8 +1697,9 @@ td.lab2{font-family:var(--mono);font-size:11.5px;width:78px;font-weight:700;colo
     <div class="chbox">
 
       <div class="chver">
-        <h4>v3.3.9 <span>2026-12-17 · 12-21</span></h4>
+        <h4>v3.3.9 <span>2026-12-17 · 12-21 · 01-02</span></h4>
         <ul>
+          <li><b>화면 켜 두기</b> · 머리글 「화면 켜 두기」 단추. 켜면 측정하는 동안 화면이 꺼지지 않는다. 다른 앱에 갔다 오면 다시 켜지고, 켠 상태는 이 폰에 기억한다. 안 되는 폰에서는 단추가 안 보인다 (01-02)</li>
           <li><b>성적서 서고로 쓰기</b> · 사무실 묶음 JSON(1년치)을 받아 현장에서 꺼내 보는 쓰임에 맞췄다</li>
           <li><b>여러 파일 한꺼번에 가져오기</b> · 「가져오기」에서 JSON 여러 개를 함께 고른다. 같은 S/N+측정일은 나중에 저장된 쪽을 남긴다</li>
           <li><b>목록 맨 위 상태 줄</b> · 총 건수 · 최신 측정일 · 저장공간 %. 80% 를 넘으면 붉게</li>
@@ -8464,6 +8487,45 @@ document.querySelectorAll("#sortSeg button")
 function chOpen(){ $("#chsheet").hidden = false; }
 function chClose(){ $("#chsheet").hidden = true; }
 $("#verBtn").addEventListener("click", chOpen);
+
+/* ── 화면 켜 두기 (01-02) ─────────────────────────────────────────
+   Screen Wake Lock API. 켜 두면 측정하는 동안 화면이 꺼지지 않는다.
+   · 앱을 다른 데로 바꾸면 브라우저가 스스로 풀므로, 돌아왔을 때 다시 잡는다
+   · 안 되는 폰(iOS 16.4 이전 등)에서는 단추를 숨긴다
+   · 켠 상태는 이 폰에 기억한다 — 기록 열쇠(trnotes.records.v1)와는 따로 */
+(function(){
+  const btn = document.getElementById("wakeBtn");
+  if (!btn || !("wakeLock" in navigator)) return;      /* 안 되는 폰: 숨긴 그대로 */
+  const KEY = "trnotes.wakeLock.v1";
+  let want = false, lock = null;
+  try { want = localStorage.getItem(KEY) === "1"; } catch(e){}
+  const show = () => {
+    const on = !!lock;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", want ? "true" : "false");
+    btn.textContent = on ? "화면 켜 둠" : "화면 켜 두기";
+    btn.title = on ? "눌러서 끄기 — 폰 설정대로 화면이 꺼집니다" : "측정하는 동안 화면이 꺼지지 않게";
+  };
+  const grab = async () => {
+    if (!want || lock || document.visibilityState !== "visible") return;
+    try {
+      lock = await navigator.wakeLock.request("screen");
+      lock.addEventListener("release", () => { lock = null; show(); });
+    } catch(e) { lock = null; }                        /* 절전 모드 등으로 거절 — 다음에 다시 */
+    show();
+  };
+  const drop = async () => { const l = lock; lock = null; if (l) { try { await l.release(); } catch(e){} } show(); };
+  btn.hidden = false;
+  btn.addEventListener("click", () => {
+    want = !want;
+    try { localStorage.setItem(KEY, want ? "1" : "0"); } catch(e){}
+    want ? grab() : drop();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") grab(); });
+  /* 열자마자 잡기를 거절하는 브라우저가 있어, 첫 손길에 한 번 더 */
+  document.addEventListener("pointerdown", grab, { once:true, capture:true });
+  show(); grab();
+})();
 $("#chX").addEventListener("click", chClose);
 $("#chbg").addEventListener("click", chClose);
 
